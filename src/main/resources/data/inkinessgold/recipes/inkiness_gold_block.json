@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "inkinessgold:inkiness_gold_ingot"
+    }
+  },
+  "result": {
+    "item": "inkinessgold:inkiness_gold_block",
+    "count": 1
+  }
+}
