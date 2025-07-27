@@ -1,6 +1,6 @@
 {
   "item.inkinessgold.inkiness_gold_ingot": "Inkiness Gold Ingot",
   "block.inkinessgold.inkiness_gold_block": "Block of Inkiness Gold",
-  "fluid.inkinessgold.molten_inkiness_gold": "Molten Inkiness Gold",
+  "fluid_type.inkinessgold.molten_inkiness_gold": "Molten Inkiness Gold",
   "item.inkinessgold.molten_inkiness_gold_bucket": "Bucket of Molten Inkiness Gold"
 }

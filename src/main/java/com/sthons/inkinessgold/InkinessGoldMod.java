@@ -4,6 +4,7 @@ import net.minecraft.world.item.Item;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -21,16 +22,20 @@ public class InkinessGoldMod {
     public InkinessGoldMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 
-
-
         // 初始化主注册
         InkinessGoldRegistries.init(bus);
 
         // 先注册其他模组可能依赖的内容
 //        registerEarlyItems(bus);
 
-        MinecraftForge.EVENT_BUS.register(this);
+//        MinecraftForge.EVENT_BUS.register(this);
 
+        bus.addListener(this::commonSetup);
+//        MinecraftForge.EVENT_BUS.register(this);
+    }
+
+    private void commonSetup(final FMLCommonSetupEvent event) {
+        // 初始化逻辑
     }
 
     private void registerEarlyItems(IEventBus bus) {

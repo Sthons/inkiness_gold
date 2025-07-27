@@ -13,7 +13,8 @@
     "color": "#FFD700"
   },
   "traits": [
-    { "name": "tconstruct:overslime", "level": 1 }
+    { "name": "tconstruct:overslime", "level": 10 },
+    { "name": "tconstruct:overgrowth", "level": 10 }
   ],
   "stats": {
     "tconstruct:binding": {},
