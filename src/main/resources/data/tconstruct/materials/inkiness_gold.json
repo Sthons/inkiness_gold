@@ -6,7 +6,7 @@
   "fluid": {
     "name": "inkinessgold:molten_inkiness_gold",
     "temperature": 1400,
-    "luminosity": 8,
+    "emissivity": 15,
     "density": 2000,
     "viscosity": 6000,
     "metal": true,
@@ -17,53 +17,60 @@
   ],
   "stats": {
     "tconstruct:binding": {},
-    "tconstruct:maille": {},
-    "tconstruct:handle": {
-      "durability": 0.25,
-      "mining_speed": 0.05,
-      "melee_speed": -0.1,
-      "melee_damage": -0.05
-    },
+    "tconstruct:binding": {},
     "tconstruct:head": {
-      "durability": 1160,
-      "mining_speed": 5.5,
+      "durability": 1777,
+      "mining_speed": 17,
       "mining_tier": "minecraft:netherite",
-      "melee_attack": 2.25
+      "melee_attack": 7
+    },
+    "tconstruct:handle": {
+      "durability": 1.77,
+      "mining_speed": 0.77,
+      "melee_speed": 0.77,
+      "melee_damage": 1.77
     },
     "tconstruct:limb": {
-      "durability": 1160,
-      "draw_speed": -0.10,
-      "velocity": 0.10,
-      "accuracy": 0.05
+      "durability": 1777,
+      "draw_speed": 0.77,
+      "velocity": 0.77,
+      "accuracy": 0.77
     },
     "tconstruct:grip": {
-      "durability": 0.25,
-      "accuracy": 0.15,
-      "melee_damage": 2.25
+      "durability": 1.77,
+      "accuracy": 1,
+      "melee_damage": 7
     },
-    "tconstruct:plating_boots": {
-      "armor": 2.5,
-      "durability": 468,
-      "knockback_resistance": 0.15
+    "tconstruct:maille": {},
+    "tconstruct:plating_helmet": {
+      "armor": 11,
+      "durability": 1111,
+      "knockback_resistance": 0.5,
+      "toughness": 7
     },
     "tconstruct:plating_chestplate": {
-      "armor": 6.5,
-      "durability": 576,
-      "knockback_resistance": 0.15
-    },
-    "tconstruct:plating_helmet": {
-      "armor": 2.5,
-      "durability": 396,
-      "knockback_resistance": 0.15
+      "armor": 17,
+      "durability": 1777,
+      "knockback_resistance": 0.5,
+      "toughness": 7
     },
     "tconstruct:plating_leggings": {
-      "armor": 4.5,
-      "durability": 540,
-      "knockback_resistance": 0.15
+      "armor": 15,
+      "durability": 1555,
+      "knockback_resistance": 0.5,
+      "toughness": 7
+    },
+    "tconstruct:plating_boots": {
+      "armor": 9,
+      "durability": 889,
+      "knockback_resistance": 0.5,
+      "toughness": 7
     },
     "tconstruct:plating_shield": {
-      "durability": 648,
-      "knockback_resistance": 0.15
+      "armor": 7,
+      "durability": 666,
+      "knockback_resistance": 0.5,
+      "toughness": 7
     }
   },
   "parts": [

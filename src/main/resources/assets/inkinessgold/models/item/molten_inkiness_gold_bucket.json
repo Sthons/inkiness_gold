@@ -1,5 +1,5 @@
 {
-  "parent": "forge:item/bucket",
-  "loader": "forge:bucket",
+  "parent": "forge:item/default",
+  "loader": "forge:fluid_container",
   "fluid": "inkinessgold:molten_inkiness_gold"
 }

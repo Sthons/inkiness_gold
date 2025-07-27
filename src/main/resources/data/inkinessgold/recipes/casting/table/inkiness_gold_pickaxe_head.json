@@ -1,11 +1,11 @@
 {
   "type": "tconstruct:casting_table",
   "cast": {
-    "tag": "tconstruct:casts/single_use/pickaxe_head"
+    "tag": "tconstruct:casts/single_use/pick_head"
   },
   "cast_consumed": true,
   "fluid": {
-    "name": "inkinessgold:molten_inkiness_gold",
+    "fluid": "inkinessgold:molten_inkiness_gold",
     "amount": 180
   },
   "result": "inkinessgold:inkiness_gold_pickaxe_head",

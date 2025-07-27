@@ -1,11 +1,11 @@
 {
   "type": "tconstruct:casting_table",
   "cast": {
-    "tag": "tconstruct:casts/single_use/axe_head"
+    "tag": "tconstruct:casts/single_use/small_axe_head"
   },
   "cast_consumed": true,
   "fluid": {
-    "name": "inkinessgold:molten_inkiness_gold",
+    "fluid": "inkinessgold:molten_inkiness_gold",
     "amount": 180
   },
   "result": "inkinessgold:inkiness_gold_axe_head",
