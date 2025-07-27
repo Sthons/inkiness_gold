@@ -1,0 +1,76 @@
+{
+  "craftable": false,
+  "tier": 4,
+  "sortOrder": 8,
+  "hidden": false,
+  "fluid": {
+    "name": "inkinessgold:molten_inkiness_gold",
+    "temperature": 1400,
+    "luminosity": 8,
+    "density": 2000,
+    "viscosity": 6000,
+    "metal": true,
+    "color": "#FFD700"
+  },
+  "traits": [
+    { "name": "tconstruct:overslime", "level": 1 }
+  ],
+  "stats": {
+    "tconstruct:binding": {},
+    "tconstruct:maille": {},
+    "tconstruct:handle": {
+      "durability": 0.25,
+      "mining_speed": 0.05,
+      "melee_speed": -0.1,
+      "melee_damage": -0.05
+    },
+    "tconstruct:head": {
+      "durability": 1160,
+      "mining_speed": 5.5,
+      "mining_tier": "minecraft:netherite",
+      "melee_attack": 2.25
+    },
+    "tconstruct:limb": {
+      "durability": 1160,
+      "draw_speed": -0.10,
+      "velocity": 0.10,
+      "accuracy": 0.05
+    },
+    "tconstruct:grip": {
+      "durability": 0.25,
+      "accuracy": 0.15,
+      "melee_damage": 2.25
+    },
+    "tconstruct:plating_boots": {
+      "armor": 2.5,
+      "durability": 468,
+      "knockback_resistance": 0.15
+    },
+    "tconstruct:plating_chestplate": {
+      "armor": 6.5,
+      "durability": 576,
+      "knockback_resistance": 0.15
+    },
+    "tconstruct:plating_helmet": {
+      "armor": 2.5,
+      "durability": 396,
+      "knockback_resistance": 0.15
+    },
+    "tconstruct:plating_leggings": {
+      "armor": 4.5,
+      "durability": 540,
+      "knockback_resistance": 0.15
+    },
+    "tconstruct:plating_shield": {
+      "durability": 648,
+      "knockback_resistance": 0.15
+    }
+  },
+  "parts": [
+    "inkinessgold:inkiness_gold_pickaxe_head",
+    "inkinessgold:inkiness_gold_axe_head",
+    "inkinessgold:inkiness_gold_sword_blade",
+    "inkinessgold:inkiness_gold_tool_handle",
+    "inkinessgold:inkiness_gold_binding"
+  ]
+}
