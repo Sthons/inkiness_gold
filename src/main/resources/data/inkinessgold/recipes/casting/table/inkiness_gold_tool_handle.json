@@ -1,0 +1,13 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": {
+    "tag": "tconstruct:casts/single_use/tool_handle"
+  },
+  "cast_consumed": true,
+  "fluid": {
+    "fluid": "inkinessgold:molten_inkiness_gold",
+    "amount": 180
+  },
+  "result": "inkinessgold:inkiness_gold_tool_handle",
+  "cooling_time": 60
+}
