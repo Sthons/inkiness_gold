@@ -1,5 +1,6 @@
 {
-  "parent": "forge:item/default",
-  "loader": "forge:fluid_container",
-  "fluid": "inkinessgold:molten_inkiness_gold"
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "inkinessgold:item/molten_inkiness_gold_bucket"
+  }
 }

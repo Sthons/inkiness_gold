@@ -53,12 +53,12 @@ public class ModCommonItems extends ModModule {
     //fluids
     public static final FlowingFluidObject<ForgeFlowingFluid> MOLTEN_INKINESS_GOLD =
             FLUIDS.register("molten_inkiness_gold")
-                    .type(hot().temperature(1500).lightLevel(15))
-                    .block(createBurning(MapColor.COLOR_PURPLE, 15, 10, 9f))
+                    .type(hot().temperature(1296).lightLevel(15))
+                    .block(createBurning(MapColor.COLOR_ORANGE, 15, 10, 9f))
                     .bucket().flowing();
 
     private static FluidType.Properties common() {
-        return FluidType.Properties.create().density(2000).viscosity(10000).temperature(1500)
+        return FluidType.Properties.create().density(2000).viscosity(10000).temperature(1296)
                 .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
                 .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
                 .motionScale(0.0023333333333333335D)
@@ -66,7 +66,7 @@ public class ModCommonItems extends ModModule {
     }
 
     private static FluidType.Properties hot() {
-        return FluidType.Properties.create().density(2000).viscosity(10000).temperature(1500)
+        return FluidType.Properties.create().density(2000).viscosity(10000).temperature(1296)
                 .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL_LAVA)
                 .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY_LAVA)
                 .motionScale(0.0023333333333333335D)
@@ -83,7 +83,7 @@ public class ModCommonItems extends ModModule {
 
     private static void accept(CreativeModeTab.Output output, MetalItemObject metal) {
         output.accept(metal.getIngot());
-        output.accept(metal.getNugget());
+//        output.accept(metal.getNugget());
         output.accept(metal.get());
     }
 }

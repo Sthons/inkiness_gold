@@ -3,7 +3,7 @@
     "metal"
   ],
   "luminosity": 5,
-  "color": "873600",
+  "color": "FF6B00",
   "generator": {
     "transformer": {
       "type": "tconstruct:recolor_sprite",

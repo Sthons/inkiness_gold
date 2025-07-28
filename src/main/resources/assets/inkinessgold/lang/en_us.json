@@ -4,5 +4,6 @@
   "fluid_type.inkinessgold.molten_inkiness_gold": "Molten Inkiness Gold",
   "item.inkinessgold.molten_inkiness_gold_bucket": "Bucket of Molten Inkiness Gold",
   "material.inkinessgold.inkiness_gold": "Inkiness Gold",
-  "item.inkinessgold.inkiness_gold": "Inkiness Gold"
+  "item.inkinessgold.inkiness_gold": "Inkiness Gold",
+  "itemGroup.inkinessgold.common": "Inkiness Gold"
 }
