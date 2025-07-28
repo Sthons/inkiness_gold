@@ -1,17 +1,20 @@
 package com.sthons.inkinessgold;
 
+import com.sthons.inkinessgold.core.InkinessGoldRegistries;
+import com.sthons.inkinessgold.core.ModModule;
+import com.sthons.inkinessgold.core.item.ModCommonItems;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegisterEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import com.sthons.inkinessgold.core.InkinessGoldRegistries;
+import slimeknights.tconstruct.library.utils.Util;
 
 @Mod(InkinessGoldMod.MOD_ID)
 public class InkinessGoldMod {
@@ -22,27 +25,30 @@ public class InkinessGoldMod {
     public InkinessGoldMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 
-        // 初始化主注册
-        InkinessGoldRegistries.init(bus);
-
-        // 先注册其他模组可能依赖的内容
-//        registerEarlyItems(bus);
-
-//        MinecraftForge.EVENT_BUS.register(this);
-
-        bus.addListener(this::commonSetup);
-//        MinecraftForge.EVENT_BUS.register(this);
+        bus.register(new ModCommonItems());
+        bus.register(new InkinessGoldRegistries());
+        ModModule.initRegisters();
     }
 
-    private void commonSetup(final FMLCommonSetupEvent event) {
-        // 初始化逻辑
+    public static String makeTranslationKey(String base, String name) {
+        return Util.makeTranslationKey(base, getResource(name));
+    }
+
+    public static MutableComponent makeTranslation(String base, String name) {
+        return Component.translatable(makeTranslationKey(base, name));
+    }
+
+    public static MutableComponent makeTranslation(String base, String name, Object... arguments) {
+        return Component.translatable(makeTranslationKey(base, name), arguments);
+    }
+
+    public static ResourceLocation getResource(String name) {
+        return new ResourceLocation(MOD_ID, name);
     }
 
     private void registerEarlyItems(IEventBus bus) {
         // 注册基础物品（玄金锭/块）
         DeferredRegister<Item> earlyItems = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
-//        earlyItems.register("inkiness_gold_ingot", () -> new Item(new Item.Properties()));
-//        earlyItems.register("inkiness_gold_block", () -> new Item(new Item.Properties()));
         earlyItems.register(bus);
     }
 }

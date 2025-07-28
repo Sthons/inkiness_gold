@@ -2,5 +2,7 @@
   "item.inkinessgold.inkiness_gold_ingot": "玄金锭",
   "block.inkinessgold.inkiness_gold_block": "玄金块",
   "fluid_type.inkinessgold.molten_inkiness_gold": "熔融玄金",
-  "item.inkinessgold.molten_inkiness_gold_bucket": "熔融玄金桶"
+  "item.inkinessgold.molten_inkiness_gold_bucket": "熔融玄金桶",
+  "material.inkinessgold.inkiness_gold": "玄金",
+  "item.inkinessgold.inkiness_gold": "玄金"
 }

@@ -63,6 +63,9 @@ minecraft {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 repositories {
+    flatDir {
+        dir 'libs'
+    }
     maven {
         // location of the maven that hosts JEI files since January 2023
         url = "https://maven.blamejared.com/"
@@ -81,6 +84,7 @@ dependencies {
     // 使用完整版本字符串确保精确匹配
     implementation fg.deobf("slimeknights.mantle:Mantle:${minecraft_version}-${mantle_version}")
     implementation fg.deobf("slimeknights.tconstruct:TConstruct:${minecraft_version}-${tconstruct_version}")
+    implementation fg.deobf("blank:bt-${minecraft_version}:1.4")
 }
 
 // This block of code expands all declared replace properties in the specified resource targets.

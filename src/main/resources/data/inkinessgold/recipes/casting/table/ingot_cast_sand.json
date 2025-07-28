@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": { "tag": "tconstruct:casts/single_use/ingot" },
+  "cast_consumed": true,
+  "fluid": {
+    "fluid": "inkinessgold:molten_inkiness_gold",
+    "amount": 90
+  },
+  "result": "inkinessgold:inkiness_gold_ingot",
+  "cooling_time": 75
+}
