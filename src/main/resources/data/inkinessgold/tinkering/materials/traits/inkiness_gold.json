@@ -1,19 +1,11 @@
 {
   "default": [
     {
-      "name": "tconstruct:insatiable",
+      "name": "inkinessgold:splendor",
       "level": 1
     },
     {
-      "name": "tconstruct:reinforced",
-      "level": 2
-    },
-    {
-      "name": "tconstruct:lightweight",
-      "level": 1
-    },
-    {
-      "name": "tconstruct:enhanced",
+      "name": "inkinessgold:balance",
       "level": 1
     }
   ]

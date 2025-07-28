@@ -3,10 +3,12 @@ package com.sthons.inkinessgold;
 import com.sthons.inkinessgold.core.InkinessGoldRegistries;
 import com.sthons.inkinessgold.core.ModModule;
 import com.sthons.inkinessgold.core.item.ModCommonItems;
+import com.sthons.inkinessgold.core.modifier.ModModifiers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -24,6 +26,9 @@ public class InkinessGoldMod {
 
     public InkinessGoldMod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        bus.register(new ModModifiers());
+        MinecraftForge.EVENT_BUS.register(this);
+        ModModifiers.initRegisters();
 
         bus.register(new ModCommonItems());
         bus.register(new InkinessGoldRegistries());

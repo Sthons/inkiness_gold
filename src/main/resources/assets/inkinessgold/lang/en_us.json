@@ -5,5 +5,11 @@
   "item.inkinessgold.molten_inkiness_gold_bucket": "Bucket of Molten Inkiness Gold",
   "material.inkinessgold.inkiness_gold": "Inkiness Gold",
   "item.inkinessgold.inkiness_gold": "Inkiness Gold",
-  "itemGroup.inkinessgold.common": "Inkiness Gold"
+  "itemGroup.inkinessgold.common": "Inkiness Gold",
+  "modifier.inkinessgold.balance": "Balance",
+  "modifier.inkinessgold.balance.flavor": "Now it's fair!",
+  "modifier.inkinessgold.balance.description": "Gain temporary health equal to 10% of damage dealt (min 1)",
+  "modifier.inkinessgold.splendor": "Splendor",
+  "modifier.inkinessgold.splendor.flavor": "Behold, an overt stratagem!",
+  "modifier.inkinessgold.splendor.description": "Deal extra magic damage equal to level * current absorption"
 }
