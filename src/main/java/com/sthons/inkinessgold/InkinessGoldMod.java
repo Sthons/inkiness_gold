@@ -1,6 +1,5 @@
 package com.sthons.inkinessgold;
 
-import com.sthons.inkinessgold.core.InkinessGoldRegistries;
 import com.sthons.inkinessgold.core.ModModule;
 import com.sthons.inkinessgold.core.item.ModCommonItems;
 import com.sthons.inkinessgold.core.modifier.ModModifiers;
@@ -31,7 +30,6 @@ public class InkinessGoldMod {
         ModModifiers.initRegisters();
 
         bus.register(new ModCommonItems());
-        bus.register(new InkinessGoldRegistries());
         ModModule.initRegisters();
     }
 

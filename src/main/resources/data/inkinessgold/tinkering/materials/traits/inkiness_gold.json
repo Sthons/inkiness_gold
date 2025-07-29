@@ -12,8 +12,22 @@
   "perStat": {
     "tconstruct:armor": [
       {
-        "name": "tconstruct:enhanced",
-        "level": 2
+        "level": 1,
+        "name": "inkinessgold:kingly_way"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:enhanced"
+      }
+    ],
+    "tconstruct:shield_core": [
+      {
+        "level": 1,
+        "name": "inkinessgold:kingly_way"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:enhanced"
       }
     ],
     "tconstruct:plating_helmet": [
@@ -25,7 +39,6 @@
         "level": 1,
         "name": "tconstruct:enhanced"
       }
-
     ],
     "tconstruct:plating_chestplate": [
       {
@@ -47,7 +60,7 @@
         "name": "tconstruct:enhanced"
       }
     ],
-    "tconstruct:plating_helmet": [
+    "tconstruct:boots_plating": [
       {
         "level": 1,
         "name": "inkinessgold:kingly_way"
@@ -58,5 +71,4 @@
       }
     ]
   }
-
 }

@@ -6,7 +6,6 @@
   "material.inkinessgold.inkiness_gold": "玄金",
   "item.inkinessgold.inkiness_gold": "玄金",
   "itemGroup.inkinessgold.common": "玄金",
-  "itemGroup.inkinessgold.common": "Inkiness Gold",
   "modifier.inkinessgold.balance": "制衡",
   "modifier.inkinessgold.balance.flavor": "现在公平了！",
   "modifier.inkinessgold.balance.description": "攻击敌人时获得造成特性等级 * 伤害 * 10%的临时生命值（最低1点）",

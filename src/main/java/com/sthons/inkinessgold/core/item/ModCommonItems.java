@@ -2,9 +2,11 @@ package com.sthons.inkinessgold.core.item;
 
 import com.sthons.inkinessgold.InkinessGoldMod;
 import com.sthons.inkinessgold.core.ModModule;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -14,7 +16,10 @@ import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraftforge.common.SoundActions;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
+import slimeknights.mantle.registration.deferred.SynchronizedDeferredRegister;
 import slimeknights.mantle.registration.object.FlowingFluidObject;
 import slimeknights.mantle.registration.object.ItemObject;
 import slimeknights.mantle.registration.object.MetalItemObject;
@@ -24,26 +29,17 @@ import static slimeknights.tconstruct.fluids.block.BurningLiquidBlock.createBurn
 
 public class ModCommonItems extends ModModule {
 
-    public static final RegistryObject<CreativeModeTab> tab = CREATIVE_TABS.register(
-            "", () -> CreativeModeTab.builder().title(InkinessGoldMod.makeTranslation("itemGroup", "common"))
-                    .displayItems(ModCommonItems::addTabItems)
-                    .withTabsBefore(TinkerWorld.tabWorld.getId())
-                    .build());
+    // 玄金锭
+    public static final RegistryObject<Item> INKINESS_GOLD_INGOT =
+            GENERAL_ITEMS.register("inkiness_gold_ingot", () -> new Item(new Item.Properties()));
 
-    /**
-     * 以下片段抄于 Mod_Id: TinkersThinking
-     */
-    protected static BlockBehaviour.Properties builder(SoundType soundType) {
-        return Block.Properties.of().sound(soundType);
-    }
-
-    protected static BlockBehaviour.Properties builder(MapColor color, SoundType soundType) {
-        return builder(soundType).mapColor(color);
-    }
-
-    protected static BlockBehaviour.Properties metalBuilder(MapColor color) {
-        return builder(color, SoundType.METAL).instrument(NoteBlockInstrument.IRON_XYLOPHONE).requiresCorrectToolForDrops().strength(5.0f);
-    }
+    // 玄金块
+    public static final RegistryObject<Block> INKINESS_GOLD_BLOCK = GENERAL_BLOCKS.register(
+            "inkiness_gold_block",
+            () -> new Block(Block.Properties.of()
+                    .strength(5.0F, 6.0F)
+            )
+    );
 
     //Metal Materials
     public static final MetalItemObject INKINESS_GOLD =
@@ -74,6 +70,13 @@ public class ModCommonItems extends ModModule {
                 .pathType(BlockPathTypes.LAVA).adjacentPathType(null);
 
     }
+
+    public static final RegistryObject<CreativeModeTab> tab = CREATIVE_TABS.register(
+            "", () -> CreativeModeTab.builder().title(InkinessGoldMod.makeTranslation("itemGroup", "common"))
+                    .displayItems(ModCommonItems::addTabItems)
+                    .withTabsBefore(TinkerWorld.tabWorld.getId())
+                    .icon(() -> new ItemStack(INKINESS_GOLD_INGOT.get()))
+                    .build());
 
     private static void addTabItems(CreativeModeTab.ItemDisplayParameters itemDisplayParameters, CreativeModeTab.Output output) {
         accept(output, INKINESS_GOLD);

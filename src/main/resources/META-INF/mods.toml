@@ -1,6 +1,7 @@
 modLoader="javafml"
 loaderVersion="[47,)"
-issueTrackerURL= "https://www.4399.com"
+issueTrackerURL= "https://github.com/Sthons/inkiness_gold.git"
+logoFile="logo.png"
 license="MIT"
 
 [[mods]]
@@ -8,7 +9,7 @@ modId="inkinessgold"
 version="${mod_version}"
 displayName="inkinessgold"
 authors="sthons"
-description="..."
+description="Numerical Value!Numerical Value!Numerical Value!Numerical Value!I need more numerical values!"
 
 [[dependencies.inkinessgold]]
 modId="minecraft"
