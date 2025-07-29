@@ -8,8 +8,11 @@
   "itemGroup.inkinessgold.common": "Inkiness Gold",
   "modifier.inkinessgold.balance": "Balance",
   "modifier.inkinessgold.balance.flavor": "Now it's fair!",
-  "modifier.inkinessgold.balance.description": "Gain temporary health equal to 10% of damage dealt (min 1)",
+  "modifier.inkinessgold.balance.description": "Gain temporary health equal to 10% of damage dealt ,minimum 1,An additional 10% increase per level",
   "modifier.inkinessgold.splendor": "Splendor",
   "modifier.inkinessgold.splendor.flavor": "Behold, an overt stratagem!",
-  "modifier.inkinessgold.splendor.description": "Deal extra magic damage equal to level * current absorption"
+  "modifier.inkinessgold.splendor.description": "Causing magic damage equivalent to temporary health",
+  "modifier.inkinessgold.kingly_way": "Kingly way",
+  "modifier.inkinessgold.kingly_way.flavor": "Jie Jie Jie Jie!",
+  "modifier.inkinessgold.kingly_way.description": "Obtain temporary health equivalent to 10% * damage * feature level ,minimum 1"
 }

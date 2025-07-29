@@ -22,4 +22,5 @@ public class ModModifiers {
     protected static final SynchronizedDeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = SynchronizedDeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, InkinessGoldMod.MOD_ID);
     public static final StaticModifier<Modifier> BALANCE = MODIFIERS.register("balance", BalanceModifier::new);
     public static final StaticModifier<Modifier> SPLENDOR = MODIFIERS.register("splendor", SplendorModifier::new);
+    public static final StaticModifier<Modifier> KINGLYWAY = MODIFIERS.register("kingly_way", KinglyWayModifier::new);
 }

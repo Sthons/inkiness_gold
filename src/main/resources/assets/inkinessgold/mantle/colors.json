@@ -1,7 +1,8 @@
 {
   "modifier.inkinessgold": {
-    "inkinessgold.balance": "#FF6B00",
-    "inkinessgold.splendor": "#FF6B00"
+    "balance": "#FF6B00",
+    "splendor": "#FF6B00",
+    "kingly_way": "#FF6B00"
   },
   "material.inkinessgold": {
     "inkiness_gold": "#FF6B00"

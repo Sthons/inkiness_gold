@@ -8,5 +8,55 @@
       "name": "inkinessgold:balance",
       "level": 1
     }
-  ]
+  ],
+  "perStat": {
+    "tconstruct:armor": [
+      {
+        "name": "tconstruct:enhanced",
+        "level": 2
+      }
+    ],
+    "tconstruct:plating_helmet": [
+      {
+        "level": 1,
+        "name": "inkinessgold:kingly_way"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:enhanced"
+      }
+
+    ],
+    "tconstruct:plating_chestplate": [
+      {
+        "level": 1,
+        "name": "inkinessgold:kingly_way"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:enhanced"
+      }
+    ],
+    "tconstruct:plating_leggings": [
+      {
+        "level": 1,
+        "name": "inkinessgold:kingly_way"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:enhanced"
+      }
+    ],
+    "tconstruct:plating_helmet": [
+      {
+        "level": 1,
+        "name": "inkinessgold:kingly_way"
+      },
+      {
+        "level": 1,
+        "name": "tconstruct:enhanced"
+      }
+    ]
+  }
+
 }
