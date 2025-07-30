@@ -13,7 +13,7 @@ import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 public class BalanceModifier extends Modifier implements MeleeHitModifierHook {
     private static final float MIN_HEALTH_GAIN = 1.0f;
-    private static final float HEALTH_MULTIPLIER = 0.1f; // 10%伤害转换
+    private static final float HEALTH_MULTIPLIER = 0.025f; // 2.5%伤害转换
 
     @Override
     protected void registerHooks(Builder hookBuilder) {
