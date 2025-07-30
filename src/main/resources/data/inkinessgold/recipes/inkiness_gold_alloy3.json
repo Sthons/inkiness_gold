@@ -1,0 +1,14 @@
+{
+  "type": "tconstruct:alloy",
+  "inputs": [
+    { "tag": "tconstruct:molten_manyullyn",   "amount":   180 },
+    { "tag": "tconstruct:molten_netherite", "amount":  270 },
+    { "tag": "tconstruct:molten_amethyst", "amount":  810 },
+    { "tag": "tconstruct:molten_rose_gold", "amount":  810 }
+  ],
+  "result": {
+    "fluid": "inkinessgold:molten_inkiness_gold",
+    "amount": 810
+  },
+  "temperature": 1200
+}
