@@ -39,7 +39,7 @@ public class SplendorModifier extends Modifier implements MeleeHitModifierHook {
                     // 创建伤害源
                     DamageSource damageSource = new DamageSource(
                         attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                            .getHolderOrThrow(DamageTypes.DRAGON_BREATH)
+                            .getHolderOrThrow(DamageTypes.MAGIC)
                     );
 
                     // 应用魔法伤害

@@ -12,7 +12,7 @@
   "modifier.inkinessgold.splendor": "堂皇",
   "modifier.inkinessgold.splendor.flavor": "此乃阳谋！",
   "modifier.inkinessgold.splendor.description": "造成等同于临时生命值的魔法伤害",
-    "modifier.inkinessgold.kingly_way": "王道",
+  "modifier.inkinessgold.kingly_way": "王道",
   "modifier.inkinessgold.kingly_way.flavor": "桀桀桀桀！",
   "modifier.inkinessgold.kingly_way.description": "获得相当于2.5% * 受到伤害 * 特性级别的临时生命值（最低1点）"
 }
