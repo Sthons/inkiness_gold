@@ -15,8 +15,6 @@ import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
 public class EatFireModifier extends Modifier implements ModifyDamageModifierHook {
-    private static final float MIN_HEALTH_GAIN = 1.0f;
-    private static final float HEALTH_MULTIPLIER = 0.025f; // 2.5%伤害转换
     private static final int TICKS = 20; // 20 tik = 1s
     private static final int MAX_FOOD_LEVEL = 20;
 
