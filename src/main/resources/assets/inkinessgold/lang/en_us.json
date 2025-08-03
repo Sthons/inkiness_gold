@@ -1,18 +1,37 @@
 {
-  "item.inkinessgold.inkiness_gold_ingot": "Inkiness Gold Ingot",
-  "block.inkinessgold.inkiness_gold_block": "Block of Inkiness Gold",
-  "fluid_type.inkinessgold.molten_inkiness_gold": "Molten Inkiness Gold",
-  "item.inkinessgold.molten_inkiness_gold_bucket": "Bucket of Molten Inkiness Gold",
-  "material.inkinessgold.inkiness_gold": "Inkiness Gold",
   "item.inkinessgold.inkiness_gold": "Inkiness Gold",
+  "item.inkinessgold.inkiness_gold_ingot": "Inkiness Gold Ingot",
+  "item.inkinessgold.molten_inkiness_gold_bucket": "Bucket of Molten Inkiness Gold",
+
+  "block.inkinessgold.inkiness_gold_block": "Block of Inkiness Gold",
+
+  "fluid_type.inkinessgold.molten_inkiness_gold": "Molten Inkiness Gold",
+
+  "material.inkinessgold.inkiness_gold": "Inkiness Gold",
+
   "itemGroup.inkinessgold.common": "Inkiness Gold",
+
   "modifier.inkinessgold.balance": "Balance",
   "modifier.inkinessgold.balance.flavor": "Now it's fair!",
-  "modifier.inkinessgold.balance.description": "Gain temporary health equal to 2.5% of damage dealt ,minimum 1,An additional 2.5% increase per level",
+  "modifier.inkinessgold.balance.description": "When attacking an enemy, gain temporary health based on the damage dealt (min. 1 point)\nBasic effect:\n  2.5% conversion efficiency\nUpgrade effect:\n  +2.5% conversion efficiency",
+
   "modifier.inkinessgold.splendor": "Splendor",
   "modifier.inkinessgold.splendor.flavor": "Behold, an overt stratagem!",
-  "modifier.inkinessgold.splendor.description": "Causing magic damage equivalent to temporary health",
+  "modifier.inkinessgold.splendor.description": "Deal additional magic damage equivalent to temporary health\nBasic effect:\n  100% conversion efficiency\nUpgrade effect:\n  +5% conversion efficiency",
+
   "modifier.inkinessgold.kingly_way": "Kingly way",
   "modifier.inkinessgold.kingly_way.flavor": "Jie Jie Jie Jie!",
-  "modifier.inkinessgold.kingly_way.description": "Obtain temporary health equivalent to 2.5% * damage * feature level ,minimum 1"
+  "modifier.inkinessgold.kingly_way.description": "Gain temporary health equal to the percentage of damage received before being hit (min. 1 point)\nBasic effect:\n  2.5% conversion efficiency\nUpgrade effect:\n  +2.5% conversion efficiency",
+
+  "modifier.inkinessgold.eat_fire": "Eat Fire",
+  "modifier.inkinessgold.eat_fire.flavor": "Wow! The taste is pretty good!",
+  "modifier.inkinessgold.eat_fire.description": "Restores health and satiety when on fire, with double the effect in magma\nBasic effect:\n  1 Duration (seconds)\n  1 Recovery level\n  1 Satiety level\nUpgrade effect:\n  +1 Duration (seconds)\n  +1 Restore Level\n  +1 Satiety",
+
+  "modifier.inkinessgold.mark": "Mark",
+  "modifier.inkinessgold.mark.flavor": "You! There's nowhere to escape!",
+  "modifier.inkinessgold.mark.description": "Mark attack targets\nBasic effect:\n  1 Number of marked entities (single attack)\n  15 Effective Scope\nUpgrade effect:\n  +2 Number of marked entities (single attack)\n  +5 Effective Scope\nTag priority:\n  1. Entity of the same race as the target of attack\n  2. Same faction entity as the attack target",
+
+  "modifier.inkinessgold.army_destroyer": "Army Destroyer",
+  "modifier.inkinessgold.army_destroyer.flavor": "sweep all before one!",
+  "modifier.inkinessgold.army_destroyer.description": "Damage will be transmitted to other marked targets\nBasic effect:\n  Number of 5 conductive entities\n  20 Effective Scope\n  80% conductivity efficiency\nUpgrade effect:\n  +2. Number of conductive entities\n  +5 Effective Scope\n  +5% conductivity efficiency"
 }
