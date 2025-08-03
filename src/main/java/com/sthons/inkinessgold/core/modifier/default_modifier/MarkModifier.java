@@ -1,10 +1,9 @@
-package com.sthons.inkinessgold.core.modifier;
+package com.sthons.inkinessgold.core.modifier.default_modifier;
 
-import net.minecraft.core.registries.Registries;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
+import com.sthons.inkinessgold.core.util.EntityQueryUtils;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.EntityHitResult;
 import slimeknights.tconstruct.library.modifiers.Modifier;
@@ -19,44 +18,53 @@ import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 
 import javax.annotation.Nullable;
+import java.util.List;
 
-public class SplendorModifier extends Modifier implements MeleeHitModifierHook, ProjectileHitModifierHook {
+public class MarkModifier extends Modifier implements MeleeHitModifierHook, ProjectileHitModifierHook {
+
+    private static final int TICKS = 20; // 20 tik = 1s
+
 
     @Override
     protected void registerHooks(Builder hookBuilder) {
         super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.PROJECTILE_HIT, ModifierHooks.MELEE_HIT);
+        hookBuilder.addHook(this, ModifierHooks.MELEE_HIT, ModifierHooks.PROJECTILE_HIT);
     }
 
-    public float apply_hurt(Player player, LivingEntity target, ModifierEntry modifier) {
-
-        // 获取当前临时生命值
-        float absorption = player.getAbsorptionAmount();
-
-        // 获取特性等级
+    public void mark_allies(LivingEntity target, ModifierEntry modifier) {
         int level = modifier.getLevel();
-        float extraDamage = (float) (absorption * (1 + (level - 1) * 0.05));
 
-        // 创建伤害源
-        DamageSource damageSource = new DamageSource(
-                player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                        .getHolderOrThrow(DamageTypes.MAGIC)
+        MobEffectInstance effectInstance = new MobEffectInstance(
+                MobEffects.GLOWING,
+                30 * TICKS,
+                1,
+                false,
+                false,
+                false
         );
+        target.addEffect(effectInstance);
 
-        // 应用魔法伤害
-        target.hurt(damageSource, extraDamage);
-        return extraDamage;
+        if (level > 1) {
+            List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
+                    target,
+                    15.0 + 5.0 * level,
+                    level * 2 - 1,
+                    entity -> entity.isAlive() && !entity.hasEffect(MobEffects.GLOWING)
+            );
+
+
+            for (LivingEntity ally : allies) {
+                ally.addEffect(effectInstance);
+            }
+        }
     }
 
     @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         if (context.isFullyCharged() && damageDealt > 0) {
-            LivingEntity attacker = context.getAttacker();
-            LivingEntity target = context.getLivingTarget();
 
-            if (attacker instanceof Player player && target.isAlive()) {
-                apply_hurt(player, target, modifier);
-            }
+            LivingEntity target = context.getLivingTarget();
+            mark_allies(target, modifier);
         }
     }
 
@@ -64,9 +72,8 @@ public class SplendorModifier extends Modifier implements MeleeHitModifierHook, 
     public boolean onProjectileHitEntity(
             ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier,
             Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target) {
-        if (attacker instanceof Player player && target.isAlive()) {
-                apply_hurt(player, target, modifier);
-            }
+        mark_allies(target, modifier);
         return false;
     }
+
 }

@@ -1,8 +1,10 @@
-package com.sthons.inkinessgold.core.modifier;
+package com.sthons.inkinessgold.core.modifier.default_modifier;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.EntityHitResult;
 import slimeknights.tconstruct.library.modifiers.Modifier;
@@ -18,9 +20,7 @@ import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
 
 import javax.annotation.Nullable;
 
-public class BalanceModifier extends Modifier implements MeleeHitModifierHook, ProjectileHitModifierHook {
-    private static final float MIN_HEALTH_GAIN = 1.0f;
-    private static final float HEALTH_MULTIPLIER = 0.025f; // 2.5%伤害转换
+public class SplendorModifier extends Modifier implements MeleeHitModifierHook, ProjectileHitModifierHook {
 
     @Override
     protected void registerHooks(Builder hookBuilder) {
@@ -28,26 +28,34 @@ public class BalanceModifier extends Modifier implements MeleeHitModifierHook, P
         hookBuilder.addHook(this, ModifierHooks.PROJECTILE_HIT, ModifierHooks.MELEE_HIT);
     }
 
-    public void addAbsorption(Player player, ModifierEntry modifier, float damage) {
+    public float apply_hurt(Player player, LivingEntity target, ModifierEntry modifier) {
+
+        // 获取当前临时生命值
+        float absorption = player.getAbsorptionAmount();
+
+        // 获取特性等级
         int level = modifier.getLevel();
+        float extraDamage = (float) (absorption * (1 + (level - 1) * 0.05));
 
-        // 计算应获得的临时生命值
-        float healthGain = damage * HEALTH_MULTIPLIER * level;
-        healthGain = Math.max(healthGain, MIN_HEALTH_GAIN);
+        // 创建伤害源
+        DamageSource damageSource = new DamageSource(
+                player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                        .getHolderOrThrow(DamageTypes.MAGIC)
+        );
 
-        // 应用临时生命值
-        float newAbsorption = player.getAbsorptionAmount() + healthGain;
-
-        player.setAbsorptionAmount(newAbsorption);
+        // 应用魔法伤害
+        target.hurt(damageSource, extraDamage);
+        return extraDamage;
     }
 
     @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         if (context.isFullyCharged() && damageDealt > 0) {
             LivingEntity attacker = context.getAttacker();
-            if (attacker instanceof Player player) {
-                // 获取特性等级
-                addAbsorption(player, modifier, damageDealt + player.getAbsorptionAmount());
+            LivingEntity target = context.getLivingTarget();
+
+            if (attacker instanceof Player player && target.isAlive()) {
+                apply_hurt(player, target, modifier);
             }
         }
     }
@@ -56,10 +64,9 @@ public class BalanceModifier extends Modifier implements MeleeHitModifierHook, P
     public boolean onProjectileHitEntity(
             ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier,
             Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target) {
-        float damage = projectile instanceof AbstractArrow arrow ?
-                (float) arrow.getBaseDamage() : 1.0f; // 默认值
-        Player player = (Player) attacker;
-        addAbsorption(player, modifier, damage + player.getAbsorptionAmount());
+        if (attacker instanceof Player player && target.isAlive()) {
+                apply_hurt(player, target, modifier);
+            }
         return false;
     }
 }

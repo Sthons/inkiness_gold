@@ -13,7 +13,7 @@
     "tconstruct:armor": [
       {
         "level": 1,
-        "name": "inkinessgold:kingly_way"
+        "name": "inkinessgold:armor_kingly_way"
       },
       {
         "level": 1,
@@ -23,7 +23,7 @@
     "tconstruct:shield_core": [
       {
         "level": 1,
-        "name": "inkinessgold:kingly_way"
+        "name": "inkinessgold:armor_kingly_way"
       },
       {
         "level": 1,
@@ -33,7 +33,7 @@
     "tconstruct:plating_helmet": [
       {
         "level": 1,
-        "name": "inkinessgold:kingly_way"
+        "name": "inkinessgold:armor_kingly_way"
       },
       {
         "level": 1,
@@ -43,7 +43,7 @@
     "tconstruct:plating_chestplate": [
       {
         "level": 1,
-        "name": "inkinessgold:kingly_way"
+        "name": "inkinessgold:armor_kingly_way"
       },
       {
         "level": 1,
@@ -53,7 +53,7 @@
     "tconstruct:plating_leggings": [
       {
         "level": 1,
-        "name": "inkinessgold:kingly_way"
+        "name": "inkinessgold:armor_kingly_way"
       },
       {
         "level": 1,
@@ -63,7 +63,7 @@
     "tconstruct:boots_plating": [
       {
         "level": 1,
-        "name": "inkinessgold:kingly_way"
+        "name": "inkinessgold:armor_kingly_way"
       },
       {
         "level": 1,

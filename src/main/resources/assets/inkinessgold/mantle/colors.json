@@ -2,10 +2,12 @@
   "modifier.inkinessgold": {
     "balance": "#FF6B00",
     "splendor": "#FF6B00",
-    "kingly_way": "#FF6B00",
-    "eat_fire": "#FF3E00",
     "mark": "#FFEDDB",
-    "army_destroyer": "#A1978A"
+    "army_destroyer": "#A1978A",
+
+    "armor_mark": "#FFEDDB",
+    "armor_kingly_way": "#FF6B00",
+    "armor_eat_fire": "#FF3E00"
   },
   "material.inkinessgold": {
     "inkiness_gold": "#FF6B00"

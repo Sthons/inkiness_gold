@@ -1,4 +1,4 @@
-package com.sthons.inkinessgold.core.modifier;
+package com.sthons.inkinessgold.core.modifier.armor_modifier;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -14,7 +14,7 @@ import slimeknights.tconstruct.library.module.ModuleHookMap.Builder;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class EatFireModifier extends Modifier implements ModifyDamageModifierHook {
+public class ArmorEatFireModifier extends Modifier implements ModifyDamageModifierHook {
     private static final int TICKS = 20; // 20 tik = 1s
     private static final int MAX_FOOD_LEVEL = 20;
 

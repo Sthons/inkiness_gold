@@ -11,6 +11,7 @@
 
   "itemGroup.inkinessgold.common": "玄金",
 
+
   "modifier.inkinessgold.balance": "制衡",
   "modifier.inkinessgold.balance.flavor": "现在公平了！",
   "modifier.inkinessgold.balance.description": "攻击敌人时根据造成的伤害获得临时生命值（最低1点）\n基础效果:\n  2.5% 转换效率\n升级效果:\n  +2.5% 转换效率",
@@ -19,19 +20,26 @@
   "modifier.inkinessgold.splendor.flavor": "此乃阳谋！",
   "modifier.inkinessgold.splendor.description": "造成等同于临时生命值的额外魔法伤害\n基础效果:\n  100% 转换效率\n升级效果:\n  +5% 转换效率",
 
-  "modifier.inkinessgold.kingly_way": "王道",
-  "modifier.inkinessgold.kingly_way.flavor": "桀桀桀桀！",
-  "modifier.inkinessgold.kingly_way.description": "受到伤害前获得所受伤害百分比的临时生命值（最低1点）\n基础效果:\n  2.5% 转换效率\n升级效果:\n  +2.5% 转换效率",
-
-  "modifier.inkinessgold.eat_fire": "食火",
-  "modifier.inkinessgold.eat_fire.flavor": "哟！味道还不错嘞！",
-  "modifier.inkinessgold.eat_fire.description": "着火时恢复生命值和饱食度，在岩浆里效果翻倍\n基础效果:\n  1 持续时间（秒）\n  1 恢复等级\n  1 饱食度\n升级效果:\n  +1 持续时间（秒）\n  +1 恢复等级\n  +1 饱食度",
-
   "modifier.inkinessgold.mark": "标记",
   "modifier.inkinessgold.mark.flavor": "你！无处可逃！",
   "modifier.inkinessgold.mark.description": "标记攻击目标\n基础效果:\n  1 标记实体数（单次攻击）\n  15 生效范围\n升级效果:\n  +2 标记实体数（单次攻击）\n  +5 生效范围\n标记优先级：\n  1、与攻击目标同种族实体\n  2、与攻击目标同阵营实体",
 
   "modifier.inkinessgold.army_destroyer": "覆军",
   "modifier.inkinessgold.army_destroyer.flavor": "一剑可挑百万军！",
-  "modifier.inkinessgold.army_destroyer.description": "伤害会传导至其他被标记目标\n基础效果:\n  5 可传导实体数\n  20 生效范围\n  80% 传导效率\n升级效果:\n  +2 可传导实体数\n  +5 生效范围\n  +5% 传导效率"
+  "modifier.inkinessgold.army_destroyer.description": "伤害会传导至其他被标记目标\n基础效果:\n  5 可传导实体数\n  20 生效范围\n  80% 传导效率\n升级效果:\n  +2 可传导实体数\n  +5 生效范围\n  +5% 传导效率",
+
+
+  "modifier.inkinessgold.armor_kingly_way": "王道",
+  "modifier.inkinessgold.armor_kingly_way.flavor": "桀桀桀桀！",
+  "modifier.inkinessgold.armor_kingly_way.description": "受到伤害前获得所受伤害百分比的临时生命值（最低1点）\n基础效果:\n  2.5% 转换效率\n升级效果:\n  +2.5% 转换效率",
+
+  "modifier.inkinessgold.armor_eat_fire": "食火",
+  "modifier.inkinessgold.armor_eat_fire.flavor": "哟！味道还不错嘞！",
+  "modifier.inkinessgold.armor_eat_fire.description": "着火时恢复生命值和饱食度，在岩浆里效果翻倍\n基础效果:\n  1 持续时间（秒）\n  1 恢复等级\n  1 饱食度\n升级效果:\n  +1 持续时间（秒）\n  +1 恢复等级\n  +1 饱食度",
+
+  "modifier.inkinessgold.armor_mark": "标记",
+  "modifier.inkinessgold.armor_mark.flavor": "你！无处可逃！",
+  "modifier.inkinessgold.armor_mark.description": "标记攻击目标\n基础效果:\n  1 标记实体数"
+
+
 }

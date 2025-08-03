@@ -1,4 +1,4 @@
-package com.sthons.inkinessgold.core.modifier;
+package com.sthons.inkinessgold.core.modifier.armor_modifier;
 
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -12,7 +12,7 @@ import slimeknights.tconstruct.library.module.ModuleHookMap.Builder;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 
-public class KinglyWayModifier extends Modifier implements ModifyDamageModifierHook {
+public class ArmorKinglyWayModifier extends Modifier implements ModifyDamageModifierHook {
     private static final float MIN_HEALTH_GAIN = 1.0f;
     private static final float HEALTH_MULTIPLIER = 0.025f; // 2.5%伤害转换
 
