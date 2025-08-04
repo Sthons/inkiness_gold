@@ -83,9 +83,6 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
 
     @Override
     public float modifyDamageTaken(@NotNull IToolStackView tool, ModifierEntry modifier, EquipmentContext context, @NotNull EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
-        /*
-        根据周围被标记单位数量获得减伤， num * level
-         */
 
         Player player = (Player) context.getEntity();
         int level = modifier.getLevel();

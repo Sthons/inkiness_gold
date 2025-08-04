@@ -28,6 +28,10 @@
   "modifier.inkinessgold.army_destroyer.flavor": "sweep all before one!",
   "modifier.inkinessgold.army_destroyer.description": "Damage will be transmitted to other marked targets\nBasic effect:\n  Number of 5 conductive entities\n  20 Effective Scope\n  80% conductivity efficiency\nUpgrade effect:\n  +2. Number of conductive entities\n  +5 Effective Scope\n  +5% conductivity efficiency",
 
+  "modifier.inkinessgold.broken_axe": "Broken Axe",
+  "modifier.inkinessgold.broken_axe.flavor": "do you have any pain?",
+  "modifier.inkinessgold.broken_axe.description": "If the attack target has been marked, it will receive additional magic damage at a certain multiplier of the damage already dealt, while also consuming additional tool durability\nBasic effect:\n  50% additional magic damage\n  5% durability loss\nUpgrade effect:\n  +50% additional magic damage\n  +5% durability loss",
+
 
   "modifier.inkinessgold.armor_kingly_way": "Kingly way",
   "modifier.inkinessgold.armor_kingly_way.flavor": "Jie Jie Jie Jie!",
@@ -39,7 +43,7 @@
 
   "modifier.inkinessgold.armor_mark": "Mark",
   "modifier.inkinessgold.armor_mark.flavor": "You! There's nowhere to escape!",
-  "modifier.inkinessgold.armor_mark.description": "Mark attack targets\nBasic effect:\n  1 Number of marked entities"
+  "modifier.inkinessgold.armor_mark.description": "Mark the attacker when under attack\nBasic effect:\n  1 Number of marked entities"
 
 
 }

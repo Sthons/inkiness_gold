@@ -28,6 +28,10 @@
   "modifier.inkinessgold.army_destroyer.flavor": "一剑可挑百万军！",
   "modifier.inkinessgold.army_destroyer.description": "伤害会传导至其他被标记目标\n基础效果:\n  5 可传导实体数\n  20 生效范围\n  80% 传导效率\n升级效果:\n  +2 可传导实体数\n  +5 生效范围\n  +5% 传导效率",
 
+  "modifier.inkinessgold.broken_axe": "裂斧斩将",
+  "modifier.inkinessgold.broken_axe.flavor": "且将首级留下！",
+  "modifier.inkinessgold.broken_axe.description": "若攻击目标已被标记，则使其额外受到已造成伤害一定倍率的魔法伤害，同时额外消耗工具耐久\n基础效果:\n  50% 额外魔法伤害\n  5% 耐久损耗\n升级效果:\n  +50% 额外魔法伤害\n  +5% 耐久损耗",
+
 
   "modifier.inkinessgold.armor_kingly_way": "王道",
   "modifier.inkinessgold.armor_kingly_way.flavor": "桀桀桀桀！",
@@ -39,7 +43,7 @@
 
   "modifier.inkinessgold.armor_mark": "标记",
   "modifier.inkinessgold.armor_mark.flavor": "你！无处可逃！",
-  "modifier.inkinessgold.armor_mark.description": "标记攻击目标\n基础效果:\n  1 标记实体数"
+  "modifier.inkinessgold.armor_mark.description": "受到攻击时标记攻击者\n基础效果:\n  1 标记实体数"
 
 
 }
