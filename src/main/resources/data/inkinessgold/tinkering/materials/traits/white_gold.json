@@ -1,11 +1,11 @@
 {
   "default": [
     {
-      "name": "inkinessgold:army_destroyer",
+      "name": "inkinessgold:mark",
       "level": 1
     },
     {
-      "name": "inkinessgold:mark",
+      "name": "inkinessgold:army_destroyer",
       "level": 1
     }
   ],

@@ -2,26 +2,19 @@ package com.sthons.inkinessgold.core.item;
 
 import com.sthons.inkinessgold.InkinessGoldMod;
 import com.sthons.inkinessgold.core.ModModule;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
 import net.minecraftforge.common.SoundActions;
 import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.fluids.ForgeFlowingFluid;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
-import slimeknights.mantle.registration.deferred.SynchronizedDeferredRegister;
 import slimeknights.mantle.registration.object.FlowingFluidObject;
-import slimeknights.mantle.registration.object.ItemObject;
 import slimeknights.mantle.registration.object.MetalItemObject;
 import slimeknights.tconstruct.world.TinkerWorld;
 
@@ -76,12 +69,12 @@ public class ModCommonItems extends ModModule {
                     .bucket().flowing();
     public static final FlowingFluidObject<ForgeFlowingFluid> MOLTEN_WHITE_GOLD =
             FLUIDS.register("molten_white_gold")
-                    .type(hot().temperature(1296).lightLevel(15))
+                    .type(hot().temperature(900).lightLevel(15))
                     .block(createBurning(MapColor.COLOR_GRAY, 8, 10, 9f))
                     .bucket().flowing();
     public static final FlowingFluidObject<ForgeFlowingFluid> MOLTEN_ZHEN =
             FLUIDS.register("molten_zhen")
-                    .type(common().temperature(1296).lightLevel(15))
+                    .type(common().temperature(900).lightLevel(15))
                     .block(createBurning(MapColor.COLOR_GREEN, 8, 10, 9f))
                     .bucket().flowing();
 

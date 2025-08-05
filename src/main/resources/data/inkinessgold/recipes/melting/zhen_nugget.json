@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "forge:nuggets/zhen"
+  },
+  "result": {
+    "fluid": "inkinessgold:molten_zhen",
+    "amount": 10
+  },
+  "temperature": 900,
+  "time": 10
+}

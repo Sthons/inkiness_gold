@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": { "tag": "tconstruct:casts/multi_use/nugget" },
+  "cast_consumed": false,
+  "fluid": {
+    "fluid": "inkinessgold:molten_inkiness_gold",
+    "amount": 10
+  },
+  "result": "inkinessgold:inkiness_gold_nugget",
+  "cooling_time": 8
+}

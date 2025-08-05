@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "forge:nuggets/white_gold"
+  },
+  "result": {
+    "fluid": "inkinessgold:molten_white_gold",
+    "amount": 10
+  },
+  "temperature": 900,
+  "time": 10
+}

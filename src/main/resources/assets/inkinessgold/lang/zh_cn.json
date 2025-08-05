@@ -5,6 +5,10 @@
   "item.inkinessgold.white_gold": "灵白金",
   "item.inkinessgold.zhen": "鸩石",
 
+  "item.inkinessgold.inkiness_gold_nugget": "玄金粒",
+  "item.inkinessgold.white_gold_nugget": "灵白金粒",
+  "item.inkinessgold.zhen_nugget": "鸩石碎片",
+
   "item.inkinessgold.inkiness_gold_ingot": "玄金锭",
   "item.inkinessgold.white_gold_ingot": "灵白金锭",
   "item.inkinessgold.zhen_ingot": "鸩石锭",
@@ -39,7 +43,8 @@
 
   "modifier.inkinessgold.army_destroyer": "覆军",
   "modifier.inkinessgold.army_destroyer.flavor": "一剑可挑百万军！",
-  "modifier.inkinessgold.army_destroyer.description": "伤害会传导至其他被标记目标\n基础效果:\n  5 可传导实体数\n  20 生效范围\n  80% 传导效率\n升级效果:\n  +2 可传导实体数\n  +5 生效范围\n  +5% 传导效率",
+  "modifier.inkinessgold.army_destroyer.description": "基础伤害会传导至其他被标记目标\n基础效果:\n  5 可传导实体数\n  20 生效范围\n  80% 传导效率\n升级效果:\n  +2 可传导实体数\n  +5 生效范围\n  +5% 传导效率",
+  "modifier.inkinessgold.army_destroyer.armor": "范围内每个标记目标会提供一定减伤（最高30%）\n基础效果:\n  5 有效实体数\n  20 生效范围\n  1% 每单位提供减伤效率\n升级效果:\n  +2 有效实体数\n  +5 生效范围\n  +1% 每单位提供减伤效率",
 
   "modifier.inkinessgold.broken_axe": "裂斧斩将",
   "modifier.inkinessgold.broken_axe.flavor": "且将首级留下！",

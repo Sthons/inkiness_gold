@@ -5,6 +5,10 @@
   "item.inkinessgold.white_gold": "White Gold",
   "item.inkinessgold.zhen": "Zhen",
 
+  "item.inkinessgold.inkiness_gold_nugget": "Inkiness Gold Nugget",
+  "item.inkinessgold.white_gold_nugget": "White Gold Nugget",
+  "item.inkinessgold.zhen_nugget": "Zhen Debris",
+
   "item.inkinessgold.inkiness_gold_ingot": "Inkiness Gold Ingot",
   "item.inkinessgold.white_gold_ingot": "White Gold Ingot",
   "item.inkinessgold.zhen_ingot": "Zhen Ingot",
@@ -39,7 +43,8 @@
 
   "modifier.inkinessgold.army_destroyer": "Army Destroyer",
   "modifier.inkinessgold.army_destroyer.flavor": "sweep all before one!",
-  "modifier.inkinessgold.army_destroyer.description": "Damage will be transmitted to other marked targets\nBasic effect:\n  Number of 5 conductive entities\n  20 Effective Scope\n  80% conductivity efficiency\nUpgrade effect:\n  +2. Number of conductive entities\n  +5 Effective Scope\n  +5% conductivity efficiency",
+  "modifier.inkinessgold.army_destroyer.description": "Basic Damage will be transmitted to other marked targets\nBasic effect:\n  Number of 5 conductive entities\n  20 Effective Scope\n  80% conductivity efficiency\nUpgrade effect:\n  +2. Number of conductive entities\n  +5 Effective Scope\n  +5% conductivity efficiency",
+  "modifier.inkinessgold.army_destroyer.armor": "Each marked target within the range will provide a certain reduction in damage (up to 30%)\nBasic effect:\n  5 Effective Entity Numbers\n  20 Effective Scope\n  1% provides injury reduction efficiency per unit\nUpgrade effect:\n  +2 Effective Entity Numbers\n  +5 Effective Scope\n  +1% provides injury reduction efficiency per unit",
 
   "modifier.inkinessgold.broken_axe": "Broken Axe",
   "modifier.inkinessgold.broken_axe.flavor": "do you have any pain?",
