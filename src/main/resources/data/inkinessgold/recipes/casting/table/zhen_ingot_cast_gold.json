@@ -1,0 +1,11 @@
+{
+  "type": "tconstruct:casting_table",
+  "cast": { "tag": "tconstruct:casts/multi_use/ingot" },
+  "cast_consumed": false,
+  "fluid": {
+    "fluid": "inkinessgold:molten_zhen",
+    "amount": 90
+  },
+  "result": "inkinessgold:zhen_ingot",
+  "cooling_time": 75
+}

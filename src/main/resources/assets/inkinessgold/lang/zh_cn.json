@@ -1,16 +1,29 @@
 {
-  "item.inkinessgold.inkiness_gold": "玄金",
-  "item.inkinessgold.inkiness_gold_ingot": "玄金锭",
-  "item.inkinessgold.molten_inkiness_gold_bucket": "熔融玄金桶",
-
-  "block.inkinessgold.inkiness_gold_block": "玄金块",
-
-  "fluid_type.inkinessgold.molten_inkiness_gold": "熔融玄金",
-
-  "material.inkinessgold.inkiness_gold": "玄金",
-
   "itemGroup.inkinessgold.common": "玄金",
 
+  "item.inkinessgold.inkiness_gold": "玄金",
+  "item.inkinessgold.white_gold": "灵白金",
+  "item.inkinessgold.zhen": "鸩石",
+
+  "item.inkinessgold.inkiness_gold_ingot": "玄金锭",
+  "item.inkinessgold.white_gold_ingot": "灵白金锭",
+  "item.inkinessgold.zhen_ingot": "鸩石锭",
+
+  "item.inkinessgold.molten_inkiness_gold_bucket": "熔融玄金桶",
+  "item.inkinessgold.molten_white_gold_bucket": "熔融灵白金桶",
+  "item.inkinessgold.molten_zhen_bucket": "熔融鸩石桶",
+
+  "block.inkinessgold.inkiness_gold_block": "玄金块",
+  "block.inkinessgold.white_gold_block": "灵白金块",
+  "block.inkinessgold.zhen_block": "鸩石块",
+
+  "fluid_type.inkinessgold.molten_inkiness_gold": "熔融玄金",
+  "fluid_type.inkinessgold.molten_white_gold": "熔融灵白金",
+  "fluid_type.inkinessgold.molten_zhen": "熔融鸩石",
+
+  "material.inkinessgold.inkiness_gold": "玄金",
+  "material.inkinessgold.white_gold": "灵白金",
+  "material.inkinessgold.zhen": "鸩石",
 
   "modifier.inkinessgold.balance": "制衡",
   "modifier.inkinessgold.balance.flavor": "现在公平了！",

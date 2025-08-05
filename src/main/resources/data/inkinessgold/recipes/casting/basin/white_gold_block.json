@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_basin",
+  "fluid": {
+    "fluid": "inkinessgold:molten_white_gold",
+    "amount": 810
+  },
+  "result": "inkinessgold:white_gold_block",
+  "cooling_time": 100
+}

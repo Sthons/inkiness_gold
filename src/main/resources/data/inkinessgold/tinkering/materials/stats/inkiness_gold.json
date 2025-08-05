@@ -2,57 +2,57 @@
   "stats": {
     "tconstruct:binding": {},
     "tconstruct:head": {
-      "durability": 1600,
-      "mining_speed": 12,
+      "durability": 1200,
+      "mining_speed": 8,
       "mining_tier": "minecraft:netherite",
-      "melee_attack": 10
+      "melee_attack": 3
     },
     "tconstruct:handle": {
       "durability": 0.20,
       "mining_speed": 0.15,
-      "melee_speed": -0.10,
+      "melee_speed": 0.10,
       "melee_damage": 0.10
     },
     "tconstruct:limb": {
-      "durability": 1600,
-      "draw_speed": 0.60,
-      "velocity": 0.60,
-      "accuracy": 0.60
+      "durability": 1100,
+      "draw_speed": 0.15,
+      "velocity": 0.15,
+      "accuracy": 0.15
     },
     "tconstruct:grip": {
-      "durability": 1.60,
-      "accuracy": 1,
-      "melee_damage": 4
+      "durability": 0.20,
+      "accuracy": 0.40,
+      "melee_damage": 1
     },
     "tconstruct:maille": {},
     "tconstruct:plating_helmet": {
-      "armor": 11,
-      "durability": 1200,
-      "knockback_resistance": 0.5,
-      "toughness": 11
+      "armor": 4,
+      "durability": 600,
+      "knockback_resistance": 0.50,
+      "toughness": 4
     },
     "tconstruct:plating_chestplate": {
-      "armor": 15,
-      "durability": 1600,
-      "knockback_resistance": 0.5,
-      "toughness": 15
+      "armor": 5,
+      "durability": 800,
+      "knockback_resistance": 0.50,
+      "toughness": 5
     },
     "tconstruct:plating_leggings": {
-      "armor": 12,
-      "durability": 1400,
-      "knockback_resistance": 0.5,
-      "toughness": 12
+      "armor": 4.50,
+      "durability": 700,
+      "knockback_resistance": 0.50,
+      "toughness": 4.50
     },
     "tconstruct:plating_boots": {
-      "armor": 9,
-      "durability": 900,
-      "knockback_resistance": 0.5,
-      "toughness": 9
+      "armor": 3.50,
+      "durability": 450,
+      "knockback_resistance": 0.50,
+      "toughness": 3.50
     },
     "tconstruct:plating_shield": {
       "armor": 7,
-      "durability": 700,
-      "knockback_resistance": 0.5,
+      "durability": 350,
+      "knockback_resistance": 0.50,
       "toughness": 7
     }
   }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "inkinessgold:zhen_block"
+    }
+  ],
+  "result": {
+    "item": "inkinessgold:zhen_ingot",
+    "count": 9
+  }
+}

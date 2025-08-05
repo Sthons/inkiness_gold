@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "inkinessgold:zhen",
+  "temperature": 1296,
+  "result": {
+    "fluid": "inkinessgold:molten_zhen",
+    "amount": 90
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "tag": "forge:storage_blocks/zhen"
+  },
+  "value": 9,
+  "needed": 1,
+  "material": "inkinessgold:zhen",
+  "leftover": {
+    "tag": "forge:ingots/zhen"
+  }
+}

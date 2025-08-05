@@ -13,6 +13,8 @@
     "armor_eat_fire": "#FF3E00"
   },
   "material.inkinessgold": {
-    "inkiness_gold": "#FF6B00"
+    "inkiness_gold": "#FF6B00",
+    "white_gold": "#FFF7EA",
+    "zhen": "#018724"
   }
 }
