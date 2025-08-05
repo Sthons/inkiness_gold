@@ -32,6 +32,14 @@
   "modifier.inkinessgold.broken_axe.flavor": "且将首级留下！",
   "modifier.inkinessgold.broken_axe.description": "若攻击目标已被标记，则使其额外受到已造成伤害一定倍率的魔法伤害，同时额外消耗工具耐久\n基础效果:\n  50% 额外魔法伤害\n  5% 耐久损耗\n升级效果:\n  +50% 额外魔法伤害\n  +5% 耐久损耗",
 
+  "modifier.inkinessgold.poisonous_bone": "伺毒之骨",
+  "modifier.inkinessgold.poisonous_bone.flavor": "毒毒毒毒毒！",
+  "modifier.inkinessgold.poisonous_bone.description": "攻击时给予自身中毒效果\n给与攻击目标等同于自身中毒等级的虚弱效果\n基础效果:\n  1 药水等级\n  10 持续时间（秒）\n  10 最大药水等级\n升级效果:\n  +1 持续时间（秒）\n  +10 最大药水等级",
+
+  "modifier.inkinessgold.zhen": "鸩",
+  "modifier.inkinessgold.zhen.flavor": "力量的代价！",
+  "modifier.inkinessgold.zhen.description": "攻击时根据自身中毒效果等级造成额外魔法伤害\n基础效果:\n  100% 额外伤害（中毒效果等级）\n升级效果:\n  +100% 额外伤害（中毒效果等级）\n代价:\n  1、攻击失败时对自身造成等同于 中毒效果等级 的魔法伤害\n  2、移除自身中毒效果",
+
 
   "modifier.inkinessgold.armor_kingly_way": "王道",
   "modifier.inkinessgold.armor_kingly_way.flavor": "桀桀桀桀！",

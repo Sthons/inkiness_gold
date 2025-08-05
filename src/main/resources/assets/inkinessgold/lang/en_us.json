@@ -32,6 +32,14 @@
   "modifier.inkinessgold.broken_axe.flavor": "do you have any pain?",
   "modifier.inkinessgold.broken_axe.description": "If the attack target has been marked, it will receive additional magic damage at a certain multiplier of the damage already dealt, while also consuming additional tool durability\nBasic effect:\n  50% additional magic damage\n  5% durability loss\nUpgrade effect:\n  +50% additional magic damage\n  +5% durability loss",
 
+  "modifier.inkinessgold.poisonous_bone": "Poison Bone",
+  "modifier.inkinessgold.poisonous_bone.flavor": "Poison！Poison！Poison！",
+  "modifier.inkinessgold.poisonous_bone.description": "Give self poisoning effect during attack\nGive the attack target a weakened effect equivalent to their own poisoning level\nBasic effect:\n  1 level of potion\n  10 Duration (seconds)\n  10 Maximum Potion Levels\nUpgrade effect:\n  +1 Duration (seconds)\n  +10 Maximum Potion Levels",
+
+  "modifier.inkinessgold.zhen": "Zhen",
+  "modifier.inkinessgold.zhen.flavor": "Power Overwhelming!",
+  "modifier.inkinessgold.zhen.description": "When attacking, deal additional magic damage based on your own poisoning effect level\nBasic effect:\n  100% additional damage (poisoning effect level)\nUpgrade effect:\n  +100% additional damage (poisoning effect level)\nCost:\n  1. When the attack fails, it causes magic damage equivalent to the level of poisoning effect to itself\n  2. Remove the self poisoning effect",
+
 
   "modifier.inkinessgold.armor_kingly_way": "Kingly way",
   "modifier.inkinessgold.armor_kingly_way.flavor": "Jie Jie Jie Jie!",

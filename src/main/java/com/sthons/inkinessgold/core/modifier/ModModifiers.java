@@ -31,6 +31,8 @@ public class ModModifiers {
     public static final StaticModifier<Modifier> MARK = MODIFIERS.register("mark", MarkModifier::new);
     public static final StaticModifier<Modifier> ARMYDESTROYER = MODIFIERS.register("army_destroyer", ArmyDestroyerModifier::new);
     public static final StaticModifier<Modifier> BROKENAXE = MODIFIERS.register("broken_axe", BrokenAxeModifier::new);
+    public static final StaticModifier<Modifier> POISONOUSBONE = MODIFIERS.register("poisonous_bone", PoisonousBoneModifier::new);
+    public static final StaticModifier<Modifier> ZHEN = MODIFIERS.register("zhen", ZhenModifier::new);
 
     // armor_modifier
     public static final StaticModifier<Modifier> ARMOR_KINGLYWAY = MODIFIERS.register("armor_kingly_way", ArmorKinglyWayModifier::new);
