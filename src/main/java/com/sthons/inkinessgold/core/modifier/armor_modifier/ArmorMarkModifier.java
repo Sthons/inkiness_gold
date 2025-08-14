@@ -28,7 +28,7 @@ public class ArmorMarkModifier extends Modifier implements ModifyDamageModifierH
         hookBuilder.addHook(this, ModifierHooks.MODIFY_DAMAGE);
     }
 
-    public void mark_allies(LivingEntity target, ModifierEntry modifier) {
+    public void markAllies(LivingEntity target, ModifierEntry modifier) {
         int level = modifier.getLevel();
 
         MobEffectInstance effectInstance = new MobEffectInstance(

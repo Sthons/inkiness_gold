@@ -31,7 +31,7 @@ public class MarkModifier extends Modifier implements MeleeHitModifierHook, Proj
         hookBuilder.addHook(this, ModifierHooks.MELEE_HIT, ModifierHooks.PROJECTILE_HIT);
     }
 
-    public void mark_allies(LivingEntity target, ModifierEntry modifier) {
+    public void markAllies(LivingEntity target, ModifierEntry modifier) {
         int level = modifier.getLevel();
 
         MobEffectInstance effectInstance = new MobEffectInstance(
@@ -64,7 +64,7 @@ public class MarkModifier extends Modifier implements MeleeHitModifierHook, Proj
         if (context.isFullyCharged() && damageDealt > 0) {
 
             LivingEntity target = context.getLivingTarget();
-            mark_allies(target, modifier);
+            markAllies(target, modifier);
         }
     }
 
@@ -72,7 +72,7 @@ public class MarkModifier extends Modifier implements MeleeHitModifierHook, Proj
     public boolean onProjectileHitEntity(
             ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier,
             Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target) {
-        mark_allies(target, modifier);
+        markAllies(target, modifier);
         return false;
     }
 

@@ -1,6 +1,7 @@
 package com.sthons.inkinessgold.core.modifier.default_modifier;
 
 import com.sthons.inkinessgold.core.util.EntityQueryUtils;
+import com.sthons.inkinessgold.core.util.ModifierHookUtils;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -36,15 +37,57 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
     @Override
     protected void registerHooks(Builder hookBuilder) {
         super.registerHooks(hookBuilder);
-        hookBuilder.addHook(this, ModifierHooks.PROJECTILE_HIT, ModifierHooks.MELEE_HIT);
+        hookBuilder.addHook(this, ModifierHooks.PROJECTILE_HIT, ModifierHooks.MELEE_HIT, ModifierHooks.MODIFY_DAMAGE);
     }
 
+    @Override
+    public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
+        if (context.isFullyCharged() && damageDealt > 0) {
 
-    public void damage_transmission(Player player, LivingEntity target, ModifierEntry modifier, float damage) {
+            LivingEntity attacker = context.getAttacker();
+            LivingEntity target = context.getLivingTarget();
+            int level = modifier.getLevel();
+            DamageSource damageSource = new DamageSource(
+                    attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                            .getHolderOrThrow(DamageTypes.MAGIC)
+            );
+
+            if (target.hasEffect(MobEffects.GLOWING)) {
+                List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
+                        target,
+                        15.0 + 5.0 * level,
+                        3 + level * 2,
+                        entity -> entity.isAlive() && entity.hasEffect(MobEffects.GLOWING)
+                );
+
+                for (LivingEntity ally : allies) {
+                    ToolAttackContext _context = new ToolAttackContext(
+                            context.getAttacker(),
+                            context.getPlayerAttacker(),
+                            context.getHand(),
+                            ally,
+                            ally,
+                            context.isCritical(),
+                            context.getCooldown(),
+                            context.isExtraAttack()
+                    );
+                    ModifierHookUtils.triggerMeleeHitHooks(tool, this, ModifierHooks.MELEE_HIT, _context, damageDealt);
+                    ally.hurt(damageSource, (float) (damageDealt * (0.75 + (0.05 * level))));
+                }
+            }
+        }
+    }
+
+    @Override
+    public boolean onProjectileHitEntity(
+            ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier,
+            Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target) {
+        AbstractArrow arrow = (AbstractArrow) projectile;
+
         int level = modifier.getLevel();
 
         DamageSource damageSource = new DamageSource(
-                player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
                         .getHolderOrThrow(DamageTypes.MAGIC)
         );
 
@@ -57,27 +100,10 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
             );
 
             for (LivingEntity ally : allies) {
-                ally.hurt(damageSource, (float) (damage * (0.75 + (0.05 * level))));
+                ally.hurt(damageSource, (float) ((float) arrow.getBaseDamage() * (0.75 + (0.05 * level))));
             }
         }
-    }
 
-    @Override
-    public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
-        if (context.isFullyCharged() && damageDealt > 0) {
-
-            LivingEntity attacker = context.getAttacker();
-            LivingEntity target = context.getLivingTarget();
-            damage_transmission((Player) attacker, target, modifier, damageDealt);
-        }
-    }
-
-    @Override
-    public boolean onProjectileHitEntity(
-            ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier,
-            Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target) {
-        AbstractArrow arrow = (AbstractArrow) projectile;
-        damage_transmission((Player) attacker, target, modifier, (float) arrow.getBaseDamage());
         return false;
     }
 
