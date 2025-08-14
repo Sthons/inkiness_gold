@@ -1,0 +1,44 @@
+{
+  "default": [
+    {
+      "name": "inkinessgold:mark",
+      "level": 1
+    },
+    {
+      "name": "inkinessgold:army_destroyer",
+      "level": 1
+    }
+  ],
+  "perStat": {
+    "tconstruct:shield_core": [
+      {
+        "level": 1,
+        "name": "inkinessgold:armor_mark"
+      }
+    ],
+    "tconstruct:plating_helmet": [
+      {
+        "level": 1,
+        "name": "inkinessgold:armor_mark"
+      }
+    ],
+    "tconstruct:plating_chestplate": [
+      {
+        "level": 1,
+        "name": "inkinessgold:armor_mark"
+      }
+    ],
+    "tconstruct:plating_leggings": [
+      {
+        "level": 1,
+        "name": "inkinessgold:armor_mark"
+      }
+    ],
+    "tconstruct:boots_plating": [
+      {
+        "level": 1,
+        "name": "inkinessgold:armor_mark"
+      }
+    ]
+  }
+}

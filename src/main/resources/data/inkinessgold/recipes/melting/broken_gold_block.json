@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "forge:storage_blocks/broken_gold"
+  },
+  "result": {
+    "fluid": "inkinessgold:molten_broken_gold",
+    "amount": 810
+  },
+  "temperature": 900,
+  "time": 360
+}
