@@ -47,9 +47,9 @@
   "modifier.inkinessgold.army_destroyer.ranged": "When shooting hits, the damage will be transmitted to other marked targets\nBasic effect:\n  Number of 5 conductive entities\n  20 Effective Scope\n  80% transmission efficiency\n  100% Special effect transmission efficiency\nUpgrade effect:\n  +2. Number of conductive entities\n  +5 Effective Scope\n  +5% transmission efficiency",
   "modifier.inkinessgold.army_destroyer.armor": "Each marked target within the range will provide a certain reduction in damage (up to 30%)\nBasic effect:\n  5 Effective Entity Numbers\n  20 Effective Scope\n  1% provides injury reduction efficiency per unit\nUpgrade effect:\n  +2 Effective Entity Numbers\n  +5 Effective Scope\n  +1% provides injury reduction efficiency per unit",
 
-  "modifier.inkinessgold.broken_axe": "Broken",
-  "modifier.inkinessgold.broken_axe.flavor": "do you have any pain?",
-  "modifier.inkinessgold.broken_axe.description": "If the attack target has been marked, it will receive additional magic damage at a certain multiplier of the damage already dealt, while also consuming additional tool durability\nBasic effect:\n  50% additional magic damage\n  5% durability loss\nUpgrade effect:\n  +50% additional magic damage\n  +5% durability loss",
+  "modifier.inkinessgold.broken": "Broken",
+  "modifier.inkinessgold.broken.flavor": "do you have any pain?",
+  "modifier.inkinessgold.broken.description": "If the attack target has been marked, it will receive additional magic damage at a certain multiplier of the damage already dealt, while also consuming additional tool durability\nBasic effect:\n  50% additional magic damage\n  5% durability loss\nUpgrade effect:\n  +50% additional magic damage\n  +5% durability loss",
 
   "modifier.inkinessgold.poisonous_bone": "Poison Bone",
   "modifier.inkinessgold.poisonous_bone.flavor": "Poison！Poison！Poison！",
