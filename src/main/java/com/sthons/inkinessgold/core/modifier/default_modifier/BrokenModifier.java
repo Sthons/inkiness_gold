@@ -16,7 +16,7 @@ import slimeknights.tconstruct.library.tools.stat.ToolStats;
 import slimeknights.tconstruct.tools.TinkerModifiers;
 import slimeknights.tconstruct.tools.modifiers.slotless.OverslimeModifier;
 
-public class BrokenAxeModifier extends Modifier implements MeleeHitModifierHook {
+public class BrokenModifier extends Modifier implements MeleeHitModifierHook {
 
     @Override
     protected void registerHooks(Builder hookBuilder) {

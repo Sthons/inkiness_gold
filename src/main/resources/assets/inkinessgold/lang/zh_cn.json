@@ -47,8 +47,8 @@
   "modifier.inkinessgold.army_destroyer.ranged": "射击命中时，伤害会传导至其他被标记目标\n基础效果:\n  5 可传导实体数\n  20 生效范围\n  80% 传导效率\n  100% 特效传导效率\n升级效果:\n  +2 可传导实体数\n  +5 生效范围\n  +5% 传导效率",
   "modifier.inkinessgold.army_destroyer.armor": "范围内每个标记目标会提供一定减伤（最高30%）\n基础效果:\n  5 有效实体数\n  20 生效范围\n  1% 每单位提供减伤效率\n升级效果:\n  +2 有效实体数\n  +5 生效范围\n  +1% 每单位提供减伤效率",
 
-  "modifier.inkinessgold.broken_axe": "裂斧斩将",
-  "modifier.inkinessgold.broken_axe.flavor": "且将首级留下！",
+  "modifier.inkinessgold.broken_axe": "破碎",
+  "modifier.inkinessgold.broken_axe.flavor": "苦痛！",
   "modifier.inkinessgold.broken_axe.description": "若攻击目标已被标记，则使其额外受到已造成伤害一定倍率的魔法伤害，同时额外消耗工具耐久\n基础效果:\n  50% 额外魔法伤害\n  5% 耐久损耗\n升级效果:\n  +50% 额外魔法伤害\n  +5% 耐久损耗",
 
   "modifier.inkinessgold.poisonous_bone": "伺毒之骨",
