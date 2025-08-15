@@ -5,13 +5,13 @@
       "durability": 800,
       "mining_speed": 4,
       "mining_tier": "minecraft:diamond",
-      "melee_attack": 2
+      "melee_attack": 0
     },
     "tconstruct:handle": {
       "durability": 0.20,
       "mining_speed": 0.00,
       "melee_speed": 0.10,
-      "melee_damage": 0.05
+      "melee_damage": -0.10
     },
     "tconstruct:limb": {
       "durability": 700,

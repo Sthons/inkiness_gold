@@ -5,6 +5,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.EntityHitResult;
 import slimeknights.tconstruct.library.modifiers.Modifier;
@@ -28,7 +29,7 @@ public class SplendorModifier extends Modifier implements MeleeHitModifierHook, 
         hookBuilder.addHook(this, ModifierHooks.PROJECTILE_HIT, ModifierHooks.MELEE_HIT);
     }
 
-    public float apply_hurt(Player player, LivingEntity target, ModifierEntry modifier) {
+    public float applyHurt(Player player, LivingEntity target, ModifierEntry modifier, float damageDealt) {
 
         // 获取当前临时生命值
         float absorption = player.getAbsorptionAmount();
@@ -45,6 +46,7 @@ public class SplendorModifier extends Modifier implements MeleeHitModifierHook, 
 
         // 应用魔法伤害
         target.hurt(damageSource, extraDamage);
+
         return extraDamage;
     }
 
@@ -55,7 +57,7 @@ public class SplendorModifier extends Modifier implements MeleeHitModifierHook, 
             LivingEntity target = context.getLivingTarget();
 
             if (attacker instanceof Player player && target.isAlive()) {
-                apply_hurt(player, target, modifier);
+                applyHurt(player, target, modifier, damageDealt);
             }
         }
     }
@@ -65,8 +67,9 @@ public class SplendorModifier extends Modifier implements MeleeHitModifierHook, 
             ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier,
             Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target) {
         if (attacker instanceof Player player && target.isAlive()) {
-                apply_hurt(player, target, modifier);
-            }
+            AbstractArrow arrow = (AbstractArrow) projectile;
+            applyHurt(player, target, modifier, (float) arrow.getBaseDamage());
+        }
         return false;
     }
 }

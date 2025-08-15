@@ -15,6 +15,7 @@
   "material.inkinessgold": {
     "inkiness_gold": "#FF6B00",
     "white_gold": "#FFF7EA",
+    "broken_gold": "#A1978A",
     "zhen": "#018724"
   }
 }

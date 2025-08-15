@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "inkinessgold:broken_gold_ingot"
+    }
+  ],
+  "result": {
+    "item": "inkinessgold:broken_gold_nugget",
+    "count": 9
+  }
+}

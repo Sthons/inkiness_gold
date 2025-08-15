@@ -3,13 +3,27 @@
     {
       "name": "inkinessgold:mark",
       "level": 1
-    },
-    {
-      "name": "inkinessgold:army_destroyer",
-      "level": 1
     }
   ],
   "perStat": {
+    "tconstruct:handle.broad_axe_head": [
+      {
+        "level": 10,
+        "name": "inkinessgold:army_destroyer"
+      }
+    ],
+    "tconstruct:binding": [
+      {
+        "level": 1,
+        "name": "inkinessgold:army_destroyer"
+      }
+    ],
+    "tconstruct:limb": [
+      {
+        "level": 1,
+        "name": "inkinessgold:army_destroyer"
+      }
+    ],
     "tconstruct:shield_core": [
       {
         "level": 1,

@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:material",
+  "ingredient": {
+    "tag": "forge:storage_blocks/broken_gold"
+  },
+  "value": 9,
+  "needed": 1,
+  "material": "inkinessgold:broken_gold",
+  "leftover": {
+    "tag": "forge:ingots/broken_gold"
+  }
+}

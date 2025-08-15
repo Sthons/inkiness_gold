@@ -3,30 +3,37 @@
 
   "item.inkinessgold.inkiness_gold": "Inkiness Gold",
   "item.inkinessgold.white_gold": "White Gold",
+  "item.inkinessgold.broken_gold": "Broken Gold",
   "item.inkinessgold.zhen": "Zhen",
 
   "item.inkinessgold.inkiness_gold_nugget": "Inkiness Gold Nugget",
   "item.inkinessgold.white_gold_nugget": "White Gold Nugget",
+  "item.inkinessgold.broken_gold_nugget": "Broken Gold Nugget",
   "item.inkinessgold.zhen_nugget": "Zhen Debris",
 
   "item.inkinessgold.inkiness_gold_ingot": "Inkiness Gold Ingot",
   "item.inkinessgold.white_gold_ingot": "White Gold Ingot",
+  "item.inkinessgold.broken_gold_ingot": "Broken Gold Ingot",
   "item.inkinessgold.zhen_ingot": "Zhen Ingot",
 
   "item.inkinessgold.molten_inkiness_gold_bucket": "Bucket of Molten Inkiness Gold",
   "item.inkinessgold.molten_white_gold_bucket": "Bucket of Molten White Gold",
+  "item.inkinessgold.molten_broken_gold_bucket": "Bucket of Molten Broken Gold",
   "item.inkinessgold.molten_zhen_bucket": "Bucket of Molten Zhen",
 
   "block.inkinessgold.inkiness_gold_block": "Block of Inkiness Gold",
   "block.inkinessgold.white_gold_block": "Block of White Gold",
+  "block.inkinessgold.broken_gold_block": "Block of Broken Gold",
   "block.inkinessgold.zhen_block": "Block of Zhen",
 
   "fluid_type.inkinessgold.molten_inkiness_gold": "Molten Inkiness Gold",
   "fluid_type.inkinessgold.molten_white_gold": "Molten White Gold",
+  "fluid_type.inkinessgold.molten_broken_gold": "Molten Broken Gold",
   "fluid_type.inkinessgold.molten_zhen": "Molten Zhen",
 
   "material.inkinessgold.inkiness_gold": "Inkiness Gold",
   "material.inkinessgold.white_gold": "White Gold",
+  "material.inkinessgold.broken_gold": "Broken Gold",
   "material.inkinessgold.zhen": "Zhen",
 
   "modifier.inkinessgold.balance": "Balance",

@@ -31,9 +31,6 @@ import java.util.List;
 
 public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierHook, ProjectileHitModifierHook, ModifyDamageModifierHook {
 
-    private static final int TICKS = 20; // 20 tik = 1s
-
-
     @Override
     protected void registerHooks(Builder hookBuilder) {
         super.registerHooks(hookBuilder);
@@ -47,32 +44,37 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
             LivingEntity attacker = context.getAttacker();
             LivingEntity target = context.getLivingTarget();
             int level = modifier.getLevel();
-            DamageSource damageSource = new DamageSource(
-                    attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                            .getHolderOrThrow(DamageTypes.MAGIC)
-            );
+            float extraDamage = (float) (damageDealt * (0.75 + (0.05 * level)));
 
-            if (target.hasEffect(MobEffects.GLOWING)) {
-                List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
-                        target,
-                        15.0 + 5.0 * level,
-                        3 + level * 2,
-                        entity -> entity.isAlive() && entity.hasEffect(MobEffects.GLOWING)
+            if (attacker instanceof Player player && target.isAlive()) {
+
+                DamageSource damageSource = new DamageSource(
+                        player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                                .getHolderOrThrow(DamageTypes.MAGIC)
                 );
 
-                for (LivingEntity ally : allies) {
-                    ToolAttackContext _context = new ToolAttackContext(
-                            context.getAttacker(),
-                            context.getPlayerAttacker(),
-                            context.getHand(),
-                            ally,
-                            ally,
-                            context.isCritical(),
-                            context.getCooldown(),
-                            context.isExtraAttack()
+                if (target.hasEffect(MobEffects.GLOWING)) {
+                    List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
+                            target,
+                            15.0 + 5.0 * level,
+                            3 + level * 2,
+                            entity -> entity.isAlive() && entity.hasEffect(MobEffects.GLOWING)
                     );
-                    ModifierHookUtils.triggerMeleeHitHooks(tool, this, ModifierHooks.MELEE_HIT, _context, damageDealt);
-                    ally.hurt(damageSource, (float) (damageDealt * (0.75 + (0.05 * level))));
+
+                    for (LivingEntity ally : allies) {
+                        ToolAttackContext _context = new ToolAttackContext(
+                                context.getAttacker(),
+                                context.getPlayerAttacker(),
+                                context.getHand(),
+                                ally,
+                                ally,
+                                context.isCritical(),
+                                context.getCooldown(),
+                                context.isExtraAttack()
+                        );
+                        ModifierHookUtils.triggerMeleeHitHooks(tool, this, ModifierHooks.MELEE_HIT, _context, damageDealt);
+                        ally.hurt(damageSource, extraDamage);
+                    }
                 }
             }
         }
@@ -85,22 +87,27 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
         AbstractArrow arrow = (AbstractArrow) projectile;
 
         int level = modifier.getLevel();
+        float extraDamage = (float) (arrow.getBaseDamage() * (0.75 + (0.05 * level)));
 
-        DamageSource damageSource = new DamageSource(
-                attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                        .getHolderOrThrow(DamageTypes.MAGIC)
-        );
+        if (attacker instanceof Player player && target.isAlive()) {
 
-        if (target.hasEffect(MobEffects.GLOWING)) {
-            List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
-                    target,
-                    15.0 + 5.0 * level,
-                    3 + level * 2,
-                    entity -> entity.isAlive() && entity.hasEffect(MobEffects.GLOWING)
+
+            DamageSource damageSource = new DamageSource(
+                    player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                            .getHolderOrThrow(DamageTypes.MAGIC)
             );
 
-            for (LivingEntity ally : allies) {
-                ally.hurt(damageSource, (float) ((float) arrow.getBaseDamage() * (0.75 + (0.05 * level))));
+            if (target.hasEffect(MobEffects.GLOWING)) {
+                List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
+                        target,
+                        15.0 + 5.0 * level,
+                        3 + level * 2,
+                        entity -> entity.isAlive() && entity.hasEffect(MobEffects.GLOWING)
+                );
+
+                for (LivingEntity ally : allies) {
+                    ally.hurt(damageSource, extraDamage);
+                }
             }
         }
 
