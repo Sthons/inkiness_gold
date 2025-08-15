@@ -6,9 +6,9 @@
     }
   ],
   "perStat": {
-    "tconstruct:handle.broad_axe_head": [
+    "tconstruct:handle": [
       {
-        "level": 10,
+        "level": 1,
         "name": "inkinessgold:army_destroyer"
       }
     ],
