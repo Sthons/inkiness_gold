@@ -1,5 +1,6 @@
 package com.sthons.inkinessgold.core.modifier.default_modifier;
 
+import com.sthons.inkinessgold.core.effect.ModEffects;
 import com.sthons.inkinessgold.core.util.EntityQueryUtils;
 import com.sthons.inkinessgold.core.util.ModifierHookUtils;
 import net.minecraft.core.registries.Registries;
@@ -53,12 +54,12 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
                                 .getHolderOrThrow(DamageTypes.MAGIC)
                 );
 
-                if (target.hasEffect(MobEffects.GLOWING)) {
+                if (target.hasEffect(ModEffects.CUSTOM_GLOW.get())) {
                     List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
                             target,
                             15.0 + 5.0 * level,
                             3 + level * 2,
-                            entity -> entity.isAlive() && entity.hasEffect(MobEffects.GLOWING)
+                            entity -> entity.isAlive() && entity.hasEffect(ModEffects.CUSTOM_GLOW.get())
                     );
 
                     for (LivingEntity ally : allies) {
@@ -97,12 +98,12 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
                             .getHolderOrThrow(DamageTypes.MAGIC)
             );
 
-            if (target.hasEffect(MobEffects.GLOWING)) {
+            if (target.hasEffect(ModEffects.CUSTOM_GLOW.get())) {
                 List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
                         target,
                         15.0 + 5.0 * level,
                         3 + level * 2,
-                        entity -> entity.isAlive() && entity.hasEffect(MobEffects.GLOWING)
+                        entity -> entity.isAlive() && entity.hasEffect(ModEffects.CUSTOM_GLOW.get())
                 );
 
                 for (LivingEntity ally : allies) {
@@ -124,7 +125,7 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
                 player,
                 15.0 + 5.0 * level,
                 3 + level * 2,
-                entity -> entity.isAlive() && entity.hasEffect(MobEffects.GLOWING)
+                entity -> entity.isAlive() && entity.hasEffect(ModEffects.CUSTOM_GLOW.get())
         );
 
         double reduce_injuries = Math.min(allies.size() * level / 100.00, 0.30);

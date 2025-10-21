@@ -1,6 +1,8 @@
 package com.sthons.inkinessgold.core.modifier.default_modifier;
 
+import com.sthons.inkinessgold.core.effect.ModEffects;
 import com.sthons.inkinessgold.core.util.EntityQueryUtils;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -31,11 +33,12 @@ public class MarkModifier extends Modifier implements MeleeHitModifierHook, Proj
         hookBuilder.addHook(this, ModifierHooks.MELEE_HIT, ModifierHooks.PROJECTILE_HIT);
     }
 
-    public void markAllies(LivingEntity target, ModifierEntry modifier) {
+    public void markAllies(LivingEntity target,LivingEntity attacker, ModifierEntry modifier) {
         int level = modifier.getLevel();
 
         MobEffectInstance effectInstance = new MobEffectInstance(
-                MobEffects.GLOWING,
+//                ModEffects.CUSTOM_GLOW.get(),
+                ModEffects.CUSTOM_GLOW.get(),
                 30 * TICKS,
                 1,
                 false,
@@ -49,10 +52,10 @@ public class MarkModifier extends Modifier implements MeleeHitModifierHook, Proj
                     target,
                     15.0 + 5.0 * level,
                     level * 2 - 1,
-                    entity -> entity.isAlive() && !entity.hasEffect(MobEffects.GLOWING)
+                    entity -> entity.isAlive() && !entity.hasEffect(ModEffects.CUSTOM_GLOW.get())
             );
 
-
+            attacker.sendSystemMessage(Component.literal("连锁数量"+ allies.size()));
             for (LivingEntity ally : allies) {
                 ally.addEffect(effectInstance);
             }
@@ -64,7 +67,8 @@ public class MarkModifier extends Modifier implements MeleeHitModifierHook, Proj
         if (context.isFullyCharged() && damageDealt > 0) {
 
             LivingEntity target = context.getLivingTarget();
-            markAllies(target, modifier);
+            LivingEntity attacker = context.getAttacker();
+            markAllies(target, attacker, modifier);
         }
     }
 
@@ -72,7 +76,7 @@ public class MarkModifier extends Modifier implements MeleeHitModifierHook, Proj
     public boolean onProjectileHitEntity(
             ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier,
             Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target) {
-        markAllies(target, modifier);
+        markAllies(target, attacker, modifier);
         return false;
     }
 
