@@ -79,7 +79,7 @@
   "modifier.inkinessgold.armor_mark.flavor": "你！无处可逃！",
   "modifier.inkinessgold.armor_mark.description": "受到攻击时标记攻击者\n基础效果:\n  1 标记实体数",
 
-  "effect.inkinessgold.custom_glow": "自定义发光"
+  "effect.inkinessgold.glow_mark": "标记"
 
 
 }

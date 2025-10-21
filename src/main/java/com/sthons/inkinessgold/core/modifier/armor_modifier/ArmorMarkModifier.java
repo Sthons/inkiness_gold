@@ -33,7 +33,7 @@ public class ArmorMarkModifier extends Modifier implements ModifyDamageModifierH
         int level = modifier.getLevel();
 
         MobEffectInstance effectInstance = new MobEffectInstance(
-                ModEffects.CUSTOM_GLOW.get(),
+                ModEffects.GLOW_MARK.get(),
                 30 * TICKS,
                 1,
                 false,
@@ -47,7 +47,7 @@ public class ArmorMarkModifier extends Modifier implements ModifyDamageModifierH
                     target,
                     15.0 + 5.0 * level,
                     level * 2 - 1,
-                    entity -> entity.isAlive() && !entity.hasEffect(ModEffects.CUSTOM_GLOW.get())
+                    entity -> entity.isAlive() && !entity.hasEffect(ModEffects.GLOW_MARK.get())
             );
 
 
@@ -60,7 +60,7 @@ public class ArmorMarkModifier extends Modifier implements ModifyDamageModifierH
     @Override
     public float modifyDamageTaken(@NotNull IToolStackView tool, ModifierEntry modifier, EquipmentContext context, @NotNull EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
         MobEffectInstance effectInstance = new MobEffectInstance(
-                ModEffects.CUSTOM_GLOW.get(),
+                ModEffects.GLOW_MARK.get(),
                 30 * TICKS,
                 1,
                 false,

@@ -13,7 +13,7 @@ public class SimpleGlowTest {
     @SubscribeEvent
     public static void onRenderLiving(RenderLivingEvent.Post<LivingEntity, ?> event) {
         LivingEntity entity = event.getEntity();
-        if (entity.hasEffect(ModEffects.CUSTOM_GLOW.get())) {
+        if (entity.hasEffect(ModEffects.GLOW_MARK.get())) {
             // 直接设置实体发光
             entity.setGlowingTag(true);
         }

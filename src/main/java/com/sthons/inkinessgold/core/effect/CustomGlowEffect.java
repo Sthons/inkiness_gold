@@ -81,7 +81,7 @@ public class CustomGlowEffect extends MobEffect {
     
     @Override
     public String getDescriptionId() {
-        return "effect.inkinessgold.custom_glow";
+        return "effect.inkinessgold.glow_mark";
     }
 
 }

@@ -19,7 +19,7 @@ public class ClientEvents {
     @SubscribeEvent
     public static void onRenderLivingPre(RenderLivingEvent.Pre<LivingEntity, ?> event) {
         LivingEntity entity = event.getEntity();
-        if (entity.hasEffect(ModEffects.CUSTOM_GLOW.get())) {
+        if (entity.hasEffect(ModEffects.GLOW_MARK.get())) {
             // 使用简单的发光标签方法，避免Log4j冲突
             try {
                 entity.setGlowingTag(true);

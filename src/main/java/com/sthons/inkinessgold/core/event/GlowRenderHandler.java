@@ -18,7 +18,7 @@ public class GlowRenderHandler {
     @SubscribeEvent
     public static void onRenderLivingPre(RenderLivingEvent.Pre<LivingEntity, ?> event) {
         LivingEntity entity = event.getEntity();
-        if (entity.hasEffect(ModEffects.CUSTOM_GLOW.get())) {
+        if (entity.hasEffect(ModEffects.GLOW_MARK.get())) {
             // 设置实体发光标签
             entity.setGlowingTag(true);
         }
@@ -27,7 +27,7 @@ public class GlowRenderHandler {
     @SubscribeEvent
     public static void onRenderLivingPost(RenderLivingEvent.Post<LivingEntity, ?> event) {
         LivingEntity entity = event.getEntity();
-        if (entity.hasEffect(ModEffects.CUSTOM_GLOW.get())) {
+        if (entity.hasEffect(ModEffects.GLOW_MARK.get())) {
             // 渲染完成后关闭发光效果
             entity.setGlowingTag(false);
         }

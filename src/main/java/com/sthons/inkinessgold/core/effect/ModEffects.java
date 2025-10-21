@@ -11,6 +11,6 @@ public class ModEffects {
     public static final DeferredRegister<MobEffect> EFFECTS = 
         DeferredRegister.create(ForgeRegistries.MOB_EFFECTS, InkinessGoldMod.MOD_ID);
     
-    public static final RegistryObject<MobEffect> CUSTOM_GLOW = 
-        EFFECTS.register("custom_glow", CustomGlowEffect::new);
+    public static final RegistryObject<MobEffect> GLOW_MARK =
+        EFFECTS.register("glow_mark", CustomGlowEffect::new);
 }

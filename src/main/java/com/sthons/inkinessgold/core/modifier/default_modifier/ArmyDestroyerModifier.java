@@ -54,12 +54,12 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
                                 .getHolderOrThrow(DamageTypes.MAGIC)
                 );
 
-                if (target.hasEffect(ModEffects.CUSTOM_GLOW.get())) {
+                if (target.hasEffect(ModEffects.GLOW_MARK.get())) {
                     List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
                             target,
                             15.0 + 5.0 * level,
                             3 + level * 2,
-                            entity -> entity.isAlive() && entity.hasEffect(ModEffects.CUSTOM_GLOW.get())
+                            entity -> entity.isAlive() && entity.hasEffect(ModEffects.GLOW_MARK.get())
                     );
 
                     for (LivingEntity ally : allies) {
@@ -98,12 +98,12 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
                             .getHolderOrThrow(DamageTypes.MAGIC)
             );
 
-            if (target.hasEffect(ModEffects.CUSTOM_GLOW.get())) {
+            if (target.hasEffect(ModEffects.GLOW_MARK.get())) {
                 List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
                         target,
                         15.0 + 5.0 * level,
                         3 + level * 2,
-                        entity -> entity.isAlive() && entity.hasEffect(ModEffects.CUSTOM_GLOW.get())
+                        entity -> entity.isAlive() && entity.hasEffect(ModEffects.GLOW_MARK.get())
                 );
 
                 for (LivingEntity ally : allies) {
@@ -125,7 +125,7 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
                 player,
                 15.0 + 5.0 * level,
                 3 + level * 2,
-                entity -> entity.isAlive() && entity.hasEffect(ModEffects.CUSTOM_GLOW.get())
+                entity -> entity.isAlive() && entity.hasEffect(ModEffects.GLOW_MARK.get())
         );
 
         double reduce_injuries = Math.min(allies.size() * level / 100.00, 0.30);
