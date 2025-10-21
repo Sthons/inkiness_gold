@@ -56,7 +56,7 @@
 
   "modifier.inkinessgold.broken": "Broken",
   "modifier.inkinessgold.broken.flavor": "do you have any pain?",
-  "modifier.inkinessgold.broken.description": "If the attack target has been marked, it will receive additional magic damage at a certain multiplier of the damage already dealt, while also consuming additional tool durability\nBasic effect:\n  50% additional magic damage\n  5% durability loss\nUpgrade effect:\n  +50% additional magic damage\n  +5% durability loss",
+  "modifier.inkinessgold.broken.description": "If the attack target has been marked, it will receive additional magic damage and consume additional tool durability\nBasic effect:\n  50% additional magic damage\n  5% durability loss\nUpgrade effect:\n  +50% additional magic damage\n  +5% durability loss",
 
   "modifier.inkinessgold.poisonous_bone": "Poison Bone",
   "modifier.inkinessgold.poisonous_bone.flavor": "Poison！Poison！Poison！",

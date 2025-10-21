@@ -56,7 +56,7 @@
 
   "modifier.inkinessgold.broken": "破碎",
   "modifier.inkinessgold.broken.flavor": "苦痛！",
-  "modifier.inkinessgold.broken.description": "若攻击目标已被标记，则使其额外受到已造成伤害一定倍率的魔法伤害，同时额外消耗工具耐久\n基础效果:\n  50% 额外魔法伤害\n  5% 耐久损耗\n升级效果:\n  +50% 额外魔法伤害\n  +5% 耐久损耗",
+  "modifier.inkinessgold.broken.description": "若攻击目标已被标记，则使其额外受到魔法伤害，同时额外消耗工具耐久\n基础效果:\n  50% 额外魔法伤害\n  5% 耐久损耗\n升级效果:\n  +50% 额外魔法伤害\n  +5% 耐久损耗",
 
   "modifier.inkinessgold.poisonous_bone": "伺毒之骨",
   "modifier.inkinessgold.poisonous_bone.flavor": "毒毒毒毒毒！",
