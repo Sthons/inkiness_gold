@@ -1,11 +1,17 @@
 {
   "type": "tconstruct:alloy",
   "inputs": [
-    { "tag": "tconstruct:venom",   "amount":   150 },
-    { "tag": "tconstruct:molten_emerald", "amount":  100 }
+    {
+      "tag": "tconstruct:venom",
+      "amount": 150
+    },
+    {
+      "tag": "tconstruct:molten_emerald",
+      "amount": 100
+    }
   ],
   "result": {
-    "fluid": "inkinessgold:molten_inkiness_gold",
+    "fluid": "inkinessgold:molten_zhen_gold",
     "amount": 180
   },
   "temperature": 1200

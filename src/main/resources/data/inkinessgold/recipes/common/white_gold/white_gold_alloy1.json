@@ -1,11 +1,17 @@
 {
   "type": "tconstruct:alloy",
   "inputs": [
-    { "tag": "tconstruct:molten_quartz",   "amount":   300 },
-    { "tag": "tconstruct:molten_netherite", "amount":  90 }
+    {
+      "tag": "tconstruct:molten_quartz",
+      "amount": 300
+    },
+    {
+      "tag": "tconstruct:molten_netherite",
+      "amount": 90
+    }
   ],
   "result": {
-    "fluid": "inkinessgold:molten_inkiness_gold",
+    "fluid": "inkinessgold:molten_white_gold",
     "amount": 180
   },
   "temperature": 1200
