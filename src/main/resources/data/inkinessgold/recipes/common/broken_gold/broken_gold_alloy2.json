@@ -1,0 +1,18 @@
+{
+  "type": "tconstruct:alloy",
+  "inputs": [
+    {
+      "tag": "inkinessgold:molten_white_gold",
+      "amount": 180
+    },
+    {
+      "tag": "tconstruct:venom",
+      "amount": 100
+    }
+  ],
+  "result": {
+    "fluid": "inkinessgold:molten_broken_gold",
+    "amount": 270
+  },
+  "temperature": 1200
+}
