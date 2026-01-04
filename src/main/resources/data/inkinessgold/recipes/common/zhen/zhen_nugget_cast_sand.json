@@ -3,9 +3,9 @@
   "cast": { "tag": "tconstruct:casts/single_use/nugget" },
   "cast_consumed": true,
   "fluid": {
-    "fluid": "inkinessgold:molten_inkiness_gold",
+    "fluid": "inkinessgold:molten_zhen",
     "amount": 10
   },
-  "result": "inkinessgold:inkiness_gold_nugget",
+  "result": "inkinessgold:zhen_nugget",
   "cooling_time": 8
 }
