@@ -55,7 +55,7 @@ public class MarkModifier extends Modifier implements MeleeHitModifierHook, Proj
                     entity -> entity.isAlive() && !entity.hasEffect(ModEffects.GLOW_MARK.get())
             );
 
-            attacker.sendSystemMessage(Component.literal("连锁数量"+ allies.size()));
+            // 连锁
             for (LivingEntity ally : allies) {
                 ally.addEffect(effectInstance);
             }
