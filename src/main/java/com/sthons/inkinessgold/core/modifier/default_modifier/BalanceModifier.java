@@ -15,6 +15,7 @@ import slimeknights.tconstruct.library.tools.context.ToolAttackContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.ModDataNBT;
 import slimeknights.tconstruct.library.tools.nbt.ModifierNBT;
+import com.sthons.inkinessgold.core.config.ModifierConfig;
 
 import javax.annotation.Nullable;
 
@@ -30,10 +31,18 @@ public class BalanceModifier extends Modifier implements MeleeHitModifierHook, P
 
     public void addAbsorption(Player player, ModifierEntry modifier, float damage) {
         int level = modifier.getLevel();
-
-        // 计算应获得的临时生命值
+        boolean MaxTempHealthFlag = ModifierConfig.CONFIG.balanceHasMaxTempHealth.get();
         float healthGain = damage * HEALTH_MULTIPLIER * level;
-        healthGain = Math.max(healthGain, MIN_HEALTH_GAIN);
+
+
+        if (MaxTempHealthFlag) {
+            float MaxTempHealth = ModifierConfig.CONFIG.balanceMaxTempHealth.get();
+            healthGain = Math.min(Math.max(healthGain, MIN_HEALTH_GAIN),MaxTempHealth);
+        } else {
+            healthGain = Math.max(healthGain, MIN_HEALTH_GAIN);
+        };
+        // 计算应获得的临时生命值
+        
 
         // 应用临时生命值
         float newAbsorption = player.getAbsorptionAmount() + healthGain;

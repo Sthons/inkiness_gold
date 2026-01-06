@@ -17,6 +17,11 @@ public class ModifierConfig {
 
     public static class Config {
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> transmissionMeleeHookBlacklist;
+        
+        // Modifier value limiter configuration
+        public final ForgeConfigSpec.BooleanValue balanceHasMaxTempHealth;
+        public final ForgeConfigSpec.IntValue balanceMaxTempHealth;
+        public final ForgeConfigSpec.IntValue armorKinglyWayMaxTempHealth;
 
         public Config(ForgeConfigSpec.Builder builder) {
             builder.comment("Modifier Hook Configuration").push("hooks");
@@ -30,6 +35,23 @@ public class ModifierConfig {
                            Arrays.asList(),
                            o -> o instanceof String);
 
+            builder.pop();
+            
+            // Modifier value limiter configuration
+            builder.comment("Modifier value limiter Configuration").push("value_limiter");
+            
+            balanceHasMaxTempHealth = builder
+                .comment("Whether balance modifier has a maximum temporary health limit per activation")
+                .define("balanceHasMaxTempHealth", true);
+                
+            balanceMaxTempHealth = builder
+                .comment("Maximum temporary health that balance modifier can gain per activation")
+                .defineInRange("balanceMaxTempHealth", 20, 1, 10000);
+                
+            armorKinglyWayMaxTempHealth = builder
+                .comment("Maximum temporary health that armorKingly modifier can gain per activation")
+                .defineInRange("armorKinglyWayMaxTempHealth", 2, 1, 10000);
+            
             builder.pop();
         }
     }

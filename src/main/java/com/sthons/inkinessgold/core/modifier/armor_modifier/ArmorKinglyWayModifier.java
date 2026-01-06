@@ -11,6 +11,7 @@ import slimeknights.tconstruct.library.modifiers.hook.armor.ModifyDamageModifier
 import slimeknights.tconstruct.library.module.ModuleHookMap.Builder;
 import slimeknights.tconstruct.library.tools.context.EquipmentContext;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
+import com.sthons.inkinessgold.core.config.ModifierConfig;
 
 public class ArmorKinglyWayModifier extends Modifier implements ModifyDamageModifierHook {
     private static final float MIN_HEALTH_GAIN = 1.0f;
@@ -28,7 +29,10 @@ public class ArmorKinglyWayModifier extends Modifier implements ModifyDamageModi
         if (context.getEntity() instanceof Player player && amount > 0) {
             int level = modifier.getLevel();
             float healthGain = amount * HEALTH_MULTIPLIER * level;
-            healthGain = Math.max(healthGain, MIN_HEALTH_GAIN);
+            int MaxTempHealth = ModifierConfig.CONFIG.armorKinglyWayMaxTempHealth.get();
+
+            healthGain = Math.min(Math.max(healthGain, MIN_HEALTH_GAIN), MaxTempHealth);
+
             // 应用临时生命值
             float newAbsorption = player.getAbsorptionAmount() + healthGain;
             player.setAbsorptionAmount(newAbsorption);

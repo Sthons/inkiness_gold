@@ -31,54 +31,34 @@ public class PoisonousBoneModifier extends Modifier implements MeleeHitModifierH
 
     public void give_effect_instance(LivingEntity attacker, LivingEntity target, ModifierEntry modifier) {
         int level = modifier.getLevel();
-
+        int duration = (9 + level) * TICKS;
+        int maxAmplifier = level * 10 - 1;
+        
+        // 确定最终的amplifier值
+        int amplifier;
         if (attacker.hasEffect(MobEffects.POISON)) {
-
-            int poison_amplifier = attacker.getEffect(MobEffects.POISON).getAmplifier();
-
-            int amplifier = Math.min(poison_amplifier + 1, level * 10);
-
-            attacker.addEffect(
-                    new MobEffectInstance(
-                            MobEffects.POISON,
-                            (9 + level) * TICKS,
-                            amplifier,
-                            false,
-                            true,
-                            true
-                    ));
-
-            target.addEffect(
-                    new MobEffectInstance(
-                            MobEffects.WEAKNESS,
-                            (9 + level) * TICKS,
-                            amplifier,
-                            false,
-                            true,
-                            true
-                    ));
+            int currentAmplifier = attacker.getEffect(MobEffects.POISON).getAmplifier();
+            amplifier = Math.min(currentAmplifier + 1, maxAmplifier);
+            if (currentAmplifier >= maxAmplifier) {
+                amplifier = currentAmplifier;
+            }
         } else {
-            attacker.addEffect(new MobEffectInstance(
-                    MobEffects.POISON,
-                    (9 + level) * TICKS,
-                    0,
-                    false,
-                    true,
-                    true
-            ));
-            target.addEffect(new MobEffectInstance(
-                    MobEffects.WEAKNESS,
-                    (9 + level) * TICKS,
-                    0,
-                    false,
-                    true,
-                    true
-            ));
+            amplifier = 0;
         }
+        
+        // 创建并添加效果
+        MobEffectInstance poisonEffect = new MobEffectInstance(
+                MobEffects.POISON, duration, amplifier, false, true, true);
+        MobEffectInstance weaknessEffect = new MobEffectInstance(
+                MobEffects.WEAKNESS, duration, amplifier, false, true, true);
+        
+        attacker.addEffect(poisonEffect);
+        target.addEffect(weaknessEffect);
     }
 
     @Override
-    public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
+    public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context,
+            float damageDealt) {
         if (context.isFullyCharged() && damageDealt > 0) {
 
             LivingEntity target = context.getLivingTarget();
@@ -90,7 +70,8 @@ public class PoisonousBoneModifier extends Modifier implements MeleeHitModifierH
     @Override
     public boolean onProjectileHitEntity(
             ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier,
-            Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target) {
+            Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker,
+            @Nullable LivingEntity target) {
         give_effect_instance(attacker, target, modifier);
         return false;
     }
