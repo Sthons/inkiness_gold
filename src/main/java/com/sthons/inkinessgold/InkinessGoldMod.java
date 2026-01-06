@@ -1,15 +1,14 @@
 package com.sthons.inkinessgold;
 
-import com.sthons.inkinessgold.core.ModModule;
-import com.sthons.inkinessgold.core.config.ModifierConfig;
-import com.sthons.inkinessgold.core.effect.ModEffects;
-import com.sthons.inkinessgold.core.command.GlowCommand;
-import com.sthons.inkinessgold.core.event.ClientEvents;
+import com.sthons.inkinessgold.config.ModifierConfig;
+import com.sthons.inkinessgold.effect.ModEffects;
+import com.sthons.inkinessgold.command.GlowCommand;
+import com.sthons.inkinessgold.event.ClientEvents;
 import net.minecraftforge.event.RegisterCommandsEvent;
 
-import com.sthons.inkinessgold.core.item.ModCommonItems;
-import com.sthons.inkinessgold.core.modifier.ModModifiers;
-import com.sthons.inkinessgold.core.util.ModifierHookUtils;
+import com.sthons.inkinessgold.item.ModCommonItems;
+import com.sthons.inkinessgold.modifier.ModModifiers;
+import com.sthons.inkinessgold.util.ModifierHookUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
