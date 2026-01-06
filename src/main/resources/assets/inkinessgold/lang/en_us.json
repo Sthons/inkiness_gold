@@ -38,7 +38,7 @@
 
   "modifier.inkinessgold.balance": "Balance",
   "modifier.inkinessgold.balance.flavor": "Now it's fair!",
-  "modifier.inkinessgold.balance.description": "When attacking an enemy, gain temporary health based on the damage dealt (min. 1 point)\nBasic effect:\n  2.5% conversion efficiency\nUpgrade effect:\n  +2.5% conversion efficiency",
+  "modifier.inkinessgold.balance.description": "When attacking an enemy, temporary health points are gained based on the theoretical damage value (with a minimum of 1 point)\nBasic effect:\n  2.5% conversion efficiency\nUpgrade effect:\n  +2.5% conversion efficiency",
 
   "modifier.inkinessgold.splendor": "Splendor",
   "modifier.inkinessgold.splendor.flavor": "Behold, an overt stratagem!",

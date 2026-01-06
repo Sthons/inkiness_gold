@@ -38,7 +38,7 @@
 
   "modifier.inkinessgold.balance": "制衡",
   "modifier.inkinessgold.balance.flavor": "现在公平了！",
-  "modifier.inkinessgold.balance.description": "攻击敌人时根据造成的伤害获得临时生命值（最低1点）\n基础效果:\n  2.5% 转换效率\n升级效果:\n  +2.5% 转换效率",
+  "modifier.inkinessgold.balance.description": "攻击敌人时根据理论伤害值获得临时生命值（最低1点）\n基础效果:\n  2.5% 转换效率\n升级效果:\n  +2.5% 转换效率",
 
   "modifier.inkinessgold.splendor": "堂皇",
   "modifier.inkinessgold.splendor.flavor": "此乃阳谋！",
