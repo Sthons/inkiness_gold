@@ -1,7 +1,7 @@
 {
   "icon": {
     "item": "inkinessgold:war_scythe",
-    "nbt": "{Damage:20,tic_broken:0b,tic_display:1b,tic_materials:[\"tconstruct:ui_render#head\",\"tconstruct:ui_render#head\",\"tconstruct:ui_render#handle\",\"tconstruct:ui_render#handle\",\"tconstruct:ui_render#extra\"]}"
+    "nbt": "{Damage:0,tic_broken:0b,tic_display:1b,tic_materials:[\"tconstruct:ui_render#head\",\"tconstruct:ui_render#head\",\"tconstruct:ui_render#handle\",\"tconstruct:ui_render#handle\",\"tconstruct:ui_render#extra\"]}"
   },
   "input_slots": [
     {

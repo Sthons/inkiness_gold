@@ -39,7 +39,7 @@
     {
       "type": "tconstruct:base_stats",
       "stats": {
-        "tconstruct:attack_damage": 100.0,
+        "tconstruct:attack_damage": 2.0,
         "tconstruct:attack_speed": 0.7
       }
     },
@@ -61,8 +61,12 @@
       "type": "tconstruct:traits",
       "traits": [
         {
+          "level": 2,
+          "name": "tconstruct:pierce"
+        },
+        {
           "level": 1,
-          "name": "tconstruct:tilling"
+          "name": "tconstruct:severing"
         }
       ]
     },

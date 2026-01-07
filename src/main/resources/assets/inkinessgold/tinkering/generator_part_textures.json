@@ -1,0 +1,34 @@
+{
+  "parts": [
+    {
+      "path": "inkinessgold:tool/war_scythe/left_blade",
+      "stat_type": "tconstruct:head",
+      "allow_animated": true,
+      "skip_variants": false
+    },
+    {
+      "path": "inkinessgold:tool/war_scythe/right_blade",
+      "stat_type": "tconstruct:head",
+      "allow_animated": true,
+      "skip_variants": false
+    },
+    {
+      "path": "inkinessgold:tool/war_scythe/plate",
+      "stat_type": "tconstruct:head",
+      "allow_animated": true,
+      "skip_variants": false
+    },
+    {
+      "path": "inkinessgold:tool/war_scythe/upper_handle",
+      "stat_type": "tconstruct:handle",
+      "allow_animated": true,
+      "skip_variants": false
+    },
+    {
+      "path": "inkinessgold:tool/war_scythe/lower_handle",
+      "stat_type": "tconstruct:handle",
+      "allow_animated": true,
+      "skip_variants": false
+    }
+  ]
+}
