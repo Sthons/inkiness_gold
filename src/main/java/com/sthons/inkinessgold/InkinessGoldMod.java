@@ -8,13 +8,16 @@ import net.minecraftforge.event.RegisterCommandsEvent;
 
 import com.sthons.inkinessgold.item.ModCommonItems;
 import com.sthons.inkinessgold.modifier.ModModifiers;
+import com.sthons.inkinessgold.tool.ModToolItems;
 import com.sthons.inkinessgold.util.ModifierHookUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.DistExecutor;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
@@ -42,6 +45,8 @@ public class InkinessGoldMod {
         ModModifiers.initRegisters();
 
         bus.register(new ModCommonItems());
+        bus.register(new ModToolItems());
+
         ModEffects.EFFECTS.register(bus);
         
         // 注册命令事件处理器

@@ -1,0 +1,36 @@
+{
+  "loader": "tconstruct:tool",
+  "parent": "forge:item/default-tool",
+  "textures": {
+    "left_blade": "inkinessgold:item/tool/war_scythe/left_blade",
+    "right_blade": "inkinessgold:item/tool/war_scythe/right_blade",
+    "plate": "inkinessgold:item/tool/war_scythe/plate",
+    "upper_handle": "inkinessgold:item/tool/war_scythe/upper_handle",
+    "lower_handle": "inkinessgold:item/tool/war_scythe/lower_handle"
+  },
+  "modifier_roots": [
+      "inkinessgold:item/tool/war_scythe/modifiers/"
+  ],
+  "parts": [
+    {
+      "name": "left_blade",
+      "index": 0
+    },
+    {
+      "name": "lower_handle",
+      "index": 3
+    },
+    {
+      "name": "plate",
+      "index": 4
+    },
+    {
+      "name": "right_blade",
+      "index": 1
+    },
+    {
+      "name": "upper_handle",
+      "index": 2
+    }
+  ]
+}

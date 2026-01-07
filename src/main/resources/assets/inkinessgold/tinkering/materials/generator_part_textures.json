@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "parts": [
+    { "path": "inkinessgold:item/tool/war_scythe/head",        "stat_type": "tconstruct:head" },
+    { "path": "inkinessgold:item/tool/war_scythe/head_broken", "stat_type": "tconstruct:head" },
+    { "path": "inkinessgold:item/tool/war_scythe/handle",      "stat_type": "tconstruct:handle" },
+    { "path": "inkinessgold:item/tool/war_scythe/accessory",      "stat_type": "tconstruct:handle" },
+    { "path": "inkinessgold:item/tool/war_scythe/binding",      "stat_type": "tconstruct:binding" }
+  ]
+}

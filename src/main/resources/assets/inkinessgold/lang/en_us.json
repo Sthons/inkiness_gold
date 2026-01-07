@@ -79,7 +79,7 @@
   "modifier.inkinessgold.armor_mark.flavor": "You! There's nowhere to escape!",
   "modifier.inkinessgold.armor_mark.description": "Mark the attacker when under attack\nBasic effect:\n  1 Number of marked entities",
 
-  "effect.inkinessgold.glow_mark": "Mark"
-
-
+  "effect.inkinessgold.glow_mark": "Mark",
+  "item.inkinessgold.war_scythe": "War Scythe",
+  "itemGroup.inkinessgold.tool": "Inkiness Gold Tools"
 }

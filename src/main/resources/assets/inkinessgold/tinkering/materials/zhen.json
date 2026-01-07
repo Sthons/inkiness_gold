@@ -41,7 +41,7 @@
         ]
       }
     },
-    "supportedStats": [
+    "supported_stats": [
       "tconstruct:handle",
       "tconstruct:extra",
       "tconstruct:repair_kit",
@@ -51,6 +51,6 @@
       "tconstruct:maille",
       "tconstruct:armor_maille"
     ],
-    "ignoreMaterialStats": false
+    "ignore_material_stats": false
   }
 }

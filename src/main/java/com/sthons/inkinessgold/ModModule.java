@@ -45,7 +45,7 @@ public abstract class ModModule {
     protected static final Supplier<Item> TOOLTIP_ITEM = () -> new TooltipItem(GENERAL_PROPS);
     protected static final Function<Block,? extends BlockItem> GENERAL_BLOCK_ITEM = (b) -> new BlockItem(b, GENERAL_PROPS);
     protected static final Function<Block,? extends BlockItem> FIRE_BLOCK_ITEM = (b) -> new BlockItem(b,FIRE_PROPS);
-    protected static final Item.Properties Stack1Item = new Item.Properties().stacksTo(1);
+    protected static final Item.Properties NonStackItem = new Item.Properties().stacksTo(1);
     protected static final Function<Block,? extends BlockItem> GENERAL_TOOLTIP_BLOCK_ITEM = (b) -> new BlockTooltipItem(b, GENERAL_PROPS);
     protected static final Function<Block,? extends BlockItem> FIRE_TOOLTIP_BLOCK_ITEM = (b) -> new BlockTooltipItem(b, FIRE_PROPS);
 

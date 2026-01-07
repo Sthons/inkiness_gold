@@ -1,5 +1,6 @@
 package com.sthons.inkinessgold.util;
 
+import com.sthons.inkinessgold.InkinessGoldMod;
 import com.sthons.inkinessgold.config.ModifierConfig;
 import slimeknights.tconstruct.library.modifiers.ModifierHooks;
 import slimeknights.tconstruct.library.modifiers.hook.combat.MeleeHitModifierHook;
@@ -19,7 +20,7 @@ public class ModifierHookUtils {
         try {
             MELEE_HOOK_BLACKLIST.add(Class.forName("com.sthons.inkinessgold.modifier.default_modifier.MarkModifier"));
         } catch (ClassNotFoundException e) {
-            e.printStackTrace();
+            InkinessGoldMod.LOGGER.warn("Failed to load hardcoded blacklisted modifier class: com.sthons.inkinessgold.modifier.default_modifier.MarkModifier", e);
         }
 
         // 加载配置文件的动态黑名单
@@ -27,7 +28,7 @@ public class ModifierHookUtils {
             try {
                 MELEE_HOOK_BLACKLIST.add(Class.forName(className));
             } catch (ClassNotFoundException e) {
-                System.err.println("Failed to load blacklisted modifier class: " + className);
+                InkinessGoldMod.LOGGER.warn("Failed to load blacklisted modifier class from config: {}", className, e);
             }
         });
     }
@@ -54,3 +55,4 @@ public class ModifierHookUtils {
         MELEE_HOOK_BLACKLIST.add(hookClass);
     }
 }
+
