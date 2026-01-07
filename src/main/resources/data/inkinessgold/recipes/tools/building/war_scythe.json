@@ -1,4 +1,11 @@
 {
   "type": "tconstruct:tool_building",
-  "result": "inkinessgold:war_scythe"
+  "result": "inkinessgold:war_scythe",
+  "parts": [
+    "tconstruct:broad_blade",
+    "tconstruct:pick_head",
+    "tconstruct:tough_handle",
+    "tconstruct:tough_handle",
+    "tconstruct:large_plate"
+  ]
 }

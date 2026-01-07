@@ -4,21 +4,20 @@
       "type": "tconstruct:part_stats",
       "parts": [
         "tconstruct:broad_blade",
-        {
-          "item": "tconstruct:tough_handle",
-          "scale": 0.5
-        },
-        "tconstruct:tough_binding",
-        {
-          "item": "tconstruct:tough_handle",
-          "scale": 0.5
-        }
+        "tconstruct:pick_head",
+        "tconstruct:tough_handle",
+        "tconstruct:tough_handle",
+        "tconstruct:large_plate"
       ],
       "primary_part": 0
     },
     {
       "type": "tconstruct:default_materials",
       "materials": [
+        {
+          "type": "tconstruct:random",
+          "tier": 1
+        },
         {
           "type": "tconstruct:random",
           "tier": 1
