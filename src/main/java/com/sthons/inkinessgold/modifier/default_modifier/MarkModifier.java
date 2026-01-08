@@ -51,7 +51,7 @@ public class MarkModifier extends Modifier implements MeleeHitModifierHook, Proj
             List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
                     target,
                     15.0 + 5.0 * level,
-                    level * 2 - 1,
+                    (level- 1) * 2 ,
                     entity -> entity.isAlive() && !entity.hasEffect(ModEffects.GLOW_MARK.get())
             );
 
