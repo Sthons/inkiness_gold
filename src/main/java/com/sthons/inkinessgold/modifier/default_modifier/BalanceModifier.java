@@ -34,15 +34,13 @@ public class BalanceModifier extends Modifier implements MeleeHitModifierHook, P
         boolean MaxTempHealthFlag = ModifierConfig.CONFIG.balanceHasMaxTempHealth.get();
         float healthGain = damage * HEALTH_MULTIPLIER * level;
 
-
+        // 计算应获得的临时生命值
         if (MaxTempHealthFlag) {
             float MaxTempHealth = ModifierConfig.CONFIG.balanceMaxTempHealth.get();
             healthGain = Math.min(Math.max(healthGain, MIN_HEALTH_GAIN),MaxTempHealth);
         } else {
             healthGain = Math.max(healthGain, MIN_HEALTH_GAIN);
         };
-        // 计算应获得的临时生命值
-        
 
         // 应用临时生命值
         float newAbsorption = player.getAbsorptionAmount() + healthGain;

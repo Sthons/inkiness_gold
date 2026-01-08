@@ -32,7 +32,7 @@ public class ModifierConfig {
                          "Format: com.sthons.inkinessgold.modifier.default_modifier.MarkModifier"
                         )
                 .defineList("transmissionMeleeHookBlacklist",
-                           Arrays.asList(),
+                           Arrays.asList("com.sthons.inkinessgold.modifier.default_modifier.BalanceModifier"),
                            o -> o instanceof String);
 
             builder.pop();
