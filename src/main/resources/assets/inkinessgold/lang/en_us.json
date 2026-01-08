@@ -80,6 +80,10 @@
   "modifier.inkinessgold.armor_mark.description": "Mark the attacker when under attack\nBasic effect:\n  1 Number of marked entities",
 
   "effect.inkinessgold.glow_mark": "Mark",
+
   "item.inkinessgold.war_scythe": "War Scythe",
+  "item.inkinessgold.war_scythe.description": "A sickle weapon used in combat",
+
   "itemGroup.inkinessgold.tool": "Inkiness Gold Tools"
+
 }

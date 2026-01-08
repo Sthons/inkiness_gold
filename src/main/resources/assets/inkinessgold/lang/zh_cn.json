@@ -80,6 +80,10 @@
   "modifier.inkinessgold.armor_mark.description": "受到攻击时标记攻击者\n基础效果:\n  1 标记实体数",
 
   "effect.inkinessgold.glow_mark": "标记",
+
   "item.inkinessgold.war_scythe": "战争镰刀",
-  "itemGroup.inkinessgold.tool": "墨黑黄金工具"
+  "item.inkinessgold.war_scythe.description": "一种用于战斗的镰刀武器",
+
+  "itemGroup.inkinessgold.tool": "玄金工具"
+
 }
