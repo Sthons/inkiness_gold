@@ -6,38 +6,21 @@
   "color": "A1978A",
   "generator": {
     "transformer": {
-      "type": "tconstruct:recolor_sprite",
+      "type": "inkinessgold:animated_overlay",
+      "frames": 10,
+      "frametime": 2,
+      "head_grey": 255,
+      "trail_grey": 216,
       "color_mapping": {
         "type": "tconstruct:grey_to_color",
         "palette": [
-          {
-            "color": "FF000000",
-            "grey": 0
-          },
-          {
-            "color": "FFCD410C",
-            "grey": 0
-          },
-          {
-            "color": "FFFE5210",
-            "grey": 0
-          },
-          {
-            "color": "FFF77301",
-            "grey": 0
-          },
-          {
-            "color": "FFF18503",
-            "grey": 0
-          },
-          {
-            "color": "FFF19418",
-            "grey": 0
-          },
-          {
-            "color": "FFE4990D",
-            "grey": 0
-          }
+          { "color": "FF221F1C", "grey": 0 },
+          { "color": "FF4A4642", "grey": 63 },
+          { "color": "FF6B6660", "grey": 102 },
+          { "color": "FF8E897F", "grey": 140 },
+          { "color": "FFB3ABA0", "grey": 178 },
+          { "color": "FFD8D2C8", "grey": 216 },
+          { "color": "FFF7F3EC", "grey": 255 }
         ]
       }
     },
