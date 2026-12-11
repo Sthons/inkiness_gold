@@ -18,7 +18,7 @@ import java.util.function.Supplier;
 
 public class ModToolItems extends ModModule {
     public static final ItemObject<ModifiableItem> war_scythe = ITEMS.register("war_scythe",
-            () -> new ModifiableItem(NonStackItem, ToolsDefinitions.WAR_SCYTHE));
+            () -> new WarScytheItem(NonStackItem, ToolsDefinitions.WAR_SCYTHE));
 
     public static final RegistryObject<CreativeModeTab> tabTool = CREATIVE_TABS.register(
             "tool", () -> CreativeModeTab.builder().title(InkinessGoldMod.makeTranslation("itemGroup", "tool"))
