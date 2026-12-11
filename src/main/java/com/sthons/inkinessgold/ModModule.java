@@ -12,8 +12,6 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
 import slimeknights.mantle.item.BlockTooltipItem;
 import slimeknights.mantle.item.TooltipItem;
 import slimeknights.mantle.registration.deferred.BlockEntityTypeDeferredRegister;
@@ -32,8 +30,6 @@ public abstract class ModModule {
     public static final SynchronizedDeferredRegister<CreativeModeTab> CREATIVE_TABS =
             SynchronizedDeferredRegister.create(Registries.CREATIVE_MODE_TAB, InkinessGoldMod.MOD_ID);
     // 核心注册器
-    public static final DeferredRegister<Block> GENERAL_BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, InkinessGoldMod.MOD_ID);
-    public static final DeferredRegister<Item> GENERAL_ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, InkinessGoldMod.MOD_ID);
     protected static final BlockDeferredRegisterExtension BLOCKS = new BlockDeferredRegisterExtension(InkinessGoldMod.MOD_ID);
     protected static final ItemDeferredRegisterExtension ITEMS = new ItemDeferredRegisterExtension(InkinessGoldMod.MOD_ID);
     protected static final FluidDeferredRegister FLUIDS = new FluidDeferredRegister(InkinessGoldMod.MOD_ID);

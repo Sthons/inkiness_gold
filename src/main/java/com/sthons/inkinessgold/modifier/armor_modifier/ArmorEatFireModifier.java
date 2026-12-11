@@ -49,7 +49,7 @@ public class ArmorEatFireModifier extends Modifier implements ModifyDamageModifi
                         false
                 );
 
-                if (foodLevel < 20) {
+                if (foodLevel < MAX_FOOD_LEVEL) {
                     player.getFoodData().setFoodLevel(Math.min(foodLevel + food_level_added, MAX_FOOD_LEVEL));
                 }
                 // 应用效果

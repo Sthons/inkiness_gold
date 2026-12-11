@@ -3,7 +3,6 @@ package com.sthons.inkinessgold;
 import com.sthons.inkinessgold.config.ModifierConfig;
 import com.sthons.inkinessgold.effect.ModEffects;
 import com.sthons.inkinessgold.command.GlowCommand;
-import com.sthons.inkinessgold.event.ClientEvents;
 import net.minecraftforge.event.RegisterCommandsEvent;
 
 import com.sthons.inkinessgold.item.ModCommonItems;
@@ -13,7 +12,6 @@ import com.sthons.inkinessgold.util.ModifierHookUtils;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -22,8 +20,6 @@ import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import slimeknights.tconstruct.library.utils.Util;
@@ -72,12 +68,6 @@ public class InkinessGoldMod {
 
     public static ResourceLocation getResource(String name) {
         return new ResourceLocation(MOD_ID, name);
-    }
-
-    private void registerEarlyItems(IEventBus bus) {
-        // 注册基础物品（玄金锭/块）
-        DeferredRegister<Item> earlyItems = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
-        earlyItems.register(bus);
     }
 
     private void setup(final FMLCommonSetupEvent event) {

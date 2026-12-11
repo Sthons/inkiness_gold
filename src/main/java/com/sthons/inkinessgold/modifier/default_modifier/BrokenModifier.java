@@ -1,9 +1,9 @@
 package com.sthons.inkinessgold.modifier.default_modifier;
 
+import com.sthons.inkinessgold.effect.ModEffects;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import slimeknights.tconstruct.library.modifiers.Modifier;
@@ -43,8 +43,8 @@ public class BrokenModifier extends Modifier implements MeleeHitModifierHook {
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
         LivingEntity attacker = context.getAttacker();
         LivingEntity target = context.getLivingTarget();
-        if (attacker instanceof Player player && target.isAlive()) {
-            if (target.hasEffect(MobEffects.GLOWING)) {
+        if (attacker instanceof Player player && target != null && target.isAlive()) {
+            if (target.hasEffect(ModEffects.GLOW_MARK.get())) {
                 applyHurt(player, target, modifier, damageDealt);
 
                 int currentDurability = tool.getCurrentDurability();

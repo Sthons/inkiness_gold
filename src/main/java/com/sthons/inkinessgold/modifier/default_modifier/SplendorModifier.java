@@ -56,7 +56,7 @@ public class SplendorModifier extends Modifier implements MeleeHitModifierHook, 
             LivingEntity attacker = context.getAttacker();
             LivingEntity target = context.getLivingTarget();
 
-            if (attacker instanceof Player player && target.isAlive()) {
+            if (attacker instanceof Player player && target != null && target.isAlive()) {
                 applyHurt(player, target, modifier, damageDealt);
             }
         }
@@ -66,9 +66,9 @@ public class SplendorModifier extends Modifier implements MeleeHitModifierHook, 
     public boolean onProjectileHitEntity(
             ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier,
             Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target) {
-        if (attacker instanceof Player player && target.isAlive()) {
-            AbstractArrow arrow = (AbstractArrow) projectile;
-            applyHurt(player, target, modifier, (float) arrow.getBaseDamage());
+        if (attacker instanceof Player player && target != null && target.isAlive()) {
+            float damage = projectile instanceof AbstractArrow arrow ? (float) arrow.getBaseDamage() : 1.0f;
+            applyHurt(player, target, modifier, damage);
         }
         return false;
     }

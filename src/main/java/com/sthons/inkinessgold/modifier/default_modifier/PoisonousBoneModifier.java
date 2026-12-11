@@ -30,6 +30,9 @@ public class PoisonousBoneModifier extends Modifier implements MeleeHitModifierH
     }
 
     public void give_effect_instance(LivingEntity attacker, LivingEntity target, ModifierEntry modifier) {
+        if (attacker == null || target == null) {
+            return;
+        }
         int level = modifier.getLevel();
         int duration = (9 + level) * TICKS;
         int maxAmplifier = level * 10 - 1;

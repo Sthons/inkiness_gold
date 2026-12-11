@@ -5,9 +5,7 @@ import com.sthons.inkinessgold.ModModule;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.pathfinder.BlockPathTypes;
@@ -23,35 +21,7 @@ import static slimeknights.tconstruct.fluids.block.BurningLiquidBlock.createBurn
 
 public class ModCommonItems extends ModModule {
 
-    // 锭
-    public static final RegistryObject<Item> INKINESS_GOLD_INGOT = GENERAL_ITEMS.register("inkiness_gold_ingot",
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> WHITE_GOLD_INGOT = GENERAL_ITEMS.register("white_gold_ingot",
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> BROKEN_GOLD_INGOT = GENERAL_ITEMS.register("broken_gold_ingot",
-            () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> ZHEN_INGOT = GENERAL_ITEMS.register("zhen_ingot",
-            () -> new Item(new Item.Properties()));
-
-    // 块
-    public static final RegistryObject<Block> INKINESS_GOLD_BLOCK = GENERAL_BLOCKS.register(
-            "inkiness_gold_block",
-            () -> new Block(Block.Properties.of()
-                    .strength(8.0F, 1200.0F)));
-    public static final RegistryObject<Block> WHITE_GOLD_BLOCK = GENERAL_BLOCKS.register(
-            "white_gold_block",
-            () -> new Block(Block.Properties.of()
-                    .strength(6.0F, 600.0F)));
-    public static final RegistryObject<Block> BROKEN_GOLD_BLOCK = GENERAL_BLOCKS.register(
-            "broken_gold_block",
-            () -> new Block(Block.Properties.of()
-                    .strength(6.0F, 600.0F)));
-    public static final RegistryObject<Block> ZHEN_BLOCK = GENERAL_BLOCKS.register(
-            "zhen_block",
-            () -> new Block(Block.Properties.of()
-                    .strength(6.0F, 600.0F)));
-
-    // 金属材料
+    // 金属材料（锭/粒/块由 MetalItemObject 统一注册）
     public static final MetalItemObject INKINESS_GOLD = BLOCKS.registerMetal("inkiness_gold",
             builder(MapColor.COLOR_PURPLE, SoundType.ANCIENT_DEBRIS)
                     .requiresCorrectToolForDrops().strength(30.0f).explosionResistance(1200),
@@ -84,17 +54,9 @@ public class ModCommonItems extends ModModule {
             .block(createBurning(MapColor.COLOR_GRAY, 8, 10, 9f))
             .bucket().flowing();
     public static final FlowingFluidObject<ForgeFlowingFluid> MOLTEN_ZHEN = FLUIDS.register("molten_zhen")
-            .type(common().temperature(900).lightLevel(15))
+            .type(hot().temperature(900).lightLevel(15))
             .block(createBurning(MapColor.COLOR_GREEN, 8, 10, 9f))
             .bucket().flowing();
-
-    private static FluidType.Properties common() {
-        return FluidType.Properties.create().density(2000).viscosity(10000).temperature(1200)
-                .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
-                .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)
-                .motionScale(0.0023333333333333335D)
-                .canExtinguish(true);
-    }
 
     private static FluidType.Properties hot() {
         return FluidType.Properties.create().density(2000).viscosity(10000).temperature(1200)
@@ -110,7 +72,7 @@ public class ModCommonItems extends ModModule {
             "", () -> CreativeModeTab.builder().title(InkinessGoldMod.makeTranslation("itemGroup", "common"))
                     .displayItems(ModCommonItems::addTabItems)
                     .withTabsBefore(TinkerWorld.tabWorld.getId())
-                    .icon(() -> new ItemStack(INKINESS_GOLD_INGOT.get()))
+                    .icon(() -> new ItemStack(INKINESS_GOLD.getIngot()))
                     .build());
 
     private static void addTabItems(CreativeModeTab.ItemDisplayParameters itemDisplayParameters,

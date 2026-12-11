@@ -27,7 +27,7 @@ public class ZhenModifier extends Modifier implements MeleeHitModifierHook {
         LivingEntity attacker = context.getAttacker();
         LivingEntity target = context.getLivingTarget();
 
-        if (attacker instanceof Player player && target.isAlive()) {
+        if (attacker instanceof Player player && target != null && target.isAlive()) {
 
             if (player.hasEffect(MobEffects.POISON)) {
                 int poison_amplifier = attacker.getEffect(MobEffects.POISON).getAmplifier();

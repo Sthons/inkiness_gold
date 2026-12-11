@@ -47,7 +47,7 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
             int level = modifier.getLevel();
             float extraDamage = (float) (damageDealt * (0.75 + (0.05 * level)));
 
-            if (attacker instanceof Player player && target.isAlive()) {
+            if (attacker instanceof Player player && target != null && target.isAlive()) {
 
                 DamageSource damageSource = new DamageSource(
                         player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
@@ -85,12 +85,14 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
     public boolean onProjectileHitEntity(
             ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier,
             Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target) {
-        AbstractArrow arrow = (AbstractArrow) projectile;
+        if (!(projectile instanceof AbstractArrow arrow)) {
+            return false;
+        }
 
         int level = modifier.getLevel();
         float extraDamage = (float) (arrow.getBaseDamage() * (0.75 + (0.05 * level)));
 
-        if (attacker instanceof Player player && target.isAlive()) {
+        if (attacker instanceof Player player && target != null && target.isAlive()) {
 
 
             DamageSource damageSource = new DamageSource(
@@ -118,7 +120,9 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
     @Override
     public float modifyDamageTaken(@NotNull IToolStackView tool, ModifierEntry modifier, EquipmentContext context, @NotNull EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
 
-        Player player = (Player) context.getEntity();
+        if (!(context.getEntity() instanceof Player player)) {
+            return amount;
+        }
         int level = modifier.getLevel();
 
         List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(

@@ -54,7 +54,7 @@ public class BalanceModifier extends Modifier implements MeleeHitModifierHook, P
             LivingEntity attacker = context.getAttacker();
             if (attacker instanceof Player player) {
                 // 获取特性等级
-                addAbsorption(player, modifier, damageDealt + player.getAbsorptionAmount());
+                addAbsorption(player, modifier, damageDealt);
             }
         }
     }
@@ -63,10 +63,11 @@ public class BalanceModifier extends Modifier implements MeleeHitModifierHook, P
     public boolean onProjectileHitEntity(
             ModifierNBT modifiers, ModDataNBT persistentData, ModifierEntry modifier,
             Projectile projectile, EntityHitResult hit, @Nullable LivingEntity attacker, @Nullable LivingEntity target) {
-        float damage = projectile instanceof AbstractArrow arrow ?
-                (float) arrow.getBaseDamage() : 1.0f; // 默认值
-        Player player = (Player) attacker;
-        addAbsorption(player, modifier, damage + player.getAbsorptionAmount());
+        if (attacker instanceof Player player) {
+            float damage = projectile instanceof AbstractArrow arrow ?
+                    (float) arrow.getBaseDamage() : 1.0f; // 默认值
+            addAbsorption(player, modifier, damage);
+        }
         return false;
     }
 }
