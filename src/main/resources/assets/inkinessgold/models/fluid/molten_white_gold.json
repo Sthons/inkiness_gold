@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "inkinessgold:fluid/molten_white_gold"
+    "layer0": "inkinessgold:fluid/molten_white_gold/still"
   }
 }

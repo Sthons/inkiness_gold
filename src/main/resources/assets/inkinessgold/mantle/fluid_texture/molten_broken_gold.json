@@ -1,5 +1,5 @@
 {
-  "color": "FFFFF7EA",
-  "flowing": "tconstruct:fluid/molten/flowing",
-  "still": "tconstruct:fluid/molten/still"
+  "color": "FFFFFFFF",
+  "flowing": "inkinessgold:fluid/molten_broken_gold/flowing",
+  "still": "inkinessgold:fluid/molten_broken_gold/still"
 }
