@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WAW",
+    "WWW"
+  ],
+  "key": {
+    "W": {
+      "item": "inkinessgold:white_gold_ingot"
+    },
+    "A": {
+      "item": "minecraft:anvil"
+    }
+  },
+  "result": {
+    "item": "inkinessgold:enhancement_table"
+  }
+}

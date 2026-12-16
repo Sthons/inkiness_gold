@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "inkinessgold:inkiness_gold_ore",
+    "inkinessgold:deepslate_inkiness_gold_ore",
+    "inkinessgold:white_gold_ore",
+    "inkinessgold:deepslate_white_gold_ore",
+    "inkinessgold:broken_gold_ore",
+    "inkinessgold:deepslate_broken_gold_ore",
+    "inkinessgold:zhen_ore",
+    "inkinessgold:deepslate_zhen_ore",
+    "inkinessgold:enhancement_table"
+  ]
+}

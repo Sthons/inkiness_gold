@@ -1,89 +1,106 @@
 {
   "itemGroup.inkinessgold.common": "Inkiness Gold",
-
   "item.inkinessgold.inkiness_gold": "Inkiness Gold",
   "item.inkinessgold.white_gold": "White Gold",
   "item.inkinessgold.broken_gold": "Broken Gold",
   "item.inkinessgold.zhen": "Zhen",
-
   "item.inkinessgold.inkiness_gold_nugget": "Inkiness Gold Nugget",
   "item.inkinessgold.white_gold_nugget": "White Gold Nugget",
   "item.inkinessgold.broken_gold_nugget": "Broken Gold Nugget",
   "item.inkinessgold.zhen_nugget": "Zhen Debris",
-
   "item.inkinessgold.inkiness_gold_ingot": "Inkiness Gold Ingot",
   "item.inkinessgold.white_gold_ingot": "White Gold Ingot",
   "item.inkinessgold.broken_gold_ingot": "Broken Gold Ingot",
   "item.inkinessgold.zhen_ingot": "Zhen Ingot",
-
   "item.inkinessgold.molten_inkiness_gold_bucket": "Bucket of Molten Inkiness Gold",
   "item.inkinessgold.molten_white_gold_bucket": "Bucket of Molten White Gold",
   "item.inkinessgold.molten_broken_gold_bucket": "Bucket of Molten Broken Gold",
   "item.inkinessgold.molten_zhen_bucket": "Bucket of Molten Zhen",
-
   "block.inkinessgold.inkiness_gold_block": "Block of Inkiness Gold",
   "block.inkinessgold.white_gold_block": "Block of White Gold",
   "block.inkinessgold.broken_gold_block": "Block of Broken Gold",
   "block.inkinessgold.zhen_block": "Block of Zhen",
-
   "fluid_type.inkinessgold.molten_inkiness_gold": "Molten Inkiness Gold",
   "fluid_type.inkinessgold.molten_white_gold": "Molten White Gold",
   "fluid_type.inkinessgold.molten_broken_gold": "Molten Broken Gold",
   "fluid_type.inkinessgold.molten_zhen": "Molten Zhen",
-
   "material.inkinessgold.inkiness_gold": "Inkiness Gold",
   "material.inkinessgold.white_gold": "White Gold",
   "material.inkinessgold.broken_gold": "Broken Gold",
   "material.inkinessgold.zhen": "Zhen",
-
   "modifier.inkinessgold.balance": "Balance",
   "modifier.inkinessgold.balance.flavor": "Now it's fair!",
   "modifier.inkinessgold.balance.description": "When attacking an enemy, temporary health points are gained based on the theoretical damage value (with a minimum of 1 point)\nBasic effect:\n  2.5% conversion efficiency\nUpgrade effect:\n  +2.5% conversion efficiency",
-
   "modifier.inkinessgold.splendor": "Splendor",
   "modifier.inkinessgold.splendor.flavor": "Behold, an overt stratagem!",
   "modifier.inkinessgold.splendor.description": "Deal additional magic damage equivalent to temporary health\nBasic effect:\n  100% conversion efficiency\nUpgrade effect:\n  +5% conversion efficiency",
-
   "modifier.inkinessgold.mark": "Mark",
   "modifier.inkinessgold.mark.flavor": "You! There's nowhere to escape!",
   "modifier.inkinessgold.mark.description": "Mark attack targets\nBasic effect:\n  1 Number of marked entities (single attack)\n  15 Effective Scope\nUpgrade effect:\n  +2 Number of marked entities (single attack)\n  +5 Effective Scope\nTag priority:\n  1. Entity of the same race as the target of attack\n  2. Same faction entity as the attack target",
-
   "modifier.inkinessgold.army_destroyer": "Army Destroyer",
   "modifier.inkinessgold.army_destroyer.flavor": "sweep all before one!",
   "modifier.inkinessgold.army_destroyer.description": "Damage and tool effects will be transmitted to other marked targets\nBasic effect:\n  Number of 5 conductive entities\n  20 Effective Scope\n  80% transmission efficiency\nUpgrade effect:\n  +2. Number of conductive entities\n  +5 Effective Scope\n  +5% transmission efficiency",
   "modifier.inkinessgold.army_destroyer.ranged": "When shooting hits, the damage will be transmitted to other marked targets\nBasic effect:\n  Number of 5 conductive entities\n  20 Effective Scope\n  80% transmission efficiency\n  100% Special effect transmission efficiency\nUpgrade effect:\n  +2. Number of conductive entities\n  +5 Effective Scope\n  +5% transmission efficiency",
   "modifier.inkinessgold.army_destroyer.armor": "Each marked target within the range will provide a certain reduction in damage (up to 30%)\nBasic effect:\n  5 Effective Entity Numbers\n  20 Effective Scope\n  1% provides injury reduction efficiency per unit\nUpgrade effect:\n  +2 Effective Entity Numbers\n  +5 Effective Scope\n  +1% provides injury reduction efficiency per unit",
-
   "modifier.inkinessgold.broken": "Broken",
   "modifier.inkinessgold.broken.flavor": "do you have any pain?",
   "modifier.inkinessgold.broken.description": "If the attack target has been marked, it will receive additional magic damage and consume additional tool durability\nBasic effect:\n  50% additional magic damage\n  5% durability loss\nUpgrade effect:\n  +50% additional magic damage\n  +5% durability loss",
-
   "modifier.inkinessgold.poisonous_bone": "Poison Bone",
   "modifier.inkinessgold.poisonous_bone.flavor": "Poison！Poison！Poison！",
   "modifier.inkinessgold.poisonous_bone.description": "Give self poisoning effect during attack\nGive the attack target a weakened effect equivalent to their own poisoning level\nBasic effect:\n  1 level of potion\n  10 Duration (seconds)\n  10 Maximum Potion Levels\nUpgrade effect:\n  +1 Duration (seconds)\n  +10 Maximum Potion Levels",
-
   "modifier.inkinessgold.zhen": "Zhen",
   "modifier.inkinessgold.zhen.flavor": "Power Overwhelming!",
   "modifier.inkinessgold.zhen.description": "When attacking, deal additional magic damage based on your own poisoning effect level\nBasic effect:\n  100% additional damage (poisoning effect level)\nUpgrade effect:\n  +100% additional damage (poisoning effect level)\nCost:\n  1. When the attack fails, it causes magic damage equivalent to the level of poisoning effect to itself\n  2. Remove the self poisoning effect",
-
-
   "modifier.inkinessgold.armor_kingly_way": "Kingly way",
   "modifier.inkinessgold.armor_kingly_way.flavor": "Jie Jie Jie Jie!",
   "modifier.inkinessgold.armor_kingly_way.description": "Gain temporary health equal to the percentage of damage received before being hit (min. 1 point)\nBasic effect:\n  2.5% conversion efficiency\nUpgrade effect:\n  +2.5% conversion efficiency",
-
   "modifier.inkinessgold.armor_eat_fire": "Eat Fire",
   "modifier.inkinessgold.armor_eat_fire.flavor": "Wow! The taste is pretty good!",
   "modifier.inkinessgold.armor_eat_fire.description": "Restores health and satiety when on fire, with double the effect in magma\nBasic effect:\n  1 Duration (seconds)\n  1 Recovery level\n  1 Satiety level\nUpgrade effect:\n  +1 Duration (seconds)\n  +1 Restore Level\n  +1 Satiety",
-
   "modifier.inkinessgold.armor_mark": "Mark",
   "modifier.inkinessgold.armor_mark.flavor": "You! There's nowhere to escape!",
   "modifier.inkinessgold.armor_mark.description": "Mark the attacker when under attack\nBasic effect:\n  1 Number of marked entities",
-
   "effect.inkinessgold.glow_mark": "Mark",
-
   "item.inkinessgold.war_scythe": "War Scythe",
   "item.inkinessgold.war_scythe.description": "A sickle weapon used in combat",
-
-  "itemGroup.inkinessgold.tool": "Inkiness Gold Tools"
-
+  "itemGroup.inkinessgold.tool": "Inkiness Gold Tools",
+  "block.inkinessgold.inkiness_gold_ore": "Inkiness Gold Ore",
+  "block.inkinessgold.deepslate_inkiness_gold_ore": "Deepslate Inkiness Gold Ore",
+  "item.inkinessgold.raw_inkiness_gold": "Raw Inkiness Gold",
+  "block.inkinessgold.white_gold_ore": "White Gold Ore",
+  "block.inkinessgold.deepslate_white_gold_ore": "Deepslate White Gold Ore",
+  "item.inkinessgold.raw_white_gold": "Raw White Gold",
+  "block.inkinessgold.broken_gold_ore": "Broken Gold Ore",
+  "block.inkinessgold.deepslate_broken_gold_ore": "Deepslate Broken Gold Ore",
+  "item.inkinessgold.raw_broken_gold": "Raw Broken Gold",
+  "block.inkinessgold.zhen_ore": "Zhen Ore",
+  "block.inkinessgold.deepslate_zhen_ore": "Deepslate Zhen Ore",
+  "item.inkinessgold.raw_zhen": "Raw Zhen",
+  "block.inkinessgold.enhancement_table": "Enhancement Table",
+  "modifier.inkinessgold.enhancement": "Enhancement",
+  "modifier.inkinessgold.enhancement.flavor": "Forged through a hundred heats!",
+  "modifier.inkinessgold.enhancement.description": "Enhancement level gained at the enhancement table\nChoose one attribute after each success\nGrants 1 ability slot every 3 levels",
+  "enhancement.inkinessgold.level": "Enhancement level: %s",
+  "enhancement.inkinessgold.chance": "Success rate: %s%%",
+  "enhancement.inkinessgold.material": "Material: %s",
+  "enhancement.inkinessgold.no_material": "Insert an enhancement material",
+  "enhancement.inkinessgold.penalty.normal": "Failure: -1 / -2 / -3 levels",
+  "enhancement.inkinessgold.penalty.reset": "Failure: enhancement level resets to 0",
+  "enhancement.inkinessgold.button.enhance": "Enhance",
+  "enhancement.inkinessgold.choose": "Choose one attribute",
+  "enhancement.inkinessgold.success": "Enhancement success! +%s levels, current level %s",
+  "enhancement.inkinessgold.failure.penalty": "Enhancement failed! -%s levels, current level %s",
+  "enhancement.inkinessgold.failure.reset": "Enhancement failed! Level resets to 0",
+  "enhancement.inkinessgold.chosen": "Attribute gained: %s",
+  "enhancement.inkinessgold.attribute.mining_speed": "Mining Speed",
+  "enhancement.inkinessgold.attribute.durability": "Durability",
+  "enhancement.inkinessgold.attribute.attack_damage": "Attack Damage",
+  "enhancement.inkinessgold.attribute.attack_speed": "Attack Speed",
+  "enhancement.inkinessgold.attribute.crit_damage": "Critical Damage",
+  "enhancement.inkinessgold.attribute.armor": "Armor",
+  "enhancement.inkinessgold.attribute.armor_toughness": "Armor Toughness",
+  "enhancement.inkinessgold.attribute.knockback_resistance": "Knockback Resistance",
+  "enhancement.inkinessgold.attribute.projectile_damage": "Projectile Damage",
+  "enhancement.inkinessgold.attribute.draw_speed": "Draw Speed",
+  "enhancement.inkinessgold.attribute.velocity": "Velocity"
 }

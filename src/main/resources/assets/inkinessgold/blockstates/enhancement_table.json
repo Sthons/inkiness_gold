@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "inkinessgold:block/enhancement_table",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "inkinessgold:block/enhancement_table",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "inkinessgold:block/enhancement_table"
+    },
+    "facing=west": {
+      "model": "inkinessgold:block/enhancement_table",
+      "y": 90
+    }
+  }
+}

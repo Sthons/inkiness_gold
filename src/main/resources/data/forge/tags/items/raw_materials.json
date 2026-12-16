@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:raw_materials/inkiness_gold",
+    "#forge:raw_materials/white_gold",
+    "#forge:raw_materials/broken_gold",
+    "#forge:raw_materials/zhen"
+  ]
+}

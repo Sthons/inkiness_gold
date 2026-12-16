@@ -2,6 +2,7 @@ package com.sthons.inkinessgold.item;
 
 import com.sthons.inkinessgold.InkinessGoldMod;
 import com.sthons.inkinessgold.ModModule;
+import com.sthons.inkinessgold.block.ModEnhancement;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.CreativeModeTab;
@@ -81,10 +82,23 @@ public class ModCommonItems extends ModModule {
         accept(output, WHITE_GOLD);
         accept(output, BROKEN_GOLD);
         accept(output, ZHEN);
+        output.accept(ModOres.INKINESS_GOLD_ORE.get());
+        output.accept(ModOres.DEEPSLATE_INKINESS_GOLD_ORE.get());
+        output.accept(ModOres.WHITE_GOLD_ORE.get());
+        output.accept(ModOres.DEEPSLATE_WHITE_GOLD_ORE.get());
+        output.accept(ModOres.BROKEN_GOLD_ORE.get());
+        output.accept(ModOres.DEEPSLATE_BROKEN_GOLD_ORE.get());
+        output.accept(ModOres.ZHEN_ORE.get());
+        output.accept(ModOres.DEEPSLATE_ZHEN_ORE.get());
+        output.accept(ModOres.RAW_INKINESS_GOLD.get());
+        output.accept(ModOres.RAW_WHITE_GOLD.get());
+        output.accept(ModOres.RAW_BROKEN_GOLD.get());
+        output.accept(ModOres.RAW_ZHEN.get());
         output.accept(MOLTEN_INKINESS_GOLD);
         output.accept(MOLTEN_WHITE_GOLD);
         output.accept(MOLTEN_BROKEN_GOLD);
         output.accept(MOLTEN_ZHEN);
+        output.accept(ModEnhancement.ENHANCEMENT_TABLE.get());
     }
 
     private static void accept(CreativeModeTab.Output output, MetalItemObject metal) {

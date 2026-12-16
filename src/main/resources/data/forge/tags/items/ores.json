@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#forge:ores/inkiness_gold",
+    "#forge:ores/white_gold",
+    "#forge:ores/broken_gold",
+    "#forge:ores/zhen"
+  ]
+}

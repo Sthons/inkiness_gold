@@ -1,11 +1,15 @@
 package com.sthons.inkinessgold;
 
+import com.sthons.inkinessgold.config.EnhancementConfig;
 import com.sthons.inkinessgold.config.ModifierConfig;
+import com.sthons.inkinessgold.block.ModEnhancement;
 import com.sthons.inkinessgold.effect.ModEffects;
 import com.sthons.inkinessgold.command.GlowCommand;
+import com.sthons.inkinessgold.network.EnhancementNetwork;
 import net.minecraftforge.event.RegisterCommandsEvent;
 
 import com.sthons.inkinessgold.item.ModCommonItems;
+import com.sthons.inkinessgold.item.ModOres;
 import com.sthons.inkinessgold.modifier.ModModifiers;
 import com.sthons.inkinessgold.tool.ModToolItems;
 import com.sthons.inkinessgold.util.ModifierHookUtils;
@@ -33,6 +37,8 @@ public class InkinessGoldMod {
 
     public InkinessGoldMod() {
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ModifierConfig.CONFIG_SPEC);
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, EnhancementConfig.CONFIG_SPEC,
+                "inkinessgold-enhancement.toml");
 
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -42,6 +48,10 @@ public class InkinessGoldMod {
 
         bus.register(new ModCommonItems());
         bus.register(new ModToolItems());
+        bus.register(new ModOres());
+        bus.register(new ModEnhancement());
+
+        EnhancementNetwork.register();
 
         ModEffects.EFFECTS.register(bus);
         

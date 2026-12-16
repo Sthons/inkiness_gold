@@ -1,89 +1,106 @@
 {
   "itemGroup.inkinessgold.common": "玄金",
-
   "item.inkinessgold.inkiness_gold": "玄金",
   "item.inkinessgold.white_gold": "灵白金",
   "item.inkinessgold.broken_gold": "碎灵金",
   "item.inkinessgold.zhen": "鸩石",
-
   "item.inkinessgold.inkiness_gold_nugget": "玄金粒",
   "item.inkinessgold.white_gold_nugget": "灵白金粒",
   "item.inkinessgold.broken_gold_nugget": "碎灵金粒",
   "item.inkinessgold.zhen_nugget": "鸩石碎片",
-
   "item.inkinessgold.inkiness_gold_ingot": "玄金锭",
   "item.inkinessgold.white_gold_ingot": "灵白金锭",
   "item.inkinessgold.broken_gold_ingot": "碎灵金锭",
   "item.inkinessgold.zhen_ingot": "鸩石锭",
-
   "item.inkinessgold.molten_inkiness_gold_bucket": "熔融玄金桶",
   "item.inkinessgold.molten_white_gold_bucket": "熔融灵白金桶",
   "item.inkinessgold.molten_broken_gold_bucket": "熔融碎灵金桶",
   "item.inkinessgold.molten_zhen_bucket": "熔融鸩石桶",
-
   "block.inkinessgold.inkiness_gold_block": "玄金块",
   "block.inkinessgold.white_gold_block": "灵白金块",
   "block.inkinessgold.broken_gold_block": "碎灵金块",
   "block.inkinessgold.zhen_block": "鸩石块",
-
   "fluid_type.inkinessgold.molten_inkiness_gold": "熔融玄金",
   "fluid_type.inkinessgold.molten_white_gold": "熔融灵白金",
   "fluid_type.inkinessgold.molten_broken_gold": "熔融碎灵金",
   "fluid_type.inkinessgold.molten_zhen": "熔融鸩石",
-
   "material.inkinessgold.inkiness_gold": "玄金",
   "material.inkinessgold.white_gold": "灵白金",
   "material.inkinessgold.broken_gold": "碎灵金",
   "material.inkinessgold.zhen": "鸩石",
-
   "modifier.inkinessgold.balance": "制衡",
   "modifier.inkinessgold.balance.flavor": "现在公平了！",
   "modifier.inkinessgold.balance.description": "攻击敌人时根据理论伤害值获得临时生命值（最低1点）\n基础效果:\n  2.5% 转换效率\n升级效果:\n  +2.5% 转换效率",
-
   "modifier.inkinessgold.splendor": "堂皇",
   "modifier.inkinessgold.splendor.flavor": "此乃阳谋！",
   "modifier.inkinessgold.splendor.description": "造成等同于临时生命值的额外魔法伤害\n基础效果:\n  100% 转换效率\n升级效果:\n  +5% 转换效率",
-
   "modifier.inkinessgold.mark": "标记",
   "modifier.inkinessgold.mark.flavor": "你！无处可逃！",
   "modifier.inkinessgold.mark.description": "标记攻击目标\n基础效果:\n  1 标记实体数（单次攻击）\n  15 生效范围\n升级效果:\n  +2 标记实体数（单次攻击）\n  +5 生效范围\n标记优先级：\n  1、与攻击目标同种族实体\n  2、与攻击目标同阵营实体",
-
   "modifier.inkinessgold.army_destroyer": "覆军",
   "modifier.inkinessgold.army_destroyer.flavor": "一剑可挑百万军！",
   "modifier.inkinessgold.army_destroyer.description": "伤害以及工具特效会传导至其他被标记目标\n基础效果:\n  5 可传导实体数\n  20 生效范围\n  80% 传导效率\n升级效果:\n  +2 可传导实体数\n  +5 生效范围\n  +5% 传导效率",
   "modifier.inkinessgold.army_destroyer.ranged": "射击命中时，伤害会传导至其他被标记目标\n基础效果:\n  5 可传导实体数\n  20 生效范围\n  80% 传导效率\n  100% 特效传导效率\n升级效果:\n  +2 可传导实体数\n  +5 生效范围\n  +5% 传导效率",
   "modifier.inkinessgold.army_destroyer.armor": "范围内每个标记目标会提供一定减伤（最高30%）\n基础效果:\n  5 有效实体数\n  20 生效范围\n  1% 每单位提供减伤效率\n升级效果:\n  +2 有效实体数\n  +5 生效范围\n  +1% 每单位提供减伤效率",
-
   "modifier.inkinessgold.broken": "破碎",
   "modifier.inkinessgold.broken.flavor": "苦痛！",
   "modifier.inkinessgold.broken.description": "若攻击目标已被标记，则使其额外受到魔法伤害，同时额外消耗工具耐久\n基础效果:\n  50% 额外魔法伤害\n  5% 耐久损耗\n升级效果:\n  +50% 额外魔法伤害\n  +5% 耐久损耗",
-
   "modifier.inkinessgold.poisonous_bone": "伺毒之骨",
   "modifier.inkinessgold.poisonous_bone.flavor": "毒毒毒毒毒！",
   "modifier.inkinessgold.poisonous_bone.description": "攻击时给予自身中毒效果\n给与攻击目标等同于自身中毒等级的虚弱效果\n基础效果:\n  1 药水等级\n  10 持续时间（秒）\n  10 最大药水等级\n升级效果:\n  +1 持续时间（秒）\n  +10 最大药水等级",
-
   "modifier.inkinessgold.zhen": "鸩",
   "modifier.inkinessgold.zhen.flavor": "力量的代价！",
   "modifier.inkinessgold.zhen.description": "攻击时根据自身中毒效果等级造成额外魔法伤害\n基础效果:\n  100% 额外伤害（中毒效果等级）\n升级效果:\n  +100% 额外伤害（中毒效果等级）\n代价:\n  1、攻击失败时对自身造成等同于 中毒效果等级 的魔法伤害\n  2、移除自身中毒效果",
-
-
   "modifier.inkinessgold.armor_kingly_way": "王道",
   "modifier.inkinessgold.armor_kingly_way.flavor": "桀桀桀桀！",
   "modifier.inkinessgold.armor_kingly_way.description": "受到伤害前获得所受伤害百分比的临时生命值（最低1点）\n基础效果:\n  2.5% 转换效率\n升级效果:\n  +2.5% 转换效率",
-
   "modifier.inkinessgold.armor_eat_fire": "食火",
   "modifier.inkinessgold.armor_eat_fire.flavor": "哟！味道还不错嘞！",
   "modifier.inkinessgold.armor_eat_fire.description": "着火时恢复生命值和饱食度，在岩浆里效果翻倍\n基础效果:\n  1 持续时间（秒）\n  1 恢复等级\n  1 饱食度\n升级效果:\n  +1 持续时间（秒）\n  +1 恢复等级\n  +1 饱食度",
-
   "modifier.inkinessgold.armor_mark": "标记",
   "modifier.inkinessgold.armor_mark.flavor": "你！无处可逃！",
   "modifier.inkinessgold.armor_mark.description": "受到攻击时标记攻击者\n基础效果:\n  1 标记实体数",
-
   "effect.inkinessgold.glow_mark": "标记",
-
   "item.inkinessgold.war_scythe": "战争镰刀",
   "item.inkinessgold.war_scythe.description": "一种用于战斗的镰刀武器",
-
-  "itemGroup.inkinessgold.tool": "玄金工具"
-
+  "itemGroup.inkinessgold.tool": "玄金工具",
+  "block.inkinessgold.inkiness_gold_ore": "玄金矿石",
+  "block.inkinessgold.deepslate_inkiness_gold_ore": "深层玄金矿石",
+  "item.inkinessgold.raw_inkiness_gold": "粗玄金",
+  "block.inkinessgold.white_gold_ore": "灵白金矿石",
+  "block.inkinessgold.deepslate_white_gold_ore": "深层灵白金矿石",
+  "item.inkinessgold.raw_white_gold": "粗灵白金",
+  "block.inkinessgold.broken_gold_ore": "碎灵金矿石",
+  "block.inkinessgold.deepslate_broken_gold_ore": "深层碎灵金矿石",
+  "item.inkinessgold.raw_broken_gold": "粗碎灵金",
+  "block.inkinessgold.zhen_ore": "鸩石矿石",
+  "block.inkinessgold.deepslate_zhen_ore": "深层鸩石矿石",
+  "item.inkinessgold.raw_zhen": "粗鸩石",
+  "block.inkinessgold.enhancement_table": "强化台",
+  "modifier.inkinessgold.enhancement": "强化",
+  "modifier.inkinessgold.enhancement.flavor": "百炼成钢！",
+  "modifier.inkinessgold.enhancement.description": "通过强化台获得的强化等级\n强化成功后可选择一条属性\n每 3 级额外提供 1 个能力槽",
+  "enhancement.inkinessgold.level": "强化等级：%s",
+  "enhancement.inkinessgold.chance": "成功率：%s%%",
+  "enhancement.inkinessgold.material": "材料：%s",
+  "enhancement.inkinessgold.no_material": "请放入强化材料",
+  "enhancement.inkinessgold.penalty.normal": "失败惩罚：-1 / -2 / -3 级",
+  "enhancement.inkinessgold.penalty.reset": "失败惩罚：强化等级归零",
+  "enhancement.inkinessgold.button.enhance": "强化",
+  "enhancement.inkinessgold.choose": "请选择一条属性",
+  "enhancement.inkinessgold.success": "强化成功！提升 %s 级，当前强化等级 %s",
+  "enhancement.inkinessgold.failure.penalty": "强化失败！下降 %s 级，当前强化等级 %s",
+  "enhancement.inkinessgold.failure.reset": "强化失败！强化等级归零",
+  "enhancement.inkinessgold.chosen": "已获得属性：%s",
+  "enhancement.inkinessgold.attribute.mining_speed": "采掘速度",
+  "enhancement.inkinessgold.attribute.durability": "最大耐久",
+  "enhancement.inkinessgold.attribute.attack_damage": "攻击伤害",
+  "enhancement.inkinessgold.attribute.attack_speed": "攻击速度",
+  "enhancement.inkinessgold.attribute.crit_damage": "暴击伤害",
+  "enhancement.inkinessgold.attribute.armor": "护甲值",
+  "enhancement.inkinessgold.attribute.armor_toughness": "盔甲韧性",
+  "enhancement.inkinessgold.attribute.knockback_resistance": "击退抗性",
+  "enhancement.inkinessgold.attribute.projectile_damage": "弹射伤害",
+  "enhancement.inkinessgold.attribute.draw_speed": "拉弓速度",
+  "enhancement.inkinessgold.attribute.velocity": "初速度"
 }

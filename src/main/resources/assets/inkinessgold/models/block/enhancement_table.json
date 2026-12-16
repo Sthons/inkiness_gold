@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/template_anvil",
+  "textures": {
+    "particle": "inkinessgold:block/enhancement_table_body",
+    "body": "inkinessgold:block/enhancement_table_body",
+    "top": "inkinessgold:block/enhancement_table_top"
+  }
+}

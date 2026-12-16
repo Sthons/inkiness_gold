@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "inkinessgold:ore_zhen_small",
+    "inkinessgold:ore_zhen_large"
+  ],
+  "step": "underground_ores"
+}

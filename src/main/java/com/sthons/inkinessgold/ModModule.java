@@ -16,6 +16,7 @@ import slimeknights.mantle.item.BlockTooltipItem;
 import slimeknights.mantle.item.TooltipItem;
 import slimeknights.mantle.registration.deferred.BlockEntityTypeDeferredRegister;
 import slimeknights.mantle.registration.deferred.FluidDeferredRegister;
+import slimeknights.mantle.registration.deferred.MenuTypeDeferredRegister;
 import slimeknights.mantle.registration.deferred.SynchronizedDeferredRegister;
 import slimeknights.tconstruct.common.registration.BlockDeferredRegisterExtension;
 import slimeknights.tconstruct.common.registration.EnumDeferredRegister;
@@ -35,6 +36,7 @@ public abstract class ModModule {
     protected static final FluidDeferredRegister FLUIDS = new FluidDeferredRegister(InkinessGoldMod.MOD_ID);
     protected static final EnumDeferredRegister<MobEffect> MOB_EFFECTS = new EnumDeferredRegister<>(Registries.MOB_EFFECT, InkinessGoldMod.MOD_ID);
     protected static final BlockEntityTypeDeferredRegister BLOCK_ENTITIES = new BlockEntityTypeDeferredRegister(InkinessGoldMod.MOD_ID);
+    protected static final MenuTypeDeferredRegister MENUS = new MenuTypeDeferredRegister(InkinessGoldMod.MOD_ID);
     protected static final Item.Properties GENERAL_PROPS = new Item.Properties();
     protected static final Item.Properties FIRE_PROPS = new Item.Properties().fireResistant();
 
@@ -66,5 +68,6 @@ public abstract class ModModule {
         CREATIVE_TABS.register(bus);
         MOB_EFFECTS.register(bus);
         BLOCK_ENTITIES.register(bus);
+        MENUS.register(bus);
     }
 }
