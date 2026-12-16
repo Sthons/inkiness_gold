@@ -35,10 +35,17 @@ public class ModModifiers {
     public static final StaticModifier<Modifier> ZHEN = MODIFIERS.register("zhen", ZhenModifier::new);
     public static final StaticModifier<Modifier> ENHANCEMENT = MODIFIERS.register("enhancement", EnhancementModifier::new);
 
+    // slot modifiers
+    public static final StaticModifier<Modifier> INKINESS_TEMPERING = MODIFIERS.register("inkiness_tempering", InkinessTemperingModifier::new);
+    public static final StaticModifier<Modifier> ZHEN_BLIGHT = MODIFIERS.register("zhen_blight", ZhenBlightModifier::new);
+    public static final StaticModifier<Modifier> SPIRIT_SIPHON = MODIFIERS.register("spirit_siphon", SpiritSiphonModifier::new);
+    public static final StaticModifier<Modifier> XUAN_SHOT = MODIFIERS.register("xuan_shot", XuanShotModifier::new);
+
     // armor_modifier
     public static final StaticModifier<Modifier> ARMOR_KINGLYWAY = MODIFIERS.register("armor_kingly_way", ArmorKinglyWayModifier::new);
     public static final StaticModifier<Modifier> ARMOR_EATFIRE = MODIFIERS.register("armor_eat_fire", ArmorEatFireModifier::new);
     public static final StaticModifier<Modifier> ARMOR_MARK = MODIFIERS.register("armor_mark", ArmorMarkModifier::new);
+    public static final StaticModifier<Modifier> ARMOR_WHITE_GOLD_WARD = MODIFIERS.register("white_gold_ward", WhiteGoldWardModifier::new);
 
     // bow_modifier
 

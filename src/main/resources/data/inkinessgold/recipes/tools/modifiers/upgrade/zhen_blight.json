@@ -1,0 +1,25 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "inkinessgold:zhen_ingot"
+    },
+    {
+      "item": "inkinessgold:inkiness_gold_nugget"
+    }
+  ],
+  "level": {
+    "min": 1,
+    "max": 5
+  },
+  "result": "inkinessgold:zhen_blight",
+  "slots": {
+    "upgrades": 1
+  },
+  "tools": [
+    {
+      "tag": "tconstruct:modifiable/melee"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "type": "tconstruct:modifier",
+  "allow_crystal": true,
+  "inputs": [
+    {
+      "item": "inkinessgold:inkiness_gold_ingot",
+      "amount_needed": 2
+    },
+    {
+      "item": "inkinessgold:broken_gold_block",
+      "amount_needed": 2
+    },
+    {
+      "item": "minecraft:dragon_breath",
+      "amount_needed": 1
+    }
+  ],
+  "level": {
+    "min": 1,
+    "max": 3
+  },
+  "result": "inkinessgold:xuan_shot",
+  "slots": {
+    "abilities": 1
+  },
+  "tools": {
+    "type": "forge:difference",
+    "base": {
+      "tag": "tconstruct:modifiable/melee/weapon"
+    },
+    "subtracted": {
+      "tag": "tconstruct:modifiable/ranged/bows"
+    }
+  }
+}
