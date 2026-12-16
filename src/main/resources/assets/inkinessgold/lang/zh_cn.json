@@ -56,7 +56,7 @@
   "modifier.inkinessgold.armor_kingly_way.description": "受到伤害前获得所受伤害百分比的临时生命值（最低1点）\n基础效果:\n  2.5% 转换效率\n升级效果:\n  +2.5% 转换效率",
   "modifier.inkinessgold.armor_eat_fire": "食火",
   "modifier.inkinessgold.armor_eat_fire.flavor": "哟！味道还不错嘞！",
-  "modifier.inkinessgold.armor_eat_fire.description": "着火时恢复生命值和饱食度，在岩浆里效果翻倍\n基础效果:\n  1 持续时间（秒）\n  1 恢复等级\n  1 饱食度\n升级效果:\n  +1 持续时间（秒）\n  +1 恢复等级\n  +1 饱食度",
+  "modifier.inkinessgold.armor_eat_fire.description": "消耗防御槽，着火时恢复生命值和饱食度，在岩浆里效果翻倍\n基础效果:\n  1 持续时间（秒）\n  1 恢复等级\n  1 饱食度\n最高 1 级",
   "modifier.inkinessgold.armor_mark": "标记",
   "modifier.inkinessgold.armor_mark.flavor": "你！无处可逃！",
   "modifier.inkinessgold.armor_mark.description": "受到攻击时标记攻击者\n基础效果:\n  1 标记实体数",

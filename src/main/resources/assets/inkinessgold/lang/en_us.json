@@ -56,7 +56,7 @@
   "modifier.inkinessgold.armor_kingly_way.description": "Gain temporary health equal to the percentage of damage received before being hit (min. 1 point)\nBasic effect:\n  2.5% conversion efficiency\nUpgrade effect:\n  +2.5% conversion efficiency",
   "modifier.inkinessgold.armor_eat_fire": "Eat Fire",
   "modifier.inkinessgold.armor_eat_fire.flavor": "Wow! The taste is pretty good!",
-  "modifier.inkinessgold.armor_eat_fire.description": "Restores health and satiety when on fire, with double the effect in magma\nBasic effect:\n  1 Duration (seconds)\n  1 Recovery level\n  1 Satiety level\nUpgrade effect:\n  +1 Duration (seconds)\n  +1 Restore Level\n  +1 Satiety",
+  "modifier.inkinessgold.armor_eat_fire.description": "Consumes a defense slot; restores health and satiety when on fire, with double the effect in lava\nBasic effect:\n  1 Duration (seconds)\n  1 Recovery level\n  1 Satiety level\nMax level 1",
   "modifier.inkinessgold.armor_mark": "Mark",
   "modifier.inkinessgold.armor_mark.flavor": "You! There's nowhere to escape!",
   "modifier.inkinessgold.armor_mark.description": "Mark the attacker when under attack\nBasic effect:\n  1 Number of marked entities",
