@@ -102,5 +102,10 @@
   "enhancement.inkinessgold.attribute.knockback_resistance": "击退抗性",
   "enhancement.inkinessgold.attribute.projectile_damage": "弹射伤害",
   "enhancement.inkinessgold.attribute.draw_speed": "拉弓速度",
-  "enhancement.inkinessgold.attribute.velocity": "初速度"
+  "enhancement.inkinessgold.attribute.velocity": "初速度",
+  "mob.inkinessgold.tier": "%s·%s阶",
+  "death.inkinessgold.enhanced_mob": "%s使用 %s+%s 击杀了 %s",
+  "death.inkinessgold.enhanced_mob_fist": "%s使用 空手 击杀了 %s",
+  "item.inkinessgold.mob_enhancer": "生物强化法杖",
+  "item.inkinessgold.mob_enhancer.tooltip": "GM 道具：右键生物，赋予随机阶数与匠魂装备"
 }

@@ -99,6 +99,7 @@ public class ModCommonItems extends ModModule {
         output.accept(MOLTEN_BROKEN_GOLD);
         output.accept(MOLTEN_ZHEN);
         output.accept(ModEnhancement.ENHANCEMENT_TABLE.get());
+        output.accept(ModGmItems.MOB_ENHANCER.get());
     }
 
     private static void accept(CreativeModeTab.Output output, MetalItemObject metal) {

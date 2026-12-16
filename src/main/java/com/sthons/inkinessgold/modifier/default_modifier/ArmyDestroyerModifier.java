@@ -9,7 +9,6 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.EntityHitResult;
@@ -44,38 +43,44 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
 
             LivingEntity attacker = context.getAttacker();
             LivingEntity target = context.getLivingTarget();
+            // 攻击者自身被标记时传导失效
+            if (attacker == null || attacker.hasEffect(ModEffects.GLOW_MARK.get())) {
+                return;
+            }
+            if (target == null || !target.isAlive()) {
+                return;
+            }
             int level = modifier.getLevel();
             float extraDamage = (float) (damageDealt * (0.75 + (0.05 * level)));
 
-            if (attacker instanceof Player player && target != null && target.isAlive()) {
+            DamageSource damageSource = new DamageSource(
+                    attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                            .getHolderOrThrow(DamageTypes.MAGIC)
+            );
 
-                DamageSource damageSource = new DamageSource(
-                        player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                                .getHolderOrThrow(DamageTypes.MAGIC)
+            if (target.hasEffect(ModEffects.GLOW_MARK.get())) {
+                List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
+                        target,
+                        15.0 + 5.0 * level,
+                        3 + level * 2,
+                        entity -> entity.isAlive()
+                                && entity.hasEffect(ModEffects.GLOW_MARK.get())
+                                && !entity.equals(attacker)
                 );
 
-                if (target.hasEffect(ModEffects.GLOW_MARK.get())) {
-                    List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
-                            target,
-                            15.0 + 5.0 * level,
-                            3 + level * 2,
-                            entity -> entity.isAlive() && entity.hasEffect(ModEffects.GLOW_MARK.get())
+                for (LivingEntity ally : allies) {
+                    ToolAttackContext _context = new ToolAttackContext(
+                            context.getAttacker(),
+                            context.getPlayerAttacker(),
+                            context.getHand(),
+                            ally,
+                            ally,
+                            context.isCritical(),
+                            context.getCooldown(),
+                            context.isExtraAttack()
                     );
-
-                    for (LivingEntity ally : allies) {
-                        ToolAttackContext _context = new ToolAttackContext(
-                                context.getAttacker(),
-                                context.getPlayerAttacker(),
-                                context.getHand(),
-                                ally,
-                                ally,
-                                context.isCritical(),
-                                context.getCooldown(),
-                                context.isExtraAttack()
-                        );
-                        ModifierHookUtils.triggerMeleeHitHooks(tool, this, ModifierHooks.MELEE_HIT, _context, damageDealt);
-                        ally.hurt(damageSource, extraDamage);
-                    }
+                    ModifierHookUtils.triggerMeleeHitHooks(tool, this, ModifierHooks.MELEE_HIT, _context, damageDealt);
+                    ally.hurt(damageSource, extraDamage);
                 }
             }
         }
@@ -88,29 +93,34 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
         if (!(projectile instanceof AbstractArrow arrow)) {
             return false;
         }
+        // 攻击者自身被标记时传导失效
+        if (attacker == null || attacker.hasEffect(ModEffects.GLOW_MARK.get())) {
+            return false;
+        }
+        if (target == null || !target.isAlive()) {
+            return false;
+        }
 
         int level = modifier.getLevel();
         float extraDamage = (float) (arrow.getBaseDamage() * (0.75 + (0.05 * level)));
 
-        if (attacker instanceof Player player && target != null && target.isAlive()) {
+        DamageSource damageSource = new DamageSource(
+                attacker.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                        .getHolderOrThrow(DamageTypes.MAGIC)
+        );
 
-
-            DamageSource damageSource = new DamageSource(
-                    player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                            .getHolderOrThrow(DamageTypes.MAGIC)
+        if (target.hasEffect(ModEffects.GLOW_MARK.get())) {
+            List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
+                    target,
+                    15.0 + 5.0 * level,
+                    3 + level * 2,
+                    entity -> entity.isAlive()
+                            && entity.hasEffect(ModEffects.GLOW_MARK.get())
+                            && !entity.equals(attacker)
             );
 
-            if (target.hasEffect(ModEffects.GLOW_MARK.get())) {
-                List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
-                        target,
-                        15.0 + 5.0 * level,
-                        3 + level * 2,
-                        entity -> entity.isAlive() && entity.hasEffect(ModEffects.GLOW_MARK.get())
-                );
-
-                for (LivingEntity ally : allies) {
-                    ally.hurt(damageSource, extraDamage);
-                }
+            for (LivingEntity ally : allies) {
+                ally.hurt(damageSource, extraDamage);
             }
         }
 
@@ -119,17 +129,15 @@ public class ArmyDestroyerModifier extends Modifier implements MeleeHitModifierH
 
     @Override
     public float modifyDamageTaken(@NotNull IToolStackView tool, ModifierEntry modifier, EquipmentContext context, @NotNull EquipmentSlot slotType, DamageSource source, float amount, boolean isDirectDamage) {
-
-        if (!(context.getEntity() instanceof Player player)) {
-            return amount;
-        }
+        // 玩家与生物穿戴覆军护甲都会按周围被标记盟友数量减伤
+        LivingEntity entity = context.getEntity();
         int level = modifier.getLevel();
 
         List<LivingEntity> allies = EntityQueryUtils.findNearestAllies(
-                player,
+                entity,
                 15.0 + 5.0 * level,
                 3 + level * 2,
-                entity -> entity.isAlive() && entity.hasEffect(ModEffects.GLOW_MARK.get())
+                ally -> ally.isAlive() && ally.hasEffect(ModEffects.GLOW_MARK.get())
         );
 
         double reduce_injuries = Math.min(allies.size() * level / 100.00, 0.30);

@@ -102,5 +102,10 @@
   "enhancement.inkinessgold.attribute.knockback_resistance": "Knockback Resistance",
   "enhancement.inkinessgold.attribute.projectile_damage": "Projectile Damage",
   "enhancement.inkinessgold.attribute.draw_speed": "Draw Speed",
-  "enhancement.inkinessgold.attribute.velocity": "Velocity"
+  "enhancement.inkinessgold.attribute.velocity": "Velocity",
+  "mob.inkinessgold.tier": "%s · Tier %s",
+  "death.inkinessgold.enhanced_mob": "%s used %s+%s to kill %s",
+  "death.inkinessgold.enhanced_mob_fist": "%s killed %s with bare hands",
+  "item.inkinessgold.mob_enhancer": "Mob Enhancement Staff",
+  "item.inkinessgold.mob_enhancer.tooltip": "GM item: right-click a mob to give it random-tier Tinkers' equipment"
 }

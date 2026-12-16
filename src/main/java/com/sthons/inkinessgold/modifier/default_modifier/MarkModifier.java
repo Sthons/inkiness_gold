@@ -65,6 +65,7 @@ public class MarkModifier extends Modifier implements MeleeHitModifierHook, Proj
 
     @Override
     public void afterMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageDealt) {
+        // 玩家与生物都可以施加标记：命中后标记目标及其同阵营实体
         if (context.isFullyCharged() && damageDealt > 0) {
             markAllies(context.getLivingTarget(), modifier);
         }
