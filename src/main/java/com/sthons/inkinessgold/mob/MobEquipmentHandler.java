@@ -6,9 +6,12 @@ import com.sthons.inkinessgold.enhancement.EnhancementAttribute;
 import com.sthons.inkinessgold.enhancement.EnhancementCategory;
 import com.sthons.inkinessgold.enhancement.EnhancementHandler;
 import com.sthons.inkinessgold.tool.ModToolItems;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
@@ -17,6 +20,7 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraftforge.registries.ForgeRegistries;
 import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
@@ -75,6 +79,9 @@ public final class MobEquipmentHandler {
         if (config.onlyMonsters.get() && !(mob instanceof Monster)) {
             return;
         }
+        if (!matchesEntityFilter(mob, config)) {
+            return;
+        }
         if (!(mob.level() instanceof ServerLevel level)) {
             return;
         }
@@ -83,6 +90,51 @@ public final class MobEquipmentHandler {
             return;
         }
         equip(mob, level, rollTier(level, random, config), config, random, false);
+    }
+
+    /** 判断生物类型是否命中实体过滤配置：支持实体类型 ID、实体类型标签 #、通配符 * 与 ! 排除 */
+    private static boolean matchesEntityFilter(Mob mob, MobEnhancementConfig.Config config) {
+        List<? extends String> entries = config.entityFilter.get();
+        if (entries.isEmpty()) {
+            return true;
+        }
+        boolean hasInclude = false;
+        boolean matched = false;
+        for (String raw : entries) {
+            if (raw == null || raw.isBlank()) {
+                continue;
+            }
+            String entry = raw.trim();
+            boolean negate = entry.startsWith("!");
+            String token = negate ? entry.substring(1).trim() : entry;
+            if (token.isEmpty()) {
+                continue;
+            }
+            boolean hit = matchesEntityToken(mob, token);
+            if (negate) {
+                if (hit) {
+                    return false;
+                }
+            } else {
+                hasInclude = true;
+                if (hit) {
+                    matched = true;
+                }
+            }
+        }
+        return !hasInclude || matched;
+    }
+
+    private static boolean matchesEntityToken(Mob mob, String token) {
+        if ("*".equals(token)) {
+            return true;
+        }
+        if (token.startsWith("#")) {
+            ResourceLocation tagId = ResourceLocation.tryParse(token.substring(1).trim());
+            return tagId != null && mob.getType().is(TagKey.create(Registries.ENTITY_TYPE, tagId));
+        }
+        ResourceLocation id = ResourceLocation.tryParse(token);
+        return id != null && id.equals(ForgeRegistries.ENTITY_TYPES.getKey(mob.getType()));
     }
 
     /** GM 道具：强制转变为强化生物，忽略生成概率与敌对生物限制，并补满全部装备槽 */

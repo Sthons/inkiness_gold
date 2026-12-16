@@ -81,6 +81,11 @@ public final class MobEquipmentEvents {
         if (!(weapon.getItem() instanceof IModifiable) || ATTACK_BRIDGING.get()) {
             return;
         }
+        // 非本模组赋予的匠魂武器是否桥接由配置控制
+        if (!MobEnhancementConfig.CONFIG.bridgeThirdPartyWeapons.get()
+                && !mob.getPersistentData().getBoolean(MobEquipmentHandler.EQUIPPED_KEY)) {
+            return;
+        }
         ToolStack tool = ToolStack.from(weapon);
         if (tool.isBroken()) {
             return;

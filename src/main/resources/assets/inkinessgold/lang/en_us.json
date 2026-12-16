@@ -62,7 +62,7 @@
   "modifier.inkinessgold.armor_mark.description": "Mark the attacker when under attack\nBasic effect:\n  1 Number of marked entities",
   "effect.inkinessgold.glow_mark": "Mark",
   "item.inkinessgold.war_scythe": "War Scythe",
-  "item.inkinessgold.war_scythe.description": "A sickle weapon used in combat",
+  "item.inkinessgold.war_scythe.description": "A scythe weapon used in combat",
   "itemGroup.inkinessgold.tool": "Inkiness Gold Tools",
   "block.inkinessgold.inkiness_gold_ore": "Inkiness Gold Ore",
   "block.inkinessgold.deepslate_inkiness_gold_ore": "Deepslate Inkiness Gold Ore",
@@ -107,5 +107,5 @@
   "death.inkinessgold.enhanced_mob": "%s used %s+%s to kill %s",
   "death.inkinessgold.enhanced_mob_fist": "%s killed %s with bare hands",
   "item.inkinessgold.mob_enhancer": "Mob Enhancement Staff",
-  "item.inkinessgold.mob_enhancer.tooltip": "GM item: right-click a mob to give it random-tier Tinkers' equipment"
+  "item.inkinessgold.mob_enhancer.tooltip": "GM item: right-click a mob to grant it a full set of random-tier Tinkers' armor and weapons"
 }

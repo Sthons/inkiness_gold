@@ -107,5 +107,5 @@
   "death.inkinessgold.enhanced_mob": "%s使用 %s+%s 击杀了 %s",
   "death.inkinessgold.enhanced_mob_fist": "%s使用 空手 击杀了 %s",
   "item.inkinessgold.mob_enhancer": "生物强化法杖",
-  "item.inkinessgold.mob_enhancer.tooltip": "GM 道具：右键生物，赋予随机阶数与匠魂装备"
+  "item.inkinessgold.mob_enhancer.tooltip": "GM 道具：右键生物，赋予随机阶数的全套匠魂护甲与武器"
 }
