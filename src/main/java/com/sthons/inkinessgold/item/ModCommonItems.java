@@ -39,6 +39,10 @@ public class ModCommonItems extends ModModule {
             builder(MapColor.COLOR_GRAY, SoundType.METAL)
                     .requiresCorrectToolForDrops().strength(24.0f).explosionResistance(1200),
             FIRE_TOOLTIP_BLOCK_ITEM, FIRE_PROPS);
+    public static final MetalItemObject MEMORY_GOLD = BLOCKS.registerMetal("memory_gold",
+            builder(MapColor.COLOR_GREEN, SoundType.METAL)
+                    .requiresCorrectToolForDrops().strength(24.0f).explosionResistance(1200),
+            FIRE_TOOLTIP_BLOCK_ITEM, FIRE_PROPS);
 
     // 流体
     public static final FlowingFluidObject<ForgeFlowingFluid> MOLTEN_INKINESS_GOLD = FLUIDS
@@ -55,6 +59,10 @@ public class ModCommonItems extends ModModule {
             .block(createBurning(MapColor.COLOR_GRAY, 8, 10, 9f))
             .bucket().flowing();
     public static final FlowingFluidObject<ForgeFlowingFluid> MOLTEN_ZHEN = FLUIDS.register("molten_zhen")
+            .type(hot().temperature(900).lightLevel(15))
+            .block(createBurning(MapColor.COLOR_GREEN, 8, 10, 9f))
+            .bucket().flowing();
+    public static final FlowingFluidObject<ForgeFlowingFluid> MOLTEN_MEMORY_GOLD = FLUIDS.register("molten_memory_gold")
             .type(hot().temperature(900).lightLevel(15))
             .block(createBurning(MapColor.COLOR_GREEN, 8, 10, 9f))
             .bucket().flowing();
@@ -82,6 +90,7 @@ public class ModCommonItems extends ModModule {
         accept(output, WHITE_GOLD);
         accept(output, BROKEN_GOLD);
         accept(output, ZHEN);
+        accept(output, MEMORY_GOLD);
         output.accept(ModOres.INKINESS_GOLD_ORE.get());
         output.accept(ModOres.DEEPSLATE_INKINESS_GOLD_ORE.get());
         output.accept(ModOres.WHITE_GOLD_ORE.get());
@@ -98,6 +107,7 @@ public class ModCommonItems extends ModModule {
         output.accept(MOLTEN_WHITE_GOLD);
         output.accept(MOLTEN_BROKEN_GOLD);
         output.accept(MOLTEN_ZHEN);
+        output.accept(MOLTEN_MEMORY_GOLD);
         output.accept(ModEnhancement.ENHANCEMENT_TABLE.get());
         output.accept(ModGmItems.MOB_ENHANCER.get());
     }

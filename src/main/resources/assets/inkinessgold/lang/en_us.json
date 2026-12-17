@@ -123,5 +123,22 @@
   "death.inkinessgold.enhanced_mob": "%s used %s+%s to kill %s",
   "death.inkinessgold.enhanced_mob_fist": "%s killed %s with bare hands",
   "item.inkinessgold.mob_enhancer": "Mob Enhancement Staff",
-  "item.inkinessgold.mob_enhancer.tooltip": "GM item: right-click a mob to grant it a full set of random-tier Tinkers' armor and weapons"
+  "item.inkinessgold.mob_enhancer.tooltip": "GM item: right-click a mob to grant it a full set of random-tier Tinkers' armor and weapons",
+  "item.inkinessgold.memory_gold": "Memory Gold",
+  "item.inkinessgold.memory_gold_ingot": "Memory Gold Ingot",
+  "item.inkinessgold.memory_gold_nugget": "Memory Gold Nugget",
+  "block.inkinessgold.memory_gold_block": "Block of Memory Gold",
+  "fluid_type.inkinessgold.molten_memory_gold": "Molten Memory Gold",
+  "item.inkinessgold.molten_memory_gold_bucket": "Bucket of Molten Memory Gold",
+  "material.inkinessgold.memory_gold": "Memory Gold",
+  "modifier.inkinessgold.experience_repair": "Experience Repair",
+  "modifier.inkinessgold.experience_repair.description": "Memory Gold material trait: picking up experience repairs Tinkers' gear durability\nBasic effect:\n  2 durability repaired per 1 XP\nMax level 5 (levels add up from Memory Gold parts)",
+  "modifier.inkinessgold.experience_repair.flavor": "The past remembers its shape in metal.",
+  "modifier.inkinessgold.experience_shield": "Forewarned",
+  "modifier.inkinessgold.experience_shield.description": "Memory Gold material trait: spend experience to absorb damage taken; damage beyond your XP is taken normally\nBasic effect:\n  5 XP consumed per 1 damage absorbed\nUpgrade effect:\n  -0.75 XP cost per damage per level\nMax level 5 (levels add up across armor pieces and offhand)",
+  "modifier.inkinessgold.experience_shield.flavor": "An overturned cart ahead warns the cart behind.",
+  "modifier.inkinessgold.experience_strike": "Deep Reserves",
+  "modifier.inkinessgold.experience_strike.description": "Memory Gold material trait: melee attacks deal bonus damage based on your total experience, without consuming it\nBasic effect:\n  Bonus damage accumulates from experience brackets (full curve at level 5)\nUpgrade effect:\n  +1/5 of the full curve per level\nMax level 5 (levels add up from parts)",
+  "modifier.inkinessgold.experience_strike.flavor": "Store deeply in the past; strike lightly today.",
+  "modifier.inkinessgold.experience_strike.tooltip": "Deep Reserves bonus damage: +%s"
 }

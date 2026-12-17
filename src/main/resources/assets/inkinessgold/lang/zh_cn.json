@@ -123,5 +123,22 @@
   "death.inkinessgold.enhanced_mob": "%s使用 %s+%s 击杀了 %s",
   "death.inkinessgold.enhanced_mob_fist": "%s使用 空手 击杀了 %s",
   "item.inkinessgold.mob_enhancer": "生物强化法杖",
-  "item.inkinessgold.mob_enhancer.tooltip": "GM 道具：右键生物，赋予随机阶数的全套匠魂护甲与武器"
+  "item.inkinessgold.mob_enhancer.tooltip": "GM 道具：右键生物，赋予随机阶数的全套匠魂护甲与武器",
+  "item.inkinessgold.memory_gold": "忆金",
+  "item.inkinessgold.memory_gold_ingot": "忆金锭",
+  "item.inkinessgold.memory_gold_nugget": "忆金粒",
+  "block.inkinessgold.memory_gold_block": "忆金块",
+  "fluid_type.inkinessgold.molten_memory_gold": "熔融忆金",
+  "item.inkinessgold.molten_memory_gold_bucket": "熔融忆金桶",
+  "material.inkinessgold.memory_gold": "忆金",
+  "modifier.inkinessgold.experience_repair": "经验修复",
+  "modifier.inkinessgold.experience_repair.description": "忆金材料词条：拾取经验时消耗经验修复匠魂装备耐久\n基础效果:\n  每 1 点经验修复 2 点耐久\n最高 5 级（等级由忆金部件数量累加）",
+  "modifier.inkinessgold.experience_repair.flavor": "记忆会铭刻在金属之上。",
+  "modifier.inkinessgold.experience_shield": "前鉴",
+  "modifier.inkinessgold.experience_shield.description": "忆金材料词条：受到伤害时消耗经验抵消伤害，经验不足的部分正常承受\n基础效果:\n  每 1 点伤害消耗 5 点经验\n升级效果:\n  每级降低 0.75 点/伤害 的经验消耗\n最高 5 级（四件护甲与副手等级相加）",
+  "modifier.inkinessgold.experience_shield.flavor": "前车之覆，后车之鉴。",
+  "modifier.inkinessgold.experience_strike": "厚积",
+  "modifier.inkinessgold.experience_strike.description": "忆金材料词条：近战攻击时按当前总经验值追加额外伤害，不消耗经验\n基础效果:\n  按经验分段系数累计额外伤害（5 级为完整系数）\n升级效果:\n  每级按 1/5 提升系数\n最高 5 级（各部件等级相加）",
+  "modifier.inkinessgold.experience_strike.flavor": "厚积于往昔，薄发于今朝。",
+  "modifier.inkinessgold.experience_strike.tooltip": "厚积额外伤害：+%s"
 }

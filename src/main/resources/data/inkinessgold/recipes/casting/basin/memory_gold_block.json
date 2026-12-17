@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:casting_basin",
+  "fluid": {
+    "fluid": "inkinessgold:molten_memory_gold",
+    "amount": 810
+  },
+  "result": "inkinessgold:memory_gold_block",
+  "cooling_time": 100
+}

@@ -1,0 +1,22 @@
+{
+  "type": "tconstruct:alloy",
+  "inputs": [
+    {
+      "tag": "inkinessgold:molten_white_gold",
+      "amount": 90
+    },
+    {
+      "tag": "tconstruct:molten_emerald",
+      "amount": 300
+    },
+    {
+      "tag": "tconstruct:liquid_soul",
+      "amount": 100
+    }
+  ],
+  "result": {
+    "fluid": "inkinessgold:molten_memory_gold",
+    "amount": 180
+  },
+  "temperature": 1200
+}

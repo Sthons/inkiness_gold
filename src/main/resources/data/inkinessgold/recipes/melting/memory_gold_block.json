@@ -1,0 +1,12 @@
+{
+  "type": "tconstruct:melting",
+  "ingredient": {
+    "tag": "forge:storage_blocks/memory_gold"
+  },
+  "result": {
+    "fluid": "inkinessgold:molten_memory_gold",
+    "amount": 810
+  },
+  "temperature": 900,
+  "time": 360
+}

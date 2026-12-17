@@ -1,6 +1,7 @@
 package com.sthons.inkinessgold;
 
 import com.sthons.inkinessgold.config.EnhancementConfig;
+import com.sthons.inkinessgold.config.ExperienceConfig;
 import com.sthons.inkinessgold.config.MobEnhancementConfig;
 import com.sthons.inkinessgold.config.ModifierConfig;
 import com.sthons.inkinessgold.block.ModEnhancement;
@@ -43,6 +44,8 @@ public class InkinessGoldMod {
                 "inkinessgold-enhancement.toml");
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, MobEnhancementConfig.CONFIG_SPEC,
                 "inkinessgold-mob-enhancement.toml");
+        ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, ExperienceConfig.CONFIG_SPEC,
+                "inkinessgold-experience.toml");
 
         FMLJavaModLoadingContext.get().getModEventBus().addListener(this::setup);
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();

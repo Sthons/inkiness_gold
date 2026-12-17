@@ -1,0 +1,9 @@
+{
+  "type": "tconstruct:material_melting",
+  "input": "inkinessgold:memory_gold",
+  "temperature": 900,
+  "result": {
+    "fluid": "inkinessgold:molten_memory_gold",
+    "amount": 90
+  }
+}

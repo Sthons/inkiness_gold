@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "inkinessgold:memory_gold_block"
+    }
+  ],
+  "result": {
+    "item": "inkinessgold:memory_gold_ingot",
+    "count": 9
+  }
+}

@@ -35,6 +35,11 @@ public class ModModifiers {
     public static final StaticModifier<Modifier> ZHEN = MODIFIERS.register("zhen", ZhenModifier::new);
     public static final StaticModifier<Modifier> ENHANCEMENT = MODIFIERS.register("enhancement", EnhancementModifier::new);
 
+    // experience system (memory_gold material traits)
+    public static final StaticModifier<Modifier> EXPERIENCE_REPAIR = MODIFIERS.register("experience_repair", ExperienceRepairModifier::new);
+    public static final StaticModifier<Modifier> EXPERIENCE_STRIKE = MODIFIERS.register("experience_strike", ExperienceStrikeModifier::new);
+    public static final StaticModifier<Modifier> EXPERIENCE_SHIELD = MODIFIERS.register("experience_shield", ExperienceShieldModifier::new);
+
     // slot modifiers
     public static final StaticModifier<Modifier> INKINESS_TEMPERING = MODIFIERS.register("inkiness_tempering", InkinessTemperingModifier::new);
     public static final StaticModifier<Modifier> ZHEN_BLIGHT = MODIFIERS.register("zhen_blight", ZhenBlightModifier::new);
