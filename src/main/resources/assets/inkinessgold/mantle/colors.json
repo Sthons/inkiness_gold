@@ -1,21 +1,5 @@
 {
-  "modifier.inkinessgold": {
-    "balance": "#FF6B00",
-    "splendor": "#FF6B00",
-    "mark": "#FFEDDB",
-    "army_destroyer": "#A1978A",
-    "broken": "#A1978A",
-    "poisonous_bone": "#008C42",
-    "zhen": "#008C42",
-
-    "armor_mark": "#FFEDDB",
-    "armor_kingly_way": "#FF6B00",
-    "armor_eat_fire": "#FF3E00"
-  },
-  "material.inkinessgold": {
-    "inkiness_gold": "#FF6B00",
-    "white_gold": "#FFF7EA",
-    "broken_gold": "#A1978A",
-    "zhen": "#018724"
+  "stat.tconstruct.slot": {
+    "infiltration": "#C77DFF"
   }
 }

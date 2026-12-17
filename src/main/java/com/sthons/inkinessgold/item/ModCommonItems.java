@@ -110,6 +110,7 @@ public class ModCommonItems extends ModModule {
         output.accept(MOLTEN_MEMORY_GOLD);
         output.accept(ModEnhancement.ENHANCEMENT_TABLE.get());
         output.accept(ModGmItems.MOB_ENHANCER.get());
+        output.accept(ModSpecialItems.TIER_SIGIL.get());
     }
 
     private static void accept(CreativeModeTab.Output output, MetalItemObject metal) {

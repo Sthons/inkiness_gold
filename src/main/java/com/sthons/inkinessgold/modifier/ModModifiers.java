@@ -25,6 +25,10 @@ public class ModModifiers {
     }
 
     protected static final SynchronizedDeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = SynchronizedDeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, InkinessGoldMod.MOD_ID);
+
+    /** 渗透槽部件转移配方序列化器 */
+    public static final net.minecraftforge.registries.RegistryObject<RecipeSerializer<?>> INFUSION_SERIALIZER =
+            RECIPE_SERIALIZERS.register("infusion", com.sthons.inkinessgold.recipe.InfusionRecipeSerializer::new);
     // default
     public static final StaticModifier<Modifier> BALANCE = MODIFIERS.register("balance", BalanceModifier::new);
     public static final StaticModifier<Modifier> SPLENDOR = MODIFIERS.register("splendor", SplendorModifier::new);

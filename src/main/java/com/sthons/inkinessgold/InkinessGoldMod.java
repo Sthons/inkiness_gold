@@ -10,9 +10,11 @@ import com.sthons.inkinessgold.command.GlowCommand;
 import com.sthons.inkinessgold.network.EnhancementNetwork;
 import net.minecraftforge.event.RegisterCommandsEvent;
 
+import com.sthons.inkinessgold.infiltration.InfiltrationData;
 import com.sthons.inkinessgold.item.ModCommonItems;
 import com.sthons.inkinessgold.item.ModGmItems;
 import com.sthons.inkinessgold.item.ModOres;
+import com.sthons.inkinessgold.item.ModSpecialItems;
 import com.sthons.inkinessgold.modifier.ModModifiers;
 import com.sthons.inkinessgold.tool.ModToolItems;
 import com.sthons.inkinessgold.util.ModifierHookUtils;
@@ -57,7 +59,11 @@ public class InkinessGoldMod {
         bus.register(new ModToolItems());
         bus.register(new ModOres());
         bus.register(new ModGmItems());
+        bus.register(new ModSpecialItems());
         bus.register(new ModEnhancement());
+
+        // 提前初始化自定义渗透槽类型
+        InfiltrationData.init();
 
         EnhancementNetwork.register();
 

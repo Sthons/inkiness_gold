@@ -2,6 +2,9 @@ package com.sthons.inkinessgold.mob;
 
 import com.sthons.inkinessgold.InkinessGoldMod;
 import com.sthons.inkinessgold.config.MobEnhancementConfig;
+import com.sthons.inkinessgold.infiltration.InfiltrationData;
+import com.sthons.inkinessgold.world.TierRegionData;
+import net.minecraft.core.BlockPos;
 import com.sthons.inkinessgold.enhancement.EnhancementAttribute;
 import com.sthons.inkinessgold.enhancement.EnhancementCategory;
 import com.sthons.inkinessgold.enhancement.EnhancementHandler;
@@ -89,7 +92,7 @@ public final class MobEquipmentHandler {
         if (random.nextFloat() >= config.spawnChance.get()) {
             return;
         }
-        equip(mob, level, rollTier(level, random, config), config, random, false);
+        equip(mob, level, rollTier(level, mob.blockPosition(), random, config), config, random, false);
     }
 
     /** 判断生物类型是否命中实体过滤配置：支持实体类型 ID、实体类型标签 #、通配符 * 与 ! 排除 */
@@ -145,7 +148,7 @@ public final class MobEquipmentHandler {
         MobEnhancementConfig.Config config = MobEnhancementConfig.CONFIG;
         mob.getPersistentData().putBoolean(EQUIPPED_KEY, true);
         RandomSource random = mob.getRandom();
-        equip(mob, level, rollTier(level, random, config), config, random, true);
+        equip(mob, level, rollTier(level, mob.blockPosition(), random, config), config, random, true);
     }
 
     private static void equip(Mob mob, ServerLevel level, int entityTier, MobEnhancementConfig.Config config,
@@ -193,17 +196,23 @@ public final class MobEquipmentHandler {
         mob.setCanPickUpLoot(false);
     }
 
-    /** 根据游戏时间与难度抽取实体等阶 */
-    public static int rollTier(ServerLevel level, RandomSource random, MobEnhancementConfig.Config config) {
+    /** 根据游戏时间与难度抽取实体等阶，并应用阶序铭印设定的区块最低等阶 */
+    public static int rollTier(ServerLevel level, BlockPos pos, RandomSource random, MobEnhancementConfig.Config config) {
+        int cap = config.tierCap.get();
+        int tier = 1;
         long days = level.getDayTime() / 24000L;
         double max = config.baseTierMax.get() + config.tierGrowthPerDay.get() * days;
-        max = Math.min(max, config.tierCap.get());
+        max = Math.min(max, cap);
         max *= difficultyFactor(level, config);
-        if (max <= 0.0D) {
-            return 1;
+        if (max > 0.0D) {
+            tier = (int) Math.ceil(max * Math.pow(random.nextDouble(), config.tierCurve.get()));
+            tier = Mth.clamp(tier, 1, cap);
         }
-        int tier = (int) Math.ceil(max * Math.pow(random.nextDouble(), config.tierCurve.get()));
-        return Mth.clamp(tier, 1, config.tierCap.get());
+        int minTier = TierRegionData.getMinTier(level, pos);
+        if (minTier > 0) {
+            tier = Math.max(tier, Math.min(minTier, cap));
+        }
+        return Mth.clamp(tier, 1, cap);
     }
 
     private static double difficultyFactor(ServerLevel level, MobEnhancementConfig.Config config) {
@@ -233,6 +242,8 @@ public final class MobEquipmentHandler {
         if (tier > 0) {
             tool.addModifier(EnhancementHandler.modifierId(), tier);
             applyAttributes(tool, tier, level, random, config);
+            // 渗透槽：9/49 级里程碑空闲槽 + 10% 概率预装锁定槽
+            InfiltrationData.applyMobGeneration(tool, tier, random, config);
             tool.rebuildStats();
         }
         applyDurability(tool, random, config);

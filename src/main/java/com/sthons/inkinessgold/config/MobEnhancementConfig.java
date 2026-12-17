@@ -53,6 +53,17 @@ public class MobEnhancementConfig {
         public final ForgeConfigSpec.BooleanValue nameVisible;
         public final ForgeConfigSpec.BooleanValue persistenceRequired;
 
+        public final ForgeConfigSpec.DoubleValue infiltrationDropChance;
+        public final ForgeConfigSpec.ConfigValue<List<? extends String>> infiltrationMeleePool;
+        public final ForgeConfigSpec.ConfigValue<List<? extends String>> infiltrationHarvestPool;
+        public final ForgeConfigSpec.ConfigValue<List<? extends String>> infiltrationRangedPool;
+        public final ForgeConfigSpec.ConfigValue<List<? extends String>> infiltrationArmorPool;
+        public final ForgeConfigSpec.ConfigValue<List<? extends String>> infiltrationBlacklist;
+        public final ForgeConfigSpec.ConfigValue<List<? extends Integer>> infiltrationSlotLevels;
+
+        public final ForgeConfigSpec.IntValue tierSigilStep;
+        public final ForgeConfigSpec.IntValue tierSigilRadius;
+
         public Config(ForgeConfigSpec.Builder builder) {
             builder.comment(
                             "生物装备赋予（强化生物） / Enhanced mob equipment",
@@ -250,6 +261,119 @@ public class MobEnhancementConfig {
                             "开启后远离玩家也不会被刷怪机制清除，默认 true",
                             "When enabled, they will not be removed by despawning even when far from players, default true")
                     .define("persistenceRequired", true);
+
+            builder.comment(
+                            "渗透槽 / Infiltration slots",
+                            "渗透槽有两个来源：",
+                            "1. 强化里程碑：按 slotLevels 配置的等级列表，每达到其中一级就获得 1 个空闲渗透槽；",
+                            "   例如默认 [9, 49] 表示 9 级和 49 级各 1 个槽位；改为 [1,2,3,4,5] 表示强化到 1 级获得 1 个、",
+                            "   到 5 级累计拥有 5 个空闲槽位。槽位可在工匠砧放入任意部件并消耗 1 个，把部件的第一个词条转移到装备上；",
+                            "   已有词条则等级 +1 并计入“渗透+N”后缀，部件词条等级即使为 2 级也按 1 级处理。",
+                            "2. 怪物掉落装备：按 dropChance（默认 10%）概率预装 1 个已消耗的锁定槽（随机赋予 1 条词条并锁定，",
+                            "   不可用于工匠砧），因此怪物掉落装备比其他装备最多多 1 个槽位。",
+                            "一件装备的渗透槽上限 = slotLevels 的有效等级数量 + 1（怪物掉落预装槽），",
+                            "例如默认最多 3 个（9 级 1 个 + 49 级 1 个 + 掉落预装 1 个），slotLevels 为 [1,2,3,4,5] 时最多 6 个。",
+                            "获得任意新渗透槽时，装备会刷新一个随机颜色的附魔光效；槽位被消耗后光效仍保留。",
+                            "Infiltration slots come from two sources:",
+                            "1. Enhancement milestones: each configured level in slotLevels grants one free slot when reached.",
+                            "   Default [9, 49] grants one at level 9 and one at level 49; [1,2,3,4,5] grants one at each of",
+                            "   levels 1-5 (5 free slots in total at level 5). A free slot can be spent at the Tinkers' Anvil with",
+                            "   any tool part to transfer the part's first trait (counted as level 1 even if the part's trait is level 2);",
+                            "   an existing modifier gains +1 level and shows an (Infiltration +N) suffix.",
+                            "2. Mob-dropped gear: with dropChance (default 10%) it comes with one prefilled, locked slot (already",
+                            "   consumed by a random level-1 modifier; cannot be used at the Anvil), so mob drops have up to one more slot.",
+                            "The slot cap per item = number of valid levels in slotLevels + 1 (mob drop prefilled slot);",
+                            "e.g. 3 by default (level 9 + level 49 + mob drop) or 6 with slotLevels = [1,2,3,4,5].",
+                            "Gaining a new slot rerolls a random-colored enchantment glint, which persists after slots are consumed.")
+                    .push("infiltration");
+            infiltrationSlotLevels = builder.comment(
+                            "强化等级里程碑：达到列表中的每个等级时授予 1 个空闲渗透槽，默认 [9, 49]",
+                            "每个数值为强化等级（≥1 的正整数），重复等级只计一次；按从小到大顺序逐级累计，如 [1,2,3,4,5]",
+                            "表示强化到 1 级有 1 个槽位、到 5 级累计 5 个空闲槽位（怪物掉落装备另有 1 个预装已消耗槽位，共 6 个）",
+                            "已授予的里程碑会记录在装备 NBT 中，掉级后不再回收也不会重复授予；配置留空则不通过里程碑获得槽位",
+                            "Enhancement milestone levels: reaching each listed level grants one free infiltration slot, default [9, 49]",
+                            "Each value is a positive enhancement level (>= 1); duplicate levels count once. Levels accumulate,",
+                            "e.g. [1,2,3,4,5] gives 1 slot at level 1 and 5 free slots at level 5 (plus 1 prefilled mob-drop slot = 6).",
+                            "Granted milestones are saved in item NBT, never revoked or granted twice; an empty list disables milestone slots")
+                    .defineListAllowEmpty(List.of("slotLevels"), List.of(9, 49),
+                            o -> o instanceof Number n && n.intValue() >= 1 && n.intValue() <= 100000);
+            infiltrationDropChance = builder.comment(
+                            "怪物生成装备时获得预装锁定渗透槽的概率，范围 0.0 ~ 1.0，默认 0.10（10%）",
+                            "Chance for mob-generated gear to receive a prefilled locked infiltration slot, range 0.0 ~ 1.0, default 0.10",
+                            "预装槽位会随机赋予 1 条 1 级词条并永久锁定，不能用于工匠砧部件转移；每件装备最多 1 个",
+                            "The prefilled slot grants one random level-1 modifier and is permanently locked (not usable for part infusion);",
+                            "at most one per item")
+                    .defineInRange("dropChance", 0.10D, 0.0D, 1.0D);
+            infiltrationMeleePool = builder.comment(
+                            "近战武器随机词条池（预装渗透槽抽取），填写词条 ID，例如 \"inkinessgold:mark\" 或 \"tconstruct:sharpness\"",
+                            "Random modifier pool for melee weapons (prefilled infiltration slot), entries are modifier IDs",
+                            "条目可为空，无效或不存在的 ID 会被自动忽略；池子为空时不赋予词条但仍占用预装槽位",
+                            "Empty entries and unknown IDs are ignored; if the pool has no valid entries, no modifier is granted",
+                            "通配符：\"*\" 收录当前所有已注册词条（含其他匠魂附属模组），\"modid:*\" 收录该命名空间下全部词条，",
+                            "例如 \"othermod:*\"；通配符可与精确 ID 混用并自动去重。其他附属模组的词条需写入池子（或使用通配符）后才会被抽取。",
+                            "Wildcards: \"*\" includes every registered modifier (including Tinkers' addons); \"modid:*\" includes all",
+                            "modifiers in that namespace, e.g. \"othermod:*\"; wildcards can be mixed with exact IDs and are deduplicated.",
+                            "Modifiers from other addons are only picked when listed in the pool or matched by a wildcard",
+                            "黑名单 blacklist 中的词条会被排除，见下方 infiltration.blacklist / See infiltration.blacklist below",
+                            "默认值为 \"*\"（收录所有已注册词条，含本模组、匠魂原版与其他匠魂附属模组），",
+                            "如需限定范围可改为精确 ID 列表或 \"modid:*\"；黑名单可排除不需要的词条",
+                            "Default is \"*\" (every registered modifier from this mod, vanilla Tinkers', and other Tinkers' addons);",
+                            "replace it with exact IDs or \"modid:*\" to restrict the pool, and use the blacklist to exclude unwanted ones")
+                    .defineListAllowEmpty(List.of("meleePool"), List.of("*"),
+                            o -> o instanceof String s && !s.isBlank());
+            infiltrationHarvestPool = builder.comment(
+                            "采掘工具随机词条池（预装渗透槽抽取） / Random modifier pool for harvest tools",
+                            "默认 \"*\"（收录所有已注册词条）；支持 \"*\" 与 \"modid:*\" 通配符，规则同 meleePool",
+                            "Default \"*\" (every registered modifier); supports the same \"*\" and \"modid:*\" wildcards as meleePool")
+                    .defineListAllowEmpty(List.of("harvestPool"), List.of("*"),
+                            o -> o instanceof String s && !s.isBlank());
+            infiltrationRangedPool = builder.comment(
+                            "远程武器随机词条池（预装渗透槽抽取） / Random modifier pool for ranged weapons",
+                            "默认 \"*\"（收录所有已注册词条）；支持 \"*\" 与 \"modid:*\" 通配符，规则同 meleePool",
+                            "Default \"*\" (every registered modifier); supports the same \"*\" and \"modid:*\" wildcards as meleePool")
+                    .defineListAllowEmpty(List.of("rangedPool"), List.of("*"),
+                            o -> o instanceof String s && !s.isBlank());
+            infiltrationArmorPool = builder.comment(
+                            "护甲随机词条池（预装渗透槽抽取） / Random modifier pool for armor",
+                            "默认 \"*\"（收录所有已注册词条）；支持 \"*\" 与 \"modid:*\" 通配符，规则同 meleePool",
+                            "Default \"*\" (every registered modifier); supports the same \"*\" and \"modid:*\" wildcards as meleePool")
+                    .defineListAllowEmpty(List.of("armorPool"), List.of("*"),
+                            o -> o instanceof String s && !s.isBlank());
+            infiltrationBlacklist = builder.comment(
+                            "渗透槽随机词条黑名单：命中黑名单的词条不会进入任何随机池（包括通过通配符收录的词条）",
+                            "Infiltration slot modifier blacklist: matched modifiers will never enter any random pool",
+                            "（including modifiers collected by wildcards）",
+                            "支持三种写法，可与 meleePool / harvestPool / rangedPool / armorPool 的通配符混用：",
+                            "  1. 精确 ID：\"tconstruct:broken\" —— 排除该词条；",
+                            "  2. 命名空间通配：\"othermod:*\" —— 排除该命名空间下全部词条；",
+                            "  3. 全通配：\"*\" —— 排除全部词条（随机池恒为空，不赋予任何词条）；",
+                            "  无效或未注册的条目会被自动忽略；黑名单优先级高于词条池与通配符，且对所有装备类型共用。",
+                            "Supported forms (same wildcard syntax as the pools):",
+                            "  1. Exact ID: \"tconstruct:broken\" - blocks that modifier;",
+                            "  2. Namespace wildcard: \"othermod:*\" - blocks every modifier in that namespace;",
+                            "  3. Full wildcard: \"*\" - blocks everything (pools become empty, no modifier is granted).",
+                            "  Unknown or unregistered entries are ignored; the blacklist applies to every pool and takes priority",
+                            "over wildcard collection and explicit pool entries.")
+                    .defineListAllowEmpty(List.of("blacklist"), List.of(),
+                            o -> o instanceof String s && !s.isBlank());
+            builder.pop();
+
+            builder.comment(
+                            "升阶铭印 / Tier sigil",
+                            "右键使用后，以玩家所在区块为中心的方形区域内，特殊怪物（强化生物）的最低等阶永久提升，",
+                            "数据保存在存档的 SavedData 中（按维度与区块坐标记录），重载/重启后仍然有效。",
+                            "Right-click use permanently raises the minimum tier of enhanced mobs in a square area centered on",
+                            "the player's chunk. Values are stored per dimension and chunk in world SavedData and persist across restarts.")
+                    .push("tier_sigil");
+            tierSigilStep = builder.comment(
+                            "每次使用提升的最低等阶数，范围 1 ~ 1000，默认 1",
+                            "Minimum tier increase per use, range 1 ~ 1000, default 1")
+                    .defineInRange("step", 1, 1, 1000);
+            tierSigilRadius = builder.comment(
+                            "作用范围：以玩家所在区块为中心的半径（区块数），范围 0 ~ 8，默认 1（3×3 = 9 个区块）",
+                            "Area radius in chunks around the player's chunk, range 0 ~ 8, default 1 (3×3 = 9 chunks)")
+                    .defineInRange("radiusChunks", 1, 0, 8);
+            builder.pop();
 
             builder.pop();
         }

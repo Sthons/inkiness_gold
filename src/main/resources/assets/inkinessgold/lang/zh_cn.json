@@ -140,5 +140,12 @@
   "modifier.inkinessgold.experience_strike": "厚积",
   "modifier.inkinessgold.experience_strike.description": "忆金材料词条：近战攻击时按当前总经验值追加额外伤害，不消耗经验\n基础效果:\n  按经验分段系数累计额外伤害（5 级为完整系数）\n升级效果:\n  每级按 1/5 提升系数\n最高 5 级（各部件等级相加）",
   "modifier.inkinessgold.experience_strike.flavor": "厚积于往昔，薄发于今朝。",
-  "modifier.inkinessgold.experience_strike.tooltip": "厚积额外伤害：+%s"
+  "modifier.inkinessgold.experience_strike.tooltip": "厚积额外伤害：+%s",
+  "item.inkinessgold.tier_sigil": "阶序铭印",
+  "item.inkinessgold.tier_sigil.tooltip": "右键使用：永久提升所在区块及周围共 9 个区块内特殊生物的最低等阶",
+  "message.inkinessgold.tier_sigil": "阶序铭印生效：%s 个区块内的特殊生物最低等阶已提升至 %s 阶",
+  "recipe.inkinessgold.infusion.no_slots": "没有可用的渗透槽",
+  "tooltip.inkinessgold.infiltration_suffix": "（渗透+%s）",
+  "stat.tconstruct.slot.prefix.infiltration": "渗透槽：",
+  "stat.tconstruct.slot.display.infiltration": "渗透"
 }

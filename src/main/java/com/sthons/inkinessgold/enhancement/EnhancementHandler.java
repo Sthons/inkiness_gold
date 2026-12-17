@@ -1,8 +1,11 @@
 package com.sthons.inkinessgold.enhancement;
 
+import com.sthons.inkinessgold.infiltration.InfiltrationData;
+
 import com.sthons.inkinessgold.InkinessGoldMod;
 import com.sthons.inkinessgold.block.entity.EnhancementTableBlockEntity;
 import com.sthons.inkinessgold.config.EnhancementConfig;
+import com.sthons.inkinessgold.config.MobEnhancementConfig;
 import com.sthons.inkinessgold.modifier.ModModifiers;
 import com.sthons.inkinessgold.network.EnhancementNetwork;
 import net.minecraft.nbt.CompoundTag;
@@ -134,7 +137,7 @@ public final class EnhancementHandler {
                 gained += pickWeighted(random, EnhancementConfig.readWeights(EnhancementConfig.CONFIG.zhenNuggetCritWeights)) + 1;
             }
             int newLevel = level + gained;
-            applyLevels(tool, level, newLevel);
+            applyLevels(tool, level, newLevel, random);
 
             float scale = scale(player.serverLevel(), tool);
             List<EnhancementOffer> offers = rollOffers(EnhancementCategory.detect(tool), scale, gained, random);
@@ -192,8 +195,8 @@ public final class EnhancementHandler {
         return true;
     }
 
-    /** 提升强化等级，并在跨过配置的倍数时补充能力槽 */
-    private static void applyLevels(ToolStack tool, int oldLevel, int newLevel) {
+    /** 提升强化等级，并在跨过配置的倍数时补充能力槽；达到 9 / 49 级时授予空闲渗透槽 */
+    private static void applyLevels(ToolStack tool, int oldLevel, int newLevel, RandomSource random) {
         if (newLevel <= oldLevel) {
             return;
         }
@@ -204,6 +207,7 @@ public final class EnhancementHandler {
         if (newSlots > oldSlots) {
             tool.getPersistentData().addSlots(SlotType.ABILITY, newSlots - oldSlots);
         }
+        InfiltrationData.onEnhancementLevelChanged(tool, oldLevel, newLevel, random, MobEnhancementConfig.CONFIG);
     }
 
     /** 随机抽取 3 条不重复属性 */

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ABA",
+    "CDC",
+    "AEA"
+  ],
+  "key": {
+    "A": { "item": "inkinessgold:inkiness_gold_ingot" },
+    "B": { "item": "inkinessgold:broken_gold_block" },
+    "C": { "item": "inkinessgold:memory_gold_ingot" },
+    "D": { "item": "inkinessgold:zhen_ingot" },
+    "E": { "item": "inkinessgold:white_gold_ingot" }
+  },
+  "result": {
+    "item": "inkinessgold:tier_sigil",
+    "count": 1
+  }
+}

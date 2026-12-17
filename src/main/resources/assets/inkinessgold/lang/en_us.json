@@ -140,5 +140,12 @@
   "modifier.inkinessgold.experience_strike": "Deep Reserves",
   "modifier.inkinessgold.experience_strike.description": "Memory Gold material trait: melee attacks deal bonus damage based on your total experience, without consuming it\nBasic effect:\n  Bonus damage accumulates from experience brackets (full curve at level 5)\nUpgrade effect:\n  +1/5 of the full curve per level\nMax level 5 (levels add up from parts)",
   "modifier.inkinessgold.experience_strike.flavor": "Store deeply in the past; strike lightly today.",
-  "modifier.inkinessgold.experience_strike.tooltip": "Deep Reserves bonus damage: +%s"
+  "modifier.inkinessgold.experience_strike.tooltip": "Deep Reserves bonus damage: +%s",
+  "item.inkinessgold.tier_sigil": "Tier Sigil",
+  "item.inkinessgold.tier_sigil.tooltip": "Right-click: permanently raises the minimum tier of enhanced mobs in the 9 chunks around you",
+  "message.inkinessgold.tier_sigil": "Tier Sigil activated: minimum tier of enhanced mobs in %s chunks raised to %s",
+  "recipe.inkinessgold.infusion.no_slots": "No available infiltration slots",
+  "tooltip.inkinessgold.infiltration_suffix": " (Infiltration +%s)",
+  "stat.tconstruct.slot.prefix.infiltration": "Infiltration Slots: ",
+  "stat.tconstruct.slot.display.infiltration": "infiltration"
 }
