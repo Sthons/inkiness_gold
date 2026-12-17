@@ -3,24 +3,45 @@
     "metal"
   ],
   "luminosity": 5,
-  "color": "FFF7EA",
+  "color": "F2E9D8",
   "generator": {
     "transformer": {
       "type": "inkinessgold:animated_overlay",
       "frames": 10,
       "frametime": 2,
-      "head_grey": 60,
-      "trail_grey": 90,
+      "head_grey": 255,
+      "trail_grey": 228,
       "color_mapping": {
         "type": "tconstruct:grey_to_color",
         "palette": [
-          { "color": "FF2B2825", "grey": 0 },
-          { "color": "FF6E6A64", "grey": 63 },
-          { "color": "FF8F8A83", "grey": 102 },
-          { "color": "FFBFBAB1", "grey": 140 },
-          { "color": "FFDCD7CE", "grey": 178 },
-          { "color": "FFF2EFE7", "grey": 216 },
-          { "color": "FFFFFFFF", "grey": 255 }
+          {
+            "color": "FF3A332A",
+            "grey": 0
+          },
+          {
+            "color": "FF6E6454",
+            "grey": 63
+          },
+          {
+            "color": "FF958A78",
+            "grey": 102
+          },
+          {
+            "color": "FFC2B7A2",
+            "grey": 140
+          },
+          {
+            "color": "FFE0D6C4",
+            "grey": 178
+          },
+          {
+            "color": "FFF4ECDC",
+            "grey": 216
+          },
+          {
+            "color": "FFFFFFFF",
+            "grey": 255
+          }
         ]
       }
     },
