@@ -81,7 +81,8 @@ public class TierRegionData extends SavedData {
     /** 读取指定位置所在区块的最低等阶，未设置时返回 0 */
     public static int getMinTier(ServerLevel level, BlockPos pos) {
         MinecraftServer server = level.getServer();
-        if (server == null) {
+        if (server == null || !server.isSameThread()) {
+            // 非服务端主线程（例如区块生成线程）不访问 SavedData，避免线程安全问题
             return 0;
         }
         ChunkPos chunk = new ChunkPos(pos);

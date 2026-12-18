@@ -13,6 +13,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
@@ -72,6 +73,19 @@ public final class MobEquipmentHandler {
         if (!config.enabled.get() || mob.level().isClientSide()) {
             return;
         }
+        if (!(mob.level() instanceof ServerLevel level)) {
+            return;
+        }
+        MinecraftServer server = level.getServer();
+        if (server != null && !server.isSameThread()) {
+            // 区块生成线程等非主线程触发时，延迟到服务端主线程再赋予装备
+            server.execute(() -> {
+                if (!mob.isRemoved()) {
+                    tryEquip(mob);
+                }
+            });
+            return;
+        }
         CompoundTag data = mob.getPersistentData();
         if (data.getBoolean(EQUIPPED_KEY)) {
             return;
@@ -83,9 +97,6 @@ public final class MobEquipmentHandler {
             return;
         }
         if (!matchesEntityFilter(mob, config)) {
-            return;
-        }
-        if (!(mob.level() instanceof ServerLevel level)) {
             return;
         }
         RandomSource random = mob.getRandom();
@@ -143,6 +154,15 @@ public final class MobEquipmentHandler {
     /** GM 道具：强制转变为强化生物，忽略生成概率与敌对生物限制，并补满全部装备槽 */
     public static void forceEquip(Mob mob) {
         if (mob.level().isClientSide() || !(mob.level() instanceof ServerLevel level)) {
+            return;
+        }
+        MinecraftServer server = level.getServer();
+        if (server != null && !server.isSameThread()) {
+            server.execute(() -> {
+                if (!mob.isRemoved()) {
+                    forceEquip(mob);
+                }
+            });
             return;
         }
         MobEnhancementConfig.Config config = MobEnhancementConfig.CONFIG;

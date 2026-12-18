@@ -6,16 +6,12 @@ import com.sthons.inkinessgold.infiltration.InfiltrationData;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
-import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ModelEvent;
@@ -39,7 +35,15 @@ import java.util.Map;
 public class InfiltrationGlintHandler {
     private static final ResourceLocation GLINT_TEXTURE =
             new ResourceLocation(InkinessGoldMod.MOD_ID, "textures/misc/infiltration_glint.png");
-    private static final RenderType GLINT_RENDER_TYPE = RenderType.entityTranslucentEmissive(GLINT_TEXTURE);
+
+    /** 延迟到首次渲染带渗透光效的物品时再创建渲染类型，避免在客户端启动早期触发着色器初始化 */
+    private static RenderType glintRenderType() {
+        return GlintRenderTypeHolder.INSTANCE;
+    }
+
+    private static final class GlintRenderTypeHolder {
+        private static final RenderType INSTANCE = RenderType.entityTranslucentEmissive(GLINT_TEXTURE);
+    }
 
     @SubscribeEvent
     public static void onModifyBakingResult(ModelEvent.ModifyBakingResult event) {
@@ -162,7 +166,7 @@ public class InfiltrationGlintHandler {
 
         @Override
         public List<RenderType> getRenderTypes(ItemStack stack, boolean fabulous) {
-            return List.of(GLINT_RENDER_TYPE);
+            return List.of(glintRenderType());
         }
 
         @Override
