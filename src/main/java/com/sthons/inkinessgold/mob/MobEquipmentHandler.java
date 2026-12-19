@@ -29,6 +29,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.registries.ForgeRegistries;
 import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
@@ -245,10 +246,7 @@ public final class MobEquipmentHandler {
     public static int rollTier(ServerLevel level, BlockPos pos, RandomSource random, MobEnhancementConfig.Config config) {
         int cap = config.tierCap.get();
         int tier = 1;
-        long days = level.getDayTime() / 24000L;
-        double max = config.baseTierMax.get() + config.tierGrowthPerDay.get() * days;
-        max = Math.min(max, cap);
-        max *= difficultyFactor(level, config);
+        double max = getCurrentMaxTier(level, config);
         if (max > 0.0D) {
             tier = (int) Math.ceil(max * Math.pow(random.nextDouble(), config.tierCurve.get()));
             tier = Mth.clamp(tier, 1, cap);
@@ -260,8 +258,27 @@ public final class MobEquipmentHandler {
         return Mth.clamp(tier, 1, cap);
     }
 
-    private static double difficultyFactor(ServerLevel level, MobEnhancementConfig.Config config) {
-        Difficulty difficulty = level.getServer().getWorldData().getDifficulty();
+    /**
+     * 当前世界时间与难度下可能出现的最大等阶上限（未取整）。
+     * 基础上限 = min(baseMax + growthPerDay × 天数, cap)，再乘以难度系数。
+     */
+    public static double getCurrentMaxTier(Level level, MobEnhancementConfig.Config config) {
+        long days = Math.max(0L, level.getDayTime() / 24000L);
+        double max = config.baseTierMax.get() + config.tierGrowthPerDay.get() * days;
+        max = Math.min(max, config.tierCap.get());
+        return max * difficultyFactor(level.getDifficulty(), config);
+    }
+
+    /** 供界面显示：当前世界可能出现的最大等阶（向上取整，与抽取公式一致） */
+    public static int getCurrentMaxTierDisplay(Level level, MobEnhancementConfig.Config config) {
+        double max = getCurrentMaxTier(level, config);
+        if (max <= 0.0D) {
+            return 0;
+        }
+        return Mth.clamp((int) Math.ceil(max), 0, config.tierCap.get());
+    }
+
+    private static double difficultyFactor(Difficulty difficulty, MobEnhancementConfig.Config config) {
         return switch (difficulty) {
             case PEACEFUL -> 0.0D;
             case EASY -> config.easyFactor.get();

@@ -35,16 +35,16 @@ public class PoisonousBoneModifier extends Modifier implements MeleeHitModifierH
         }
         int level = modifier.getLevel();
         int duration = (9 + level) * TICKS;
+        // 每级最大药水等级 = level × 10（如 1 级最高中毒 X，amplifier = 9）
         int maxAmplifier = level * 10 - 1;
-        
-        // 确定最终的amplifier值
+
+        // 确定最终的 amplifier 值：达到上限后保持当前等级并刷新持续时间，不降级
         int amplifier;
         if (attacker.hasEffect(MobEffects.POISON)) {
             int currentAmplifier = attacker.getEffect(MobEffects.POISON).getAmplifier();
-            amplifier = Math.min(currentAmplifier + 1, maxAmplifier);
-            if (currentAmplifier >= maxAmplifier) {
-                amplifier = currentAmplifier;
-            }
+            amplifier = currentAmplifier >= maxAmplifier
+                    ? currentAmplifier
+                    : Math.min(currentAmplifier + 1, maxAmplifier);
         } else {
             amplifier = 0;
         }

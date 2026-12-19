@@ -224,15 +224,15 @@ public class XuanShotModifier extends Modifier implements GeneralInteractionModi
 
         int burstCount = 6 + level * 4;
         for (Vec3 hitPos : hitPositions) {
-            // 粒子速度降低 20%（0.02 -> 0.016）
+            // 弹道/粒子速度在原先 -20% 基础上再 -50%（0.016 -> 0.008）
             levelWorld.sendParticles(particle, hitPos.x, hitPos.y, hitPos.z,
-                    burstCount, 0.12D, 0.12D, 0.12D, 0.016D);
+                    burstCount, 0.12D, 0.12D, 0.12D, 0.008D);
         }
     }
 
     private static void sendParticle(ServerLevel level, DustParticleOptions particle, Vec3 pos) {
-        // 抖动偏移同步降低 20%（0.015 -> 0.012）
-        level.sendParticles(particle, pos.x, pos.y, pos.z, 1, 0.012D, 0.012D, 0.012D, 0.0D);
+        // 弹道粒子抖动速度同步再降低 50%（0.012 -> 0.006）
+        level.sendParticles(particle, pos.x, pos.y, pos.z, 1, 0.006D, 0.006D, 0.006D, 0.0D);
     }
 
     @Nullable

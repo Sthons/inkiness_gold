@@ -235,8 +235,8 @@ public class InfiltrationGlintHandler {
             boolean gui = displayContext == ItemDisplayContext.GUI;
             if (gui && dropSlot) {
                 // 怪物掉落预装槽装备：在物品本体之后方叠多层外扩轮廓光，由轮廓向外渐隐，不遮挡武器细节
-                passes.add(new SilhouetteGlowModel(originalModel, color, 1.14F, 0.16F));
-                passes.add(new SilhouetteGlowModel(originalModel, color, 1.09F, 0.26F));
+                passes.add(new SilhouetteGlowModel(originalModel, color, 1.16F, 0.14F));
+                passes.add(new SilhouetteGlowModel(originalModel, color, 1.10F, 0.24F));
                 passes.add(new SilhouetteGlowModel(originalModel, color, 1.05F, 0.4F));
             }
             passes.addAll(original);
@@ -330,6 +330,7 @@ public class InfiltrationGlintHandler {
         float time = (System.currentTimeMillis() % 100000L) / 1000.0F;
         float breath = 0.85F + 0.15F * Mth.sin(time * ALPHA_BREATH_SPEED);
         float finalAlpha = Mth.clamp(alpha * breath, 0.0F, 1.0F);
+        float scaleNow = scale * (1.0F + 0.02F * Mth.sin(time * ALPHA_BREATH_SPEED));
         int abgr = ((int) (finalAlpha * 255.0F) << 24)
                 | ((rgb & 0xFF) << 16) | (rgb & 0xFF00) | ((rgb >> 16) & 0xFF);
         List<BakedQuad> result = new ArrayList<>(quads.size());
@@ -339,8 +340,8 @@ public class InfiltrationGlintHandler {
                 int base = i * 8;
                 float x = Float.intBitsToFloat(vertices[base]);
                 float y = Float.intBitsToFloat(vertices[base + 1]);
-                vertices[base] = Float.floatToRawIntBits((x - 0.5F) * scale + 0.5F);
-                vertices[base + 1] = Float.floatToRawIntBits((y - 0.5F) * scale + 0.5F);
+                vertices[base] = Float.floatToRawIntBits((x - 0.5F) * scaleNow + 0.5F);
+                vertices[base + 1] = Float.floatToRawIntBits((y - 0.5F) * scaleNow + 0.5F);
                 vertices[base + 3] = abgr;
             }
             result.add(new BakedQuad(vertices, -1, quad.getDirection(), quad.getSprite(),

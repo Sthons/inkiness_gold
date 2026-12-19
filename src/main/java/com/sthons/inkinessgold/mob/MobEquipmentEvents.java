@@ -47,6 +47,20 @@ public final class MobEquipmentEvents {
     private MobEquipmentEvents() {
     }
 
+    /**
+     * 在已经由匠魂 {@link ToolAttackUtil#attackEntity} 主动发起的攻击期间屏蔽 LivingAttackEvent 的再次桥接，
+     * 避免嵌套调用同一把匠魂武器导致属性修饰符重复添加（例如骷髅用恶袭弓爆炸伤害触发近战桥接）。
+     */
+    public static void runToolAttack(Runnable action) {
+        boolean previous = ATTACK_BRIDGING.get();
+        ATTACK_BRIDGING.set(Boolean.TRUE);
+        try {
+            action.run();
+        } finally {
+            ATTACK_BRIDGING.set(previous);
+        }
+    }
+
     /* 生成 */
 
     /**

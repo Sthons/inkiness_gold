@@ -369,7 +369,7 @@ public class MobEnhancementConfig {
             builder.pop();
 
             builder.comment(
-                            "升阶铭印 / Tier sigil",
+                            "阶序铭印 / Tier sigil",
                             "右键使用后，以玩家所在区块为中心的方形区域内，特殊怪物（强化生物）的最低等阶永久提升，",
                             "数据保存在存档的 SavedData 中（按维度与区块坐标记录），重载/重启后仍然有效。",
                             "Right-click use permanently raises the minimum tier of enhanced mobs in a square area centered on",

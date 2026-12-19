@@ -7,10 +7,10 @@
   ],
   "key": {
     "A": { "item": "inkinessgold:inkiness_gold_ingot" },
-    "B": { "item": "inkinessgold:broken_gold_block" },
-    "C": { "item": "inkinessgold:memory_gold_ingot" },
-    "D": { "item": "inkinessgold:zhen_ingot" },
-    "E": { "item": "inkinessgold:white_gold_ingot" }
+    "B": { "item": "tconstruct:pattern" },
+    "C": { "item": "minecraft:obsidian" },
+    "D": { "item": "minecraft:amethyst_shard" },
+    "E": { "item": "minecraft:obsidian" }
   },
   "result": {
     "item": "inkinessgold:tier_sigil",

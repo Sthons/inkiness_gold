@@ -20,6 +20,8 @@ import java.util.EnumSet;
  * 这里提供等价的射击行为（走 {@link RangedAttackMob#performRangedAttack}）。
  */
 public class TinkersBowAttackGoal extends Goal {
+    /** 持弓生物的最小蓄力时间：1 秒（20 tick） */
+    private static final int MIN_CHARGE_TICKS = 20;
     private final Mob mob;
     private final RangedAttackMob rangedAttackMob;
     private final double speedModifier;
@@ -103,14 +105,17 @@ public class TinkersBowAttackGoal extends Goal {
                 this.mob.startUsingItem(InteractionHand.MAIN_HAND);
             }
             int usingTicks = this.mob.getTicksUsingItem();
-            if (usingTicks >= 20) {
+            if (usingTicks >= MIN_CHARGE_TICKS) {
                 // 释放前重新对准目标，保证恶袭粒子流朝目标方向发射
                 this.mob.lookAt(target, 30.0F, 30.0F);
                 ItemStack bow = this.mob.getMainHandItem();
                 boolean evilRaid = EvilRaidModifier.hasEvilRaid(bow);
-                // releaseUsingItem 会触发弓的 releaseUsing 与词条钩子；带恶袭时由恶袭替代射箭
-                this.mob.releaseUsingItem();
-                if (!evilRaid) {
+                // 先停止使用状态（不走 releaseUsing，避免 TConstruct 为非玩家生物额外生成箭矢）
+                this.mob.stopUsingItem();
+                if (evilRaid) {
+                    // 直接触发恶袭，替代原版射箭
+                    EvilRaidModifier.triggerEvilRaid(bow, this.mob, InteractionHand.MAIN_HAND, usingTicks);
+                } else {
                     this.rangedAttackMob.performRangedAttack(target, BowItem.getPowerForTime(usingTicks));
                 }
                 this.attackTime = this.attackInterval;

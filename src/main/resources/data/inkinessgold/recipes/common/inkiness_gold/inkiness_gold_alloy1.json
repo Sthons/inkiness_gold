@@ -7,15 +7,15 @@
     },
     {
       "tag": "tconstruct:molten_netherite",
-      "amount": 90
+      "amount": 180
     },
     {
-      "tag": "tconstruct:molten_soulsteel",
-      "amount": 540
+      "tag": "tconstruct:liquid_soul",
+      "amount": 2000
     },
     {
-      "tag": "tconstruct:molten_gold",
-      "amount": 6480
+      "tag": "tconstruct:molten_rose_gold",
+      "amount": 810
     }
   ],
   "result": {

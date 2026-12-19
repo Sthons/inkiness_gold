@@ -28,16 +28,12 @@ public class ZhenModifier extends Modifier implements MeleeHitModifierHook {
         LivingEntity target = context.getLivingTarget();
 
         if (attacker instanceof Player player && target != null && target.isAlive()) {
-
-            if (player.hasEffect(MobEffects.POISON)) {
-                int poison_amplifier = attacker.getEffect(MobEffects.POISON).getAmplifier();
+            int poisonLevel = getPoisonLevel(player);
+            if (poisonLevel > 0) {
                 int level = modifier.getLevel();
-
-                DamageSource damageSource = new DamageSource(
-                        player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                                .getHolderOrThrow(DamageTypes.MAGIC));
-
-                target.hurt(damageSource, poison_amplifier * level);
+                DamageSource damageSource = magicDamage(player);
+                // 中毒 I 对应等级 1，伤害 = 中毒效果等级 × 词条等级
+                target.hurt(damageSource, poisonLevel * level);
             }
         }
     }
@@ -45,16 +41,34 @@ public class ZhenModifier extends Modifier implements MeleeHitModifierHook {
     @Override
     public void failedMeleeHit(IToolStackView tool, ModifierEntry modifier, ToolAttackContext context, float damageAttempted) {
         LivingEntity attacker = context.getAttacker();
-        if (attacker instanceof Player player) {
-
-            if (player.hasEffect(MobEffects.POISON)) {
-                int poison_amplifier = player.getEffect(MobEffects.POISON).getAmplifier();
-                DamageSource damageSource = new DamageSource(
-                        player.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
-                                .getHolderOrThrow(DamageTypes.MAGIC));
-                player.removeEffect(MobEffects.POISON);
-                player.hurt(damageSource, poison_amplifier);
-            }
+        if (!(attacker instanceof Player player)) {
+            return;
         }
+        int poisonLevel = getPoisonLevel(player);
+        if (poisonLevel <= 0) {
+            return;
+        }
+        // 目标处于受击无敌帧或已经死亡时，本次未造成伤害属于正常战斗情况，不视为“攻击失败”消耗自身中毒
+        LivingEntity target = context.getLivingTarget();
+        if (target != null && (!target.isAlive() || target.isDeadOrDying() || target.invulnerableTime > 10)) {
+            return;
+        }
+        DamageSource damageSource = magicDamage(player);
+        player.removeEffect(MobEffects.POISON);
+        player.hurt(damageSource, poisonLevel);
+    }
+
+    /** 当前中毒效果等级（中毒 I = 1），无中毒返回 0 */
+    private static int getPoisonLevel(LivingEntity entity) {
+        if (!entity.hasEffect(MobEffects.POISON)) {
+            return 0;
+        }
+        return entity.getEffect(MobEffects.POISON).getAmplifier() + 1;
+    }
+
+    private static DamageSource magicDamage(LivingEntity entity) {
+        return new DamageSource(
+                entity.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                        .getHolderOrThrow(DamageTypes.MAGIC));
     }
 }

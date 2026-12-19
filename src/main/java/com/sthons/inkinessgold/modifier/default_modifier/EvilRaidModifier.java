@@ -6,9 +6,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -29,6 +31,7 @@ import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.IToolStackView;
 import slimeknights.tconstruct.library.tools.nbt.StatsNBT;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
+import com.sthons.inkinessgold.mob.MobEquipmentEvents;
 import com.sthons.inkinessgold.modifier.ModModifiers;
 import slimeknights.tconstruct.library.tools.stat.IToolStat;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
@@ -43,15 +46,21 @@ import java.util.Optional;
  * <ul>
  *   <li>右键蓄力（由 {@code EvilRaidEvents} 拦截原版弓的使用流程并取消箭矢），松开后朝准星方向射出一道黑色粒子流；</li>
  *   <li>粒子命中方块或实体时在命中点触发一次小型爆炸（不破坏方块）；</li>
- *   <li>基础伤害为武器面板伤害的 50%，每蓄力 1 秒增加 50%（即 0s 50%、1s 100%、2s 150%、3s 200%），最多按 3 秒计算。</li>
+ *   <li>基础伤害为武器面板伤害的 50%，每蓄力 1 秒增加 100%，最多按 1.5 秒计算（最高 200%）；</li>
+ *   <li>秒射控制：蓄力不足 0.3 秒时按秒射处理，伤害固定为 1，且不触发其他词条效果；</li>
+ *   <li>至少蓄力 0.3 秒后，命中爆炸才会走完整匠魂攻击结算并触发武器其他词条效果。</li>
  * </ul>
  */
 public class EvilRaidModifier extends Modifier implements UsingToolModifierHook {
-    private static final int MAX_CHARGE_TICKS = 60;
-    private static final double RANGE = 32.0D;
+    private static final int MAX_CHARGE_TICKS = 30;
+    /** 触发词条效果所需的最低蓄力时间：0.3 秒 */
+    private static final int MIN_EFFECT_CHARGE_TICKS = 6;
+    /** 秒射（蓄力不足 0.3 秒）时的固定伤害 */
+    private static final float INSTANT_SHOT_DAMAGE = 1.0F;
+    private static final double RANGE = 128.0D;
     private static final double EXPLOSION_RADIUS = 2.5D;
     private static final float BASE_DAMAGE_RATIO = 0.5F;
-    private static final float CHARGE_DAMAGE_PER_SECOND = 0.5F;
+    private static final float CHARGE_DAMAGE_PER_SECOND = 1.0F;
     private static final float PARTICLE_RED = 0.02F;
     private static final float PARTICLE_GREEN = 0.02F;
     private static final float PARTICLE_BLUE = 0.03F;
@@ -71,9 +80,6 @@ public class EvilRaidModifier extends Modifier implements UsingToolModifierHook 
             return;
         }
         int usedTicks = Math.max(0, useDuration - timeLeft);
-        if (usedTicks <= 0) {
-            return;
-        }
         fireEvilRaid(tool, entity, entity.getUsedItemHand(), usedTicks);
     }
 
@@ -85,9 +91,20 @@ public class EvilRaidModifier extends Modifier implements UsingToolModifierHook 
         return ToolStack.from(stack).getModifiers().getLevel(ModModifiers.EVIL_RAID.getId()) > 0;
     }
 
+    /**
+     * 供生物 AI 直接触发恶袭（不经过弓的 releaseUsing，避免 TConstruct 为非玩家生物额外生成一支箭矢）。
+     */
+    public static void triggerEvilRaid(ItemStack stack, LivingEntity attacker, InteractionHand hand, int usedTicks) {
+        if (attacker.level().isClientSide || stack.isEmpty() || !(stack.getItem() instanceof IModifiable)) {
+            return;
+        }
+        fireEvilRaid(ToolStack.from(stack), attacker, hand, usedTicks);
+    }
+
     private static void fireEvilRaid(IToolStackView tool, LivingEntity attacker, InteractionHand hand, int usedTicks) {
         Level level = attacker.level();
         EquipmentSlot slot = hand == InteractionHand.MAIN_HAND ? EquipmentSlot.MAINHAND : EquipmentSlot.OFFHAND;
+        boolean triggerModifiers = usedTicks >= MIN_EFFECT_CHARGE_TICKS;
         float chargeSeconds = Math.min(MAX_CHARGE_TICKS, usedTicks) / 20.0F;
         float damageRatio = BASE_DAMAGE_RATIO + CHARGE_DAMAGE_PER_SECOND * chargeSeconds;
 
@@ -109,7 +126,7 @@ public class EvilRaidModifier extends Modifier implements UsingToolModifierHook 
             serverLevel.playSound(null, attacker.getX(), attacker.getY(), attacker.getZ(),
                     SoundEvents.WITHER_SHOOT, SoundSource.PLAYERS, 0.8F, 1.2F);
             if (hitSomething) {
-                explode(serverLevel, attacker, hand, slot, tool, impact, damageRatio);
+                explode(serverLevel, attacker, hand, slot, tool, impact, damageRatio, triggerModifiers);
             }
         }
     }
@@ -151,15 +168,31 @@ public class EvilRaidModifier extends Modifier implements UsingToolModifierHook 
     }
 
     private static void explode(ServerLevel level, LivingEntity attacker, InteractionHand hand, EquipmentSlot slot,
-                                IToolStackView tool, Vec3 impact, float damageRatio) {
-        IToolStackView scaledTool = createScaledToolView(tool, damageRatio);
+                                IToolStackView tool, Vec3 impact, float damageRatio, boolean triggerModifiers) {
         AABB area = new AABB(impact, impact).inflate(EXPLOSION_RADIUS);
         double radiusSqr = EXPLOSION_RADIUS * EXPLOSION_RADIUS;
-        for (Entity entity : level.getEntities(attacker, area, e ->
-                e != attacker && e instanceof LivingEntity && e.isAlive() && e.isAttackable() && !e.isSpectator())) {
-            if (entity.distanceToSqr(impact) <= radiusSqr) {
-                // 走匠魂完整攻击结算，触发武器上其他词条的命中/伤害效果
-                ToolAttackUtil.attackEntity(scaledTool, attacker, hand, entity, ToolAttackUtil.NO_COOLDOWN, false, slot);
+        if (triggerModifiers) {
+            IToolStackView scaledTool = createScaledToolView(tool, damageRatio);
+            for (Entity entity : level.getEntities(attacker, area, e ->
+                    e != attacker && e instanceof LivingEntity && e.isAlive() && e.isAttackable() && !e.isSpectator())) {
+                if (entity.distanceToSqr(impact) <= radiusSqr) {
+                    // 走匠魂完整攻击结算，触发武器上其他词条的命中/伤害效果；
+                    // 屏蔽 MobEquipmentEvents 的近战桥接，避免对同一把武器重复进入 ToolAttackUtil 导致属性修饰符冲突
+                    MobEquipmentEvents.runToolAttack(() ->
+                            ToolAttackUtil.attackEntity(scaledTool, attacker, hand, entity,
+                                    ToolAttackUtil.NO_COOLDOWN, false, slot));
+                }
+            }
+        } else {
+            // 秒射（蓄力不足 0.3 秒）：不触发任何词条效果，固定造成 1 点伤害
+            DamageSource instantSource = attacker instanceof Player player
+                    ? attacker.damageSources().playerAttack(player)
+                    : attacker.damageSources().mobAttack(attacker);
+            for (Entity entity : level.getEntities(attacker, area, e ->
+                    e != attacker && e instanceof LivingEntity && e.isAlive() && e.isAttackable() && !e.isSpectator())) {
+                if (entity.distanceToSqr(impact) <= radiusSqr) {
+                    ((LivingEntity) entity).hurt(instantSource, INSTANT_SHOT_DAMAGE);
+                }
             }
         }
         level.sendParticles(ParticleTypes.EXPLOSION, impact.x, impact.y, impact.z,
@@ -181,7 +214,9 @@ public class EvilRaidModifier extends Modifier implements UsingToolModifierHook 
         StatsNBT original = tool.getStats();
         StatsNBT.Builder builder = StatsNBT.builder();
         for (IToolStat<?> stat : original.getContainedStats()) {
-            copyStat(builder, stat, original);
+            if (stat != ToolStats.ATTACK_DAMAGE) {
+                copyStat(builder, stat, original);
+            }
         }
         Float attackDamage = original.get(ToolStats.ATTACK_DAMAGE);
         if (attackDamage != null) {

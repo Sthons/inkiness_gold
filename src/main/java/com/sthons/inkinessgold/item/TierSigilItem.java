@@ -1,6 +1,7 @@
 package com.sthons.inkinessgold.item;
 
 import com.sthons.inkinessgold.config.MobEnhancementConfig;
+import com.sthons.inkinessgold.mob.MobEquipmentHandler;
 import com.sthons.inkinessgold.network.EnhancementNetwork;
 import com.sthons.inkinessgold.world.TierRegionData;
 import net.minecraft.ChatFormatting;
@@ -18,7 +19,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /**
- * 阶序铭印：右键使用后永久提升所在区块及周围共 9 个区块内特殊生物的最低等阶。
+ * 阶序铭印：右键使用后永久提升以所在区块为中心、配置半径范围内区块中特殊生物的最低等阶。
  */
 public class TierSigilItem extends Item {
     public TierSigilItem(Properties properties) {
@@ -48,10 +49,15 @@ public class TierSigilItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("item.inkinessgold.tier_sigil.tooltip").withStyle(ChatFormatting.GRAY));
         MobEnhancementConfig.Config config = MobEnhancementConfig.CONFIG;
+        int radius = config != null ? config.tierSigilRadius.get() : 0;
+        int step = config != null ? config.tierSigilStep.get() : 1;
+        int chunks = (radius * 2 + 1) * (radius * 2 + 1);
+        tooltip.add(Component.translatable("item.inkinessgold.tier_sigil.tooltip", chunks, step)
+                .withStyle(ChatFormatting.GRAY));
         if (config != null) {
-            int maxTier = config.tierCap.get();
+            // 显示当前世界时间与难度下实际可出现的最大等阶，而不是配置硬上限
+            int maxTier = level != null ? MobEquipmentHandler.getCurrentMaxTierDisplay(level, config) : config.tierCap.get();
             tooltip.add(Component.translatable("item.inkinessgold.tier_sigil.tooltip.max_tier", maxTier)
                     .withStyle(ChatFormatting.GRAY));
         }
