@@ -90,6 +90,29 @@ public class TierRegionData extends SavedData {
     }
 
     /**
+     * 导出指定维度的全部区块等阶（区块坐标打包为 long），用于同步给客户端做手持铭印时的区块等级显示。
+     */
+    public static Map<Long, Integer> snapshot(ServerLevel level) {
+        MinecraftServer server = level.getServer();
+        if (server == null) {
+            return Map.of();
+        }
+        String dim = level.dimension().location().toString();
+        Map<Long, Integer> result = new HashMap<>();
+        for (Map.Entry<String, Integer> entry : get(server).minTiers.entrySet()) {
+            String[] parts = entry.getKey().split("\\|");
+            if (parts.length != 3 || !parts[0].equals(dim)) {
+                continue;
+            }
+            try {
+                result.put(ChunkPos.asLong(Integer.parseInt(parts[1]), Integer.parseInt(parts[2])), entry.getValue());
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return result;
+    }
+
+    /**
      * 提升指定区块为中心、方形半径内所有区块的最低等阶。
      *
      * @return 中心区块提升后的最低等阶

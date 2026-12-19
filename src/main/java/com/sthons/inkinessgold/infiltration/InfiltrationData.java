@@ -26,7 +26,8 @@ import java.util.Set;
 /**
  * 渗透槽的持久化数据与赋予逻辑。
  * <p>
- * 一件装备最多三个渗透槽来源：怪物掉落装备 10% 概率获得的预装锁定槽、强化等级 9 级和 49 级各获得的空闲槽。
+ * 一件装备最多三个渗透槽来源：怪物掉落装备按配置概率（默认 10%）获得的预装锁定槽、强化等级 9 级和 49 级各获得的空闲槽。
+ * 骷髅类远程怪物主手的匠魂弓必定获得预装锁定槽且词条固定为 恶袭（evil_raid）。
  * 获得任意新槽位都会刷新随机附魔光效颜色，槽位消耗后光效仍保留。
  */
 public final class InfiltrationData {
@@ -81,6 +82,18 @@ public final class InfiltrationData {
         return getGlintColor(ToolStack.from(stack));
     }
 
+    /** 是否为怪物掉落时自带预装锁定渗透槽的装备 */
+    public static boolean hasDropSlot(IToolStackView tool) {
+        return tool.getPersistentData().getBoolean(KEY_DROP_SLOT);
+    }
+
+    public static boolean hasDropSlot(ItemStack stack) {
+        if (!(stack.getItem() instanceof IModifiable)) {
+            return false;
+        }
+        return hasDropSlot(ToolStack.from(stack));
+    }
+
     public static int getFreeSlots(IToolStackView tool) {
         return tool.getFreeSlots(SLOT);
     }
@@ -101,14 +114,17 @@ public final class InfiltrationData {
 
     /** 获得预装锁定渗透槽：立即随机赋予一条 1 级词条，槽位锁定不可用于工匠砧 */
     private static void grantDropSlot(ToolStack tool, RandomSource random, MobEnhancementConfig.Config config) {
+        ItemStack stack = tool.createStack();
+        grantDropSlot(tool, random, pickRandomModifier(stack, random, config));
+    }
+
+    /** 获得预装锁定渗透槽并赋予指定词条（远程怪物主手弓固定赋予 恶袭） */
+    private static void grantDropSlot(ToolStack tool, RandomSource random, @Nullable ModifierId forcedModifier) {
         ToolDataNBT data = tool.getPersistentData();
         data.putBoolean(KEY_DROP_SLOT, true);
         refreshHistoryAndGlint(data, random);
-
-        ItemStack stack = tool.createStack();
-        ModifierId chosen = pickRandomModifier(stack, random, config);
-        if (chosen != null) {
-            addInfiltratedModifier(tool, chosen);
+        if (forcedModifier != null) {
+            addInfiltratedModifier(tool, forcedModifier);
         }
     }
 
@@ -180,9 +196,24 @@ public final class InfiltrationData {
     /** 怪物生成装备时：先按强化等级授予里程碑槽位，再按概率授予预装锁定槽 */
     public static void applyMobGeneration(ToolStack tool, int tier, RandomSource random,
                                           MobEnhancementConfig.Config config) {
+        applyMobGeneration(tool, tier, random, config, null);
+    }
+
+    /**
+     * 怪物生成装备时：先按强化等级授予里程碑槽位，再处理预装锁定槽。
+     * forcedDropModifier 非空时无视 dropChance 必定预装，并固定赋予该词条（远程怪物主手弓使用 恶袭）。
+     */
+    public static void applyMobGeneration(ToolStack tool, int tier, RandomSource random,
+                                          MobEnhancementConfig.Config config,
+                                          @Nullable ModifierId forcedDropModifier) {
         onEnhancementLevelChanged(tool, 0, tier, random, config);
         ModDataNBT data = tool.getPersistentData();
-        if (!data.getBoolean(KEY_DROP_SLOT) && random.nextDouble() < config.infiltrationDropChance.get()) {
+        if (data.getBoolean(KEY_DROP_SLOT)) {
+            return;
+        }
+        if (forcedDropModifier != null) {
+            grantDropSlot(tool, random, forcedDropModifier);
+        } else if (random.nextDouble() < config.infiltrationDropChance.get()) {
             grantDropSlot(tool, random, config);
         }
     }
@@ -287,6 +318,8 @@ public final class InfiltrationData {
                 }
             });
         }
+        // 恶袭仅通过远程怪物主手弓的固定预装槽位出现，永不进入随机词条池
+        valid.remove(com.sthons.inkinessgold.modifier.ModModifiers.EVIL_RAID.getId());
         return new ArrayList<>(valid);
     }
 

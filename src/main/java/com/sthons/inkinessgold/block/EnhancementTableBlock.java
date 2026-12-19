@@ -24,13 +24,15 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.network.NetworkHooks;
+import slimeknights.tconstruct.tables.block.ITabbedBlock;
 
 import javax.annotation.Nullable;
 
 /**
  * 强化台：以铁砧为原型的多功能方块，右键打开强化界面。
+ * <p>同时实现匠魂的 {@link ITabbedBlock}，与工匠站等方块相邻时会出现在彼此的可切换页签中。</p>
  */
-public class EnhancementTableBlock extends HorizontalDirectionalBlock implements EntityBlock {
+public class EnhancementTableBlock extends HorizontalDirectionalBlock implements EntityBlock, ITabbedBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
     /** 南北朝向的碰撞箱（与铁砧模型一致） */
@@ -74,11 +76,19 @@ public class EnhancementTableBlock extends HorizontalDirectionalBlock implements
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
-        if (player instanceof ServerPlayer serverPlayer
-                && level.getBlockEntity(pos) instanceof EnhancementTableBlockEntity table) {
-            NetworkHooks.openScreen(serverPlayer, table, pos);
-        }
+        openGui(player, level, pos);
         return InteractionResult.CONSUME;
+    }
+
+    /** 匠魂页签切换时由服务端调用，与本方块右键进入同一界面 */
+    @Override
+    public boolean openGui(Player player, Level world, BlockPos pos) {
+        if (player instanceof ServerPlayer serverPlayer
+                && world.getBlockEntity(pos) instanceof EnhancementTableBlockEntity table) {
+            NetworkHooks.openScreen(serverPlayer, table, pos);
+            return true;
+        }
+        return false;
     }
 
     @Override

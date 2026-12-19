@@ -34,6 +34,8 @@ import java.util.List;
 public final class EnhancementHandler {
     /** 已获得属性在工具持久化数据中的键 */
     public static final ResourceLocation ATTRIBUTE_KEY = InkinessGoldMod.getResource("enhancement_attributes");
+    /** 历史最高强化等级的键：掉级后重新升回不重复发放属性三选一与能力槽 */
+    private static final ResourceLocation MAX_LEVEL_KEY = InkinessGoldMod.getResource("enhancement_max_level");
     /** 每次强化成功提供的属性条目数量 */
     public static final int OFFER_COUNT = 3;
 
@@ -55,6 +57,11 @@ public final class EnhancementHandler {
             return 0;
         }
         return getLevel(ToolStack.from(stack));
+    }
+
+    /** 历史最高强化等级；旧存档没有记录时按当前等级处理 */
+    private static int getMaxLevel(IToolStackView tool, int currentLevel) {
+        return Math.max(tool.getPersistentData().getInt(MAX_LEVEL_KEY), currentLevel);
     }
 
     /* 成功率 */
@@ -137,13 +144,18 @@ public final class EnhancementHandler {
                 gained += pickWeighted(random, EnhancementConfig.readWeights(EnhancementConfig.CONFIG.zhenNuggetCritWeights)) + 1;
             }
             int newLevel = level + gained;
-            applyLevels(tool, level, newLevel, random);
-
-            float scale = scale(player.serverLevel(), tool);
-            List<EnhancementOffer> offers = rollOffers(EnhancementCategory.detect(tool), scale, gained, random);
-            table.setPending(player.getUUID(), offers);
+            boolean newRecord = applyLevels(tool, level, newLevel, random);
+            if (newRecord) {
+                float scale = scale(player.serverLevel(), tool);
+                List<EnhancementOffer> offers = rollOffers(EnhancementCategory.detect(tool), scale, gained, random);
+                table.setPending(player.getUUID(), offers);
+                EnhancementNetwork.sendOffers(player, table.getBlockPos(), offers);
+            } else {
+                // 掉级后重新升回已到达过的等级：不再重复给属性三选一
+                table.clearPending();
+                EnhancementNetwork.sendOffers(player, table.getBlockPos(), List.of());
+            }
             player.sendSystemMessage(Component.translatable("enhancement.inkinessgold.success", gained, newLevel));
-            EnhancementNetwork.sendOffers(player, table.getBlockPos(), offers);
         } else if (material.resetsOnFailure()) {
             if (level > 0) {
                 tool.removeModifier(modifierId(), level);
@@ -195,19 +207,71 @@ public final class EnhancementHandler {
         return true;
     }
 
-    /** 提升强化等级，并在跨过配置的倍数时补充能力槽；达到 9 / 49 级时授予空闲渗透槽 */
-    private static void applyLevels(ToolStack tool, int oldLevel, int newLevel, RandomSource random) {
-        if (newLevel <= oldLevel) {
+    /* 强化槽位 */
+
+    /** 达到指定强化等级时累计应获得的槽位数：max(0, floor((level - startLevel) / interval)) */
+    public static int slotsForLevel(int level, int startLevel, int interval) {
+        if (interval <= 0 || level < startLevel) {
+            return 0;
+        }
+        return (level - startLevel) / interval;
+    }
+
+    public static int upgradeSlotsForLevel(int level) {
+        EnhancementConfig.Config config = EnhancementConfig.CONFIG;
+        return slotsForLevel(level, config.upgradeSlotStartLevel.get(), config.upgradeSlotInterval.get());
+    }
+
+    public static int defenseSlotsForLevel(int level) {
+        EnhancementConfig.Config config = EnhancementConfig.CONFIG;
+        return slotsForLevel(level, config.defenseSlotStartLevel.get(), config.defenseSlotInterval.get());
+    }
+
+    public static int abilitySlotsForLevel(int level) {
+        EnhancementConfig.Config config = EnhancementConfig.CONFIG;
+        return slotsForLevel(level, config.abilitySlotStartLevel.get(), config.abilitySlotInterval.get());
+    }
+
+    private static void grantSlotDifference(ToolStack tool, SlotType type, int oldCount, int newCount) {
+        if (newCount > oldCount) {
+            tool.getPersistentData().addSlots(type, newCount - oldCount);
+        }
+    }
+
+    /** 怪物生成装备时按等阶一次性发放对应的升级 / 防御 / 能力槽位（与玩家强化同规则） */
+    public static void grantMobTierSlots(ToolStack tool, int tier) {
+        if (tier <= 0) {
             return;
         }
-        tool.addModifier(modifierId(), newLevel - oldLevel);
-        int slotLevels = EnhancementConfig.CONFIG.abilitySlotLevels.get();
-        int oldSlots = oldLevel / slotLevels;
-        int newSlots = newLevel / slotLevels;
-        if (newSlots > oldSlots) {
-            tool.getPersistentData().addSlots(SlotType.ABILITY, newSlots - oldSlots);
+        tool.getPersistentData().putInt(MAX_LEVEL_KEY, Math.max(tool.getPersistentData().getInt(MAX_LEVEL_KEY), tier));
+        grantSlotDifference(tool, SlotType.UPGRADE, 0, upgradeSlotsForLevel(tier));
+        grantSlotDifference(tool, SlotType.DEFENSE, 0, defenseSlotsForLevel(tier));
+        grantSlotDifference(tool, SlotType.ABILITY, 0, abilitySlotsForLevel(tier));
+    }
+
+    /**
+     * 提升强化等级，并按配置补充升级 / 防御 / 能力槽；达到配置的渗透槽里程碑时授予空闲渗透槽。
+     * <p>
+     * 槽位与属性三选一都按「历史最高等级」结算：失败掉级后重新升回旧等级不会重复获得，
+     * 只有超过历史最高等级的那一次才会继续发放。
+     *
+     * @return 本次提升是否创造了新的历史最高等级（决定是否发放属性三选一）
+     */
+    private static boolean applyLevels(ToolStack tool, int oldLevel, int newLevel, RandomSource random) {
+        if (newLevel <= oldLevel) {
+            return false;
         }
+        tool.addModifier(modifierId(), newLevel - oldLevel);
+        int storedMax = getMaxLevel(tool, oldLevel);
+        int maxAfter = Math.max(storedMax, newLevel);
+        if (maxAfter > storedMax) {
+            tool.getPersistentData().putInt(MAX_LEVEL_KEY, maxAfter);
+        }
+        grantSlotDifference(tool, SlotType.UPGRADE, upgradeSlotsForLevel(storedMax), upgradeSlotsForLevel(maxAfter));
+        grantSlotDifference(tool, SlotType.DEFENSE, defenseSlotsForLevel(storedMax), defenseSlotsForLevel(maxAfter));
+        grantSlotDifference(tool, SlotType.ABILITY, abilitySlotsForLevel(storedMax), abilitySlotsForLevel(maxAfter));
         InfiltrationData.onEnhancementLevelChanged(tool, oldLevel, newLevel, random, MobEnhancementConfig.CONFIG);
+        return newLevel > storedMax;
     }
 
     /** 随机抽取 3 条不重复属性 */
@@ -244,5 +308,24 @@ public final class EnhancementHandler {
     /** 当前强化等级的显示文本 */
     public static Component getLevelText(int level) {
         return Component.translatable("enhancement.inkinessgold.level", level);
+    }
+
+    private static final int[] ROMAN_VALUES = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+    private static final String[] ROMAN_SYMBOLS = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+
+    /** 整数转罗马数字（如 38 -> XXXVIII），用于装备名称的强化等阶后缀 */
+    public static String toRoman(int value) {
+        if (value <= 0) {
+            return String.valueOf(value);
+        }
+        StringBuilder builder = new StringBuilder();
+        int remaining = value;
+        for (int i = 0; i < ROMAN_VALUES.length; i++) {
+            while (remaining >= ROMAN_VALUES[i]) {
+                builder.append(ROMAN_SYMBOLS[i]);
+                remaining -= ROMAN_VALUES[i];
+            }
+        }
+        return builder.toString();
     }
 }

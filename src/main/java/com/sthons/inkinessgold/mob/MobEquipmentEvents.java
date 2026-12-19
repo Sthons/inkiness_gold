@@ -17,15 +17,17 @@ import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
-import net.minecraftforge.event.entity.living.MobSpawnEvent;
 import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraft.tags.EntityTypeTags;
+import net.minecraft.world.entity.monster.RangedAttackMob;
 import slimeknights.tconstruct.library.tools.helper.ToolAttackUtil;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
@@ -47,11 +49,11 @@ public final class MobEquipmentEvents {
 
     /* 生成 */
 
-    @SubscribeEvent
-    public static void onFinalizeSpawn(MobSpawnEvent.FinalizeSpawn event) {
-        MobEquipmentHandler.tryEquip(event.getEntity());
-    }
-
+    /**
+     * 只在实体加入世界时赋予装备（此时原版 finalizeSpawn 及其默认装备已全部完成）。
+     * 之前在 MobSpawnEvent.FinalizeSpawn 中赋予会被骷髅等原版远程怪物的 populateDefaultEquipmentSlots
+     * 用原版弓覆盖主手，因此改到 EntityJoinLevelEvent。
+     */
     @SubscribeEvent
     public static void onEntityJoin(EntityJoinLevelEvent event) {
         if (event.getLevel().isClientSide()) {
@@ -59,6 +61,24 @@ public final class MobEquipmentEvents {
         }
         if (event.getEntity() instanceof Mob mob) {
             MobEquipmentHandler.tryEquip(mob);
+            ensureRangedBowGoal(mob);
+        }
+    }
+
+    /** 骷髅类远程怪物手持匠魂弓时补充远程攻击 AI（原版弓 AI 只识别原版弓） */
+    public static void ensureRangedBowGoal(Mob mob) {
+        if (!mob.getType().is(EntityTypeTags.SKELETONS) || !(mob instanceof RangedAttackMob)) {
+            return;
+        }
+        ItemStack mainHand = mob.getMainHandItem();
+        if (!(mainHand.getItem() instanceof IModifiable)
+                || !(mainHand.getItem() instanceof ProjectileWeaponItem)) {
+            return;
+        }
+        boolean hasGoal = mob.goalSelector.getAvailableGoals().stream()
+                .anyMatch(wrapped -> wrapped.getGoal() instanceof TinkersBowAttackGoal);
+        if (!hasGoal) {
+            mob.goalSelector.addGoal(2, new TinkersBowAttackGoal(mob, 1.0D, 20, 15.0F));
         }
     }
 

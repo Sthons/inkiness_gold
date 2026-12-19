@@ -4,8 +4,11 @@ import com.sthons.inkinessgold.InkinessGoldMod;
 import com.sthons.inkinessgold.client.ClientPayloadHandler;
 import com.sthons.inkinessgold.enhancement.EnhancementOffer;
 import com.sthons.inkinessgold.menu.EnhancementTableMenu;
+import com.sthons.inkinessgold.world.TierRegionData;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.fml.DistExecutor;
@@ -16,7 +19,9 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Supplier;
 
@@ -39,10 +44,26 @@ public final class EnhancementNetwork {
         CHANNEL.registerMessage(index++, ChooseAttributePacket.class,
                 ChooseAttributePacket::encode, ChooseAttributePacket::decode,
                 EnhancementNetwork::handleChoose, Optional.of(NetworkDirection.PLAY_TO_SERVER));
-        CHANNEL.registerMessage(index,
-                EnhancementOffersPacket.class,
+        CHANNEL.registerMessage(index++, EnhancementOffersPacket.class,
                 EnhancementOffersPacket::encode, EnhancementOffersPacket::decode,
                 EnhancementNetwork::handleOffers, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(index, TierRegionsPacket.class,
+                TierRegionsPacket::encode, TierRegionsPacket::decode,
+                EnhancementNetwork::handleTierRegions, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+    }
+
+    /** 服务端把玩家所在维度的区块等阶同步给该玩家（登录 / 切换维度时） */
+    public static void sendTierRegions(ServerPlayer player) {
+        if (player.level() instanceof ServerLevel level) {
+            CHANNEL.send(PacketDistributor.PLAYER.with(() -> player),
+                    new TierRegionsPacket(level.dimension().location(), TierRegionData.snapshot(level)));
+        }
+    }
+
+    /** 铭印生效后向同维度所有玩家广播最新等阶数据 */
+    public static void broadcastTierRegions(ServerLevel level) {
+        CHANNEL.send(PacketDistributor.DIMENSION.with(level::dimension),
+                new TierRegionsPacket(level.dimension().location(), TierRegionData.snapshot(level)));
     }
 
     /** 服务端把三选一结果发给玩家 */
@@ -78,6 +99,13 @@ public final class EnhancementNetwork {
         NetworkEvent.Context ctx = context.get();
         ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
                 () -> () -> ClientPayloadHandler.showOffers(packet)));
+        ctx.setPacketHandled(true);
+    }
+
+    private static void handleTierRegions(TierRegionsPacket packet, Supplier<NetworkEvent.Context> context) {
+        NetworkEvent.Context ctx = context.get();
+        ctx.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                () -> () -> ClientPayloadHandler.applyTierRegions(packet)));
         ctx.setPacketHandled(true);
     }
 
@@ -122,6 +150,28 @@ public final class EnhancementNetwork {
                 offers.add(new EnhancementOffer(buffer.readUtf(), buffer.readFloat()));
             }
             return new EnhancementOffersPacket(pos, offers);
+        }
+    }
+
+    /** 区块最低等阶快照（按维度整体替换客户端缓存） */
+    public record TierRegionsPacket(ResourceLocation dimension, Map<Long, Integer> tiers) {
+        public static void encode(TierRegionsPacket packet, FriendlyByteBuf buffer) {
+            buffer.writeResourceLocation(packet.dimension());
+            buffer.writeVarInt(packet.tiers().size());
+            for (Map.Entry<Long, Integer> entry : packet.tiers().entrySet()) {
+                buffer.writeLong(entry.getKey());
+                buffer.writeVarInt(entry.getValue());
+            }
+        }
+
+        public static TierRegionsPacket decode(FriendlyByteBuf buffer) {
+            ResourceLocation dimension = buffer.readResourceLocation();
+            int size = buffer.readVarInt();
+            Map<Long, Integer> tiers = new HashMap<>(size);
+            for (int i = 0; i < size; i++) {
+                tiers.put(buffer.readLong(), buffer.readVarInt());
+            }
+            return new TierRegionsPacket(dimension, tiers);
         }
     }
 }

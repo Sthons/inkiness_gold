@@ -41,8 +41,13 @@ public class EnhancementConfig {
         /* 失败惩罚 */
         public final ForgeConfigSpec.ConfigValue<List<? extends Integer>> penaltyWeights;
 
-        /* 能力槽 */
-        public final ForgeConfigSpec.IntValue abilitySlotLevels;
+        /* 强化获得的槽位 */
+        public final ForgeConfigSpec.IntValue upgradeSlotStartLevel;
+        public final ForgeConfigSpec.IntValue upgradeSlotInterval;
+        public final ForgeConfigSpec.IntValue defenseSlotStartLevel;
+        public final ForgeConfigSpec.IntValue defenseSlotInterval;
+        public final ForgeConfigSpec.IntValue abilitySlotStartLevel;
+        public final ForgeConfigSpec.IntValue abilitySlotInterval;
 
         /* 材料单位系数 S */
         public final ForgeConfigSpec.DoubleValue unitBase;
@@ -154,12 +159,44 @@ public class EnhancementConfig {
                             o -> o instanceof Integer i && i >= 0);
             builder.pop();
 
-            abilitySlotLevels = builder.comment(
-                            "强化等级每提升 N 级额外获得 1 个能力槽，范围 1 ~ 1000，默认 3",
-                            "Grants 1 extra ability slot per N enhancement levels, range 1 ~ 1000, default 3",
-                            "跨过 N 的整数倍时补充对应数量的能力槽；强化等级下降或归零不会回收已获得的能力槽",
-                            "Slots are added when crossing multiples of N; lowering or resetting the level does not remove slots")
-                    .defineInRange("abilitySlotLevels", 3, 1, 1000);
+            builder.comment(
+                            "强化获得的槽位 / Slots gained from enhancement",
+                            "达到等级 L 时累计槽位数 = max(0, floor((L - 起始等级) / 间隔))",
+                            "默认：升级槽 起始 0、间隔 6（6/12/18… 级各 1 个）；防御槽 起始 3、间隔 6（9/15/21… 级各 1 个）；",
+                            "      能力槽 起始 0、间隔 9（9/18/27… 级各 1 个）",
+                            "起始等级为计数基准，等级未达到 起始等级 + 间隔 时不会获得该槽位",
+                            "强化等级下降或归零不会回收已获得的槽位；按历史最高等级结算，掉级后重新升回不会重复发放",
+                            "Slots at level L = max(0, floor((L - startLevel) / interval))",
+                            "Defaults: upgrade start 0 interval 6 (levels 6/12/18...); defense start 3 interval 6 (levels 9/15/21...);",
+                            "          ability start 0 interval 9 (levels 9/18/27...)",
+                            "startLevel is the base offset; no slot is granted until level reaches startLevel + interval",
+                            "Lowering or resetting the level does not remove slots; settled by historical max level so re-leveling never grants twice")
+                    .push("slots");
+            upgradeSlotStartLevel = builder.comment(
+                            "升级槽起始等级，范围 0 ~ 100000，默认 0",
+                            "Upgrade slot start level, range 0 ~ 100000, default 0")
+                    .defineInRange("upgradeStartLevel", 0, 0, 100000);
+            upgradeSlotInterval = builder.comment(
+                            "每强化多少级获得 1 个升级槽，范围 1 ~ 100000，默认 6",
+                            "Enhancement levels per upgrade slot, range 1 ~ 100000, default 6")
+                    .defineInRange("upgradeInterval", 6, 1, 100000);
+            defenseSlotStartLevel = builder.comment(
+                            "防御槽起始等级，范围 0 ~ 100000，默认 3",
+                            "Defense slot start level, range 0 ~ 100000, default 3")
+                    .defineInRange("defenseStartLevel", 3, 0, 100000);
+            defenseSlotInterval = builder.comment(
+                            "每强化多少级获得 1 个防御槽，范围 1 ~ 100000，默认 6",
+                            "Enhancement levels per defense slot, range 1 ~ 100000, default 6")
+                    .defineInRange("defenseInterval", 6, 1, 100000);
+            abilitySlotStartLevel = builder.comment(
+                            "能力槽起始等级，范围 0 ~ 100000，默认 0",
+                            "Ability slot start level, range 0 ~ 100000, default 0")
+                    .defineInRange("abilityStartLevel", 0, 0, 100000);
+            abilitySlotInterval = builder.comment(
+                            "每强化多少级获得 1 个能力槽，范围 1 ~ 100000，默认 9",
+                            "Enhancement levels per ability slot, range 1 ~ 100000, default 9")
+                    .defineInRange("abilityInterval", 9, 1, 100000);
+            builder.pop();
 
             builder.comment(
                             "材料单位系数：S = clamp(unitBase + unitCoefficient × 全部部件材料单位之和, unitMin, unitMax)",

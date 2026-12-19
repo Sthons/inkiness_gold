@@ -1,6 +1,7 @@
 package com.sthons.inkinessgold.item;
 
 import com.sthons.inkinessgold.config.MobEnhancementConfig;
+import com.sthons.inkinessgold.network.EnhancementNetwork;
 import com.sthons.inkinessgold.world.TierRegionData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -35,6 +36,8 @@ public class TierSigilItem extends Item {
         int step = config.tierSigilStep.get();
         int cap = config.tierCap.get();
         int newMin = TierRegionData.raise(serverLevel, player.blockPosition(), radius, step, cap);
+        // 数值变化后同步给同维度玩家，手持铭印时能立即看到新区块等级
+        EnhancementNetwork.broadcastTierRegions(serverLevel);
         int chunks = (radius * 2 + 1) * (radius * 2 + 1);
         player.displayClientMessage(Component.translatable("message.inkinessgold.tier_sigil", chunks, newMin), false);
         if (!player.getAbilities().instabuild) {
@@ -46,5 +49,11 @@ public class TierSigilItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable("item.inkinessgold.tier_sigil.tooltip").withStyle(ChatFormatting.GRAY));
+        MobEnhancementConfig.Config config = MobEnhancementConfig.CONFIG;
+        if (config != null) {
+            int maxTier = config.tierCap.get();
+            tooltip.add(Component.translatable("item.inkinessgold.tier_sigil.tooltip.max_tier", maxTier)
+                    .withStyle(ChatFormatting.GRAY));
+        }
     }
 }

@@ -10,13 +10,27 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import slimeknights.tconstruct.common.network.TinkerNetwork;
+import slimeknights.tconstruct.tables.block.ITabbedBlock;
+import slimeknights.tconstruct.tables.network.StationTabPacket;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.Deque;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 /**
  * 强化台界面。
@@ -25,9 +39,18 @@ public class EnhancementTableScreen extends AbstractContainerScreen<EnhancementT
     private static final ResourceLocation TEXTURE =
             InkinessGoldMod.getResource("textures/gui/enhancement_table.png");
 
+    /** 页签尺寸与间距（相对左上角绘制） */
+    private static final int TAB_SIZE = 18;
+    private static final int TAB_STEP = 20;
+    private static final int TAB_TOP = 2;
+    /** 一个工作台最多显示 6 个页签，与匠魂保持一致 */
+    private static final int MAX_TABS = 6;
+
     private Button rollButton;
     private final List<Button> offerButtons = new ArrayList<>();
     private List<EnhancementOffer> shownOffers = List.of();
+    private List<StationTab> stationTabs = List.of();
+    private int tabRefreshTimer;
 
     public EnhancementTableScreen(EnhancementTableMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -48,6 +71,7 @@ public class EnhancementTableScreen extends AbstractContainerScreen<EnhancementT
                 .build();
         this.addRenderableWidget(this.rollButton);
         rebuildOfferButtons(menu.getOffers());
+        rebuildStationTabs();
     }
 
     @Override
@@ -58,6 +82,117 @@ public class EnhancementTableScreen extends AbstractContainerScreen<EnhancementT
         }
         if (rollButton != null) {
             rollButton.active = menu.canRoll();
+        }
+        // 界面打开期间相邻方块可能被放置/破坏，定时重新扫描
+        if (++tabRefreshTimer >= 20) {
+            tabRefreshTimer = 0;
+            List<BlockPos> fresh = collectStationTabs().stream().map(StationTab::pos).toList();
+            if (!fresh.equals(stationTabs.stream().map(StationTab::pos).toList())) {
+                rebuildStationTabs();
+            }
+        }
+    }
+
+    private void rebuildStationTabs() {
+        this.stationTabs = collectStationTabs();
+    }
+
+    /**
+     * 扫描相邻的匠魂工作台方块（包括强化台自身），与匠魂的页签规则一致：
+     * 以当前方块为起点在相邻方块间扩散，只收集 {@link ITabbedBlock}，最多 6 个。
+     */
+    private List<StationTab> collectStationTabs() {
+        Level level = minecraft == null ? null : minecraft.level;
+        if (level == null) {
+            return List.of();
+        }
+        Set<BlockPos> visited = new HashSet<>();
+        Deque<BlockPos> queue = new ArrayDeque<>();
+        List<StationTab> found = new ArrayList<>();
+        queue.add(menu.getPos());
+        while (!queue.isEmpty() && found.size() < MAX_TABS) {
+            BlockPos pos = queue.poll();
+            if (!visited.add(pos)) {
+                continue;
+            }
+            BlockState state = level.getBlockState(pos);
+            if (!(state.getBlock() instanceof ITabbedBlock)) {
+                continue;
+            }
+            for (Direction direction : Direction.values()) {
+                BlockPos offset = pos.relative(direction);
+                if (!visited.contains(offset)) {
+                    queue.add(offset);
+                }
+            }
+            found.add(new StationTab(pos, state.getBlock().asItem().getDefaultInstance(), state.getBlock().getName()));
+        }
+        found.sort(Comparator.comparingInt(StationTab::orderKey));
+        return found;
+    }
+
+    private int tabIndexAt(double mouseX, double mouseY) {
+        double relX = mouseX - leftPos;
+        double relY = mouseY - topPos - TAB_TOP;
+        if (relY < 0 || relY > TAB_SIZE) {
+            return -1;
+        }
+        int count = stationTabs.size();
+        for (int i = 0; i < count; i++) {
+            int x = imageWidth - 4 - (count - i) * TAB_STEP;
+            if (relX >= x && relX < x + TAB_SIZE) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        int index = tabIndexAt(mouseX, mouseY);
+        if (button == 0 && index >= 0) {
+            BlockPos pos = stationTabs.get(index).pos();
+            if (!pos.equals(menu.getPos())) {
+                // 交由匠魂的服务端逻辑打开目标工作台
+                TinkerNetwork.getInstance().sendToServer(new StationTabPacket(pos));
+                minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            }
+            return true;
+        }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+        super.render(graphics, mouseX, mouseY, partialTick);
+        int index = tabIndexAt(mouseX, mouseY);
+        if (index >= 0) {
+            graphics.renderTooltip(font, stationTabs.get(index).name(), mouseX, mouseY);
+        }
+    }
+
+    /** 绘制页签：底部与面板相接的小方块，选中与悬停有不同描边 */
+    private void renderStationTabs(GuiGraphics graphics, int mouseX, int mouseY) {
+        int count = stationTabs.size();
+        for (int i = 0; i < count; i++) {
+            StationTab tab = stationTabs.get(i);
+            int x = imageWidth - 4 - (count - i) * TAB_STEP;
+            boolean selected = tab.pos().equals(menu.getPos());
+            boolean hovered = tabIndexAt(mouseX, mouseY) == i;
+            int border = selected ? 0xFFB9A46A : hovered ? 0xFF8A8AA0 : 0xFF45455A;
+            graphics.fill(x, TAB_TOP, x + TAB_SIZE, TAB_TOP + TAB_SIZE, 0xFF1B1B24);
+            graphics.fill(x, TAB_TOP, x + TAB_SIZE, TAB_TOP + 1, border);
+            graphics.fill(x, TAB_TOP + TAB_SIZE - 1, x + TAB_SIZE, TAB_TOP + TAB_SIZE, border);
+            graphics.fill(x, TAB_TOP, x + 1, TAB_TOP + TAB_SIZE, border);
+            graphics.fill(x + TAB_SIZE - 1, TAB_TOP, x + TAB_SIZE, TAB_TOP + TAB_SIZE, border);
+            graphics.renderItem(tab.icon(), x + 1, TAB_TOP + 1);
+        }
+    }
+
+    /** 工作台页签：位置、方块图标与名称 */
+    private record StationTab(BlockPos pos, ItemStack icon, Component name) {
+        int orderKey() {
+            return pos.getX() + pos.getY() + pos.getZ();
         }
     }
 
@@ -94,7 +229,8 @@ public class EnhancementTableScreen extends AbstractContainerScreen<EnhancementT
 
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+        // 显式传入贴图尺寸：默认重载按 256x256 采样，会把 200x276 的背景横向拉伸
+        graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight, imageWidth, imageHeight);
     }
 
     @Override
@@ -128,5 +264,7 @@ public class EnhancementTableScreen extends AbstractContainerScreen<EnhancementT
             graphics.drawString(font, Component.translatable("enhancement.inkinessgold.choose")
                     .withStyle(ChatFormatting.LIGHT_PURPLE), 12, 92, 0xE8E8F0, false);
         }
+
+        renderStationTabs(graphics, mouseX, mouseY);
     }
 }

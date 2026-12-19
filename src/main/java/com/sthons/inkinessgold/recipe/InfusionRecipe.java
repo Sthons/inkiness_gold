@@ -1,6 +1,7 @@
 package com.sthons.inkinessgold.recipe;
 
 import com.sthons.inkinessgold.infiltration.InfiltrationData;
+import com.sthons.inkinessgold.item.ModSpecialItems;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -25,9 +26,10 @@ import java.util.List;
 
 /**
  * 渗透槽部件转移配方：
- * 在工匠砧中放入拥有空闲渗透槽的工具/护甲和任意一个带材料词条的部件，
- * 消耗 1 个渗透槽与部件，把部件第一个词条（按 1 级处理）转移到装备上；
+ * 在工匠砧中放入拥有空闲渗透槽的工具/护甲、任意一个带材料词条的部件，以及 1 个阶序铭印，
+ * 消耗 1 个渗透槽、1 个部件与 1 个阶序铭印，把部件第一个词条（按 1 级处理）转移到装备上；
  * 若装备已有该词条则等级 +1，并记录“渗透+N”后缀计数。
+ * <p>要求额外放置阶序铭印，是为了与匠魂的部件替换（只放部件）区分开，避免两个配方同时匹配。</p>
  */
 public class InfusionRecipe implements ITinkerStationRecipe {
 
@@ -93,9 +95,18 @@ public class InfusionRecipe implements ITinkerStationRecipe {
     @Nullable
     private static PartMatch findPart(ITinkerStationContainer inv) {
         PartMatch found = null;
+        boolean hasSigil = false;
         for (int i = 0; i < inv.getInputCount(); i++) {
             ItemStack input = inv.getInput(i);
             if (input.isEmpty()) {
+                continue;
+            }
+            // 阶序铭印作为配方凭证，只允许 1 个槽位放置
+            if (input.is(ModSpecialItems.TIER_SIGIL.get())) {
+                if (hasSigil) {
+                    return null;
+                }
+                hasSigil = true;
                 continue;
             }
             // 只允许一个输入槽放部件，避免与其他物品混用
@@ -111,11 +122,12 @@ public class InfusionRecipe implements ITinkerStationRecipe {
             }
             found = new PartMatch(i, trait.getId());
         }
-        return found;
+        // 没有铭印视为普通的部件替换语义，不匹配本配方
+        return hasSigil ? found : null;
     }
 
     @Nullable
-    private static ModifierEntry firstTrait(ItemStack stack, IToolPart part) {
+    public static ModifierEntry firstTrait(ItemStack stack, IToolPart part) {
         if (!MaterialRegistry.isFullyLoaded()) {
             return null;
         }

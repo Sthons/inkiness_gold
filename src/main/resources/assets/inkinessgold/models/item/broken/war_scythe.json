@@ -15,22 +15,22 @@
     "thirdperson_righthand": {
       "rotation": [ 0, -75, 35 ],
       "translation": [ 0, 4, 0.5 ],
-      "scale": [ 0.9, 0.9, 0.9 ]
+      "scale": [ 1.2, 1.2, 1.2 ]
     },
     "thirdperson_lefthand": {
       "rotation": [ 0, 75, -35 ],
       "translation": [ 0, 4, 0.5 ],
-      "scale": [ 0.9, 0.9, 0.9 ]
+      "scale": [ 1.2, 1.2, 1.2 ]
     },
     "firstperson_righthand": {
       "rotation": [ 0, -90, 55 ],
       "translation": [ 1.13, 3.2, 1.13 ],
-      "scale": [ 0.72, 0.72, 0.72 ]
+      "scale": [ 0.95, 0.95, 0.95 ]
     },
     "firstperson_lefthand": {
       "rotation": [ 0, 90, -55 ],
       "translation": [ 1.13, 3.2, 1.13 ],
-      "scale": [ 0.72, 0.72, 0.72 ]
+      "scale": [ 0.95, 0.95, 0.95 ]
     }
   },
   "parts": [

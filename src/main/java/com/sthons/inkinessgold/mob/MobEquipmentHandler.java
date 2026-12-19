@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import com.sthons.inkinessgold.enhancement.EnhancementAttribute;
 import com.sthons.inkinessgold.enhancement.EnhancementCategory;
 import com.sthons.inkinessgold.enhancement.EnhancementHandler;
+import com.sthons.inkinessgold.modifier.ModModifiers;
 import com.sthons.inkinessgold.tool.ModToolItems;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -15,25 +16,32 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.registries.ForgeRegistries;
+import slimeknights.tconstruct.library.modifiers.ModifierId;
 import slimeknights.tconstruct.library.tools.helper.ToolBuildHandler;
 import slimeknights.tconstruct.library.tools.item.IModifiable;
 import slimeknights.tconstruct.library.tools.nbt.ToolStack;
 import slimeknights.tconstruct.library.tools.stat.ToolStats;
 import slimeknights.tconstruct.tools.TinkerTools;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.function.Supplier;
 
 /**
@@ -50,9 +58,14 @@ public final class MobEquipmentHandler {
     /** 实体原始名称（JSON），用于 GM 道具刷新时避免等阶后缀叠加 */
     public static final String BASE_NAME_KEY = "inkinessgold:mob_base_name";
 
+    /** 等阶生命值加成的固定修饰符 ID，避免 GM 刷新 / 区块重载时重复叠加 */
+    private static final UUID TIER_HEALTH_ID = UUID.fromString("c5dd2d0e-6a3f-4b7e-9c2a-5f1b8e0d7a41");
+    private static final String TIER_HEALTH_NAME = "inkinessgold:mob_tier_health";
+
+    /** 共五件装备：四件护甲 + 主手武器（不再生成副手） */
     public static final List<EquipmentSlot> EQUIPMENT_SLOTS = List.of(
             EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET,
-            EquipmentSlot.MAINHAND, EquipmentSlot.OFFHAND);
+            EquipmentSlot.MAINHAND);
     private static final List<EquipmentSlot> ARMOR_SLOTS = List.of(
             EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);
     private static final Map<EquipmentSlot, Supplier<? extends IModifiable>> ARMOR = Map.of(
@@ -63,6 +76,10 @@ public final class MobEquipmentHandler {
     private static final List<Supplier<? extends IModifiable>> WEAPONS = List.of(
             () -> TinkerTools.sword.get(),
             () -> ModToolItems.war_scythe.get());
+    /** 骷髅类远程怪物主手使用的匠魂弓 */
+    private static final List<Supplier<? extends IModifiable>> RANGED_WEAPONS = List.of(
+            () -> TinkerTools.longbow.get(),
+            () -> TinkerTools.crossbow.get());
 
     private MobEquipmentHandler() {
     }
@@ -88,6 +105,8 @@ public final class MobEquipmentHandler {
         }
         CompoundTag data = mob.getPersistentData();
         if (data.getBoolean(EQUIPPED_KEY)) {
+            // 已赋予过装备的生物（含旧存档）：补齐等阶生命值加成
+            applyStoredTierHealth(mob, config);
             return;
         }
         // 先打标记，避免同一生物被多个事件重复 roll
@@ -169,18 +188,25 @@ public final class MobEquipmentHandler {
         mob.getPersistentData().putBoolean(EQUIPPED_KEY, true);
         RandomSource random = mob.getRandom();
         equip(mob, level, rollTier(level, mob.blockPosition(), random, config), config, random, true);
+        // setItemSlot 会触发骷髅的 reassessWeaponGoal 并切回近战，这里补回匠魂弓远程 AI
+        MobEquipmentEvents.ensureRangedBowGoal(mob);
+    }
+
+    /** 是否为骷髅类远程怪物（使用 #minecraft:skeletons 标签） */
+    public static boolean isRangedMob(Mob mob) {
+        return mob.getType().is(EntityTypeTags.SKELETONS);
     }
 
     private static void equip(Mob mob, ServerLevel level, int entityTier, MobEnhancementConfig.Config config,
                               RandomSource random, boolean fullSet) {
-        List<Integer> tiers = new ArrayList<>(6);
+        List<Integer> tiers = new ArrayList<>(5);
 
         for (EquipmentSlot slot : ARMOR_SLOTS) {
             if (!fullSet && random.nextFloat() > config.armorSlotChance.get()) {
                 continue;
             }
             int tier = varyTier(entityTier, random, config);
-            ItemStack stack = buildTool(ARMOR.get(slot).get(), tier, level, random, config);
+            ItemStack stack = buildTool(ARMOR.get(slot).get(), tier, level, random, config, null);
             if (!stack.isEmpty()) {
                 mob.setItemSlot(slot, stack);
                 mob.setDropChance(slot, 0.0F);
@@ -189,21 +215,20 @@ public final class MobEquipmentHandler {
         }
 
         int mainTier = varyTier(entityTier, random, config);
-        ItemStack weapon = buildTool(WEAPONS.get(random.nextInt(WEAPONS.size())).get(), mainTier, level, random, config);
+        boolean rangedMob = isRangedMob(mob);
+        ItemStack weapon;
+        if (rangedMob) {
+            // 骷髅类远程怪物主手生成匠魂弓，并必定携带固定词条为 恶袭 的预装渗透槽
+            weapon = buildTool(RANGED_WEAPONS.get(random.nextInt(RANGED_WEAPONS.size())).get(),
+                    mainTier, level, random, config, ModModifiers.EVIL_RAID.getId());
+        } else {
+            weapon = buildTool(WEAPONS.get(random.nextInt(WEAPONS.size())).get(),
+                    mainTier, level, random, config, null);
+        }
         if (!weapon.isEmpty()) {
             mob.setItemSlot(EquipmentSlot.MAINHAND, weapon);
             mob.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
             tiers.add(mainTier);
-        }
-
-        if (fullSet || random.nextFloat() < config.offhandChance.get()) {
-            int offTier = varyTier(entityTier, random, config);
-            ItemStack offhand = buildTool(WEAPONS.get(random.nextInt(WEAPONS.size())).get(), offTier, level, random, config);
-            if (!offhand.isEmpty()) {
-                mob.setItemSlot(EquipmentSlot.OFFHAND, offhand);
-                mob.setDropChance(EquipmentSlot.OFFHAND, 0.0F);
-                tiers.add(offTier);
-            }
         }
 
         if (tiers.isEmpty()) {
@@ -251,9 +276,13 @@ public final class MobEquipmentHandler {
         return Mth.clamp(entityTier + delta, 1, config.tierCap.get());
     }
 
-    /** 构建一件带强化等级、随机属性与随机耐久的匠魂装备 */
+    /**
+     * 构建一件带强化等级、随机属性与随机耐久的匠魂装备。
+     *
+     * @param forcedDropModifier 非空时无视 dropChance 必定预装渗透槽并固定赋予该词条（远程怪物主手弓使用 恶袭）
+     */
     private static ItemStack buildTool(IModifiable item, int tier, ServerLevel level, RandomSource random,
-                                       MobEnhancementConfig.Config config) {
+                                       MobEnhancementConfig.Config config, @Nullable ModifierId forcedDropModifier) {
         ItemStack stack = ToolBuildHandler.buildItemRandomMaterials(item, random);
         if (stack.isEmpty()) {
             return ItemStack.EMPTY;
@@ -261,9 +290,11 @@ public final class MobEquipmentHandler {
         ToolStack tool = ToolStack.from(stack);
         if (tier > 0) {
             tool.addModifier(EnhancementHandler.modifierId(), tier);
+            // 强化槽位：按强化配置的起始等级与间隔发放对应数量的升级 / 防御 / 能力槽
+            EnhancementHandler.grantMobTierSlots(tool, tier);
             applyAttributes(tool, tier, level, random, config);
-            // 渗透槽：9/49 级里程碑空闲槽 + 10% 概率预装锁定槽
-            InfiltrationData.applyMobGeneration(tool, tier, random, config);
+            // 渗透槽：里程碑空闲槽 + 配置概率预装锁定槽（默认 10%；远程怪物主手弓必定预装恶袭）
+            InfiltrationData.applyMobGeneration(tool, tier, random, config, forcedDropModifier);
             tool.rebuildStats();
         }
         applyDurability(tool, random, config);
@@ -308,6 +339,38 @@ public final class MobEquipmentHandler {
         mob.getPersistentData().putInt(TIER_KEY, average);
         mob.setCustomName(Component.translatable("mob.inkinessgold.tier", baseName(mob), average));
         mob.setCustomNameVisible(config.nameVisible.get());
+        applyTierHealth(mob, average, config);
+    }
+
+    /** 已标记生物按存档等阶补齐生命值（旧存档兼容 / 配置变更后在下次加载时生效） */
+    private static void applyStoredTierHealth(Mob mob, MobEnhancementConfig.Config config) {
+        int tier = mob.getPersistentData().getInt(TIER_KEY);
+        if (tier > 0) {
+            applyTierHealth(mob, tier, config);
+        }
+    }
+
+    /** 每一阶提供固定最大生命值加成；固定 UUID 的永久修饰符随实体保存，不会随区块重载叠加 */
+    private static void applyTierHealth(Mob mob, int tier, MobEnhancementConfig.Config config) {
+        AttributeInstance attribute = mob.getAttribute(Attributes.MAX_HEALTH);
+        if (attribute == null) {
+            return;
+        }
+        double amount = tier * (double) config.tierHealthPerTier.get();
+        AttributeModifier existing = attribute.getModifier(TIER_HEALTH_ID);
+        if (existing != null && existing.getAmount() == amount) {
+            return;
+        }
+        attribute.removeModifier(TIER_HEALTH_ID);
+        if (amount <= 0.0D) {
+            return;
+        }
+        attribute.addPermanentModifier(new AttributeModifier(TIER_HEALTH_ID, TIER_HEALTH_NAME, amount,
+                AttributeModifier.Operation.ADDITION));
+        // 首次获得加成时补满血量，避免生成瞬间仍是原版血量
+        if (existing == null) {
+            mob.setHealth(mob.getMaxHealth());
+        }
     }
 
     /** 读取/记录实体原始名称，避免 GM 道具多次刷新时等阶后缀叠加 */

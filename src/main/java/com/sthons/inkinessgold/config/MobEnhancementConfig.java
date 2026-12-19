@@ -29,7 +29,6 @@ public class MobEnhancementConfig {
         public final ForgeConfigSpec.ConfigValue<List<? extends String>> entityFilter;
         public final ForgeConfigSpec.BooleanValue bridgeThirdPartyWeapons;
         public final ForgeConfigSpec.DoubleValue armorSlotChance;
-        public final ForgeConfigSpec.DoubleValue offhandChance;
 
         public final ForgeConfigSpec.DoubleValue durabilityMin;
         public final ForgeConfigSpec.DoubleValue durabilityMax;
@@ -44,6 +43,7 @@ public class MobEnhancementConfig {
         public final ForgeConfigSpec.DoubleValue normalFactor;
         public final ForgeConfigSpec.DoubleValue hardFactor;
         public final ForgeConfigSpec.IntValue tierVariance;
+        public final ForgeConfigSpec.IntValue tierHealthPerTier;
 
         public final ForgeConfigSpec.DoubleValue dropChance;
         public final ForgeConfigSpec.DoubleValue dropChancePerTier;
@@ -128,15 +128,10 @@ public class MobEnhancementConfig {
                             "每个护甲槽（头/胸/腿/鞋）独立装备强化护甲的概率，范围 0.0 ~ 1.0，默认 1.0",
                             "Chance for each armor slot (head/chest/legs/feet) to receive enhanced armor, range 0.0 ~ 1.0, default 1.0",
                             "默认四件护甲全部装备；GM 法杖强制赋予时忽略此概率并补满全部槽位",
-                            "Default 1.0 equips all four pieces; the GM item ignores this chance and fills every slot")
+                            "默认共五件装备：四件护甲 + 主手武器（不再生成副手武器）",
+                            "Default 1.0 equips all four pieces; the GM item ignores this chance and fills every slot",
+                            "Five pieces in total: four armor pieces + main-hand weapon (no offhand weapon is generated)")
                     .defineInRange("armorSlotChance", 1.0D, 0.0D, 1.0D);
-            offhandChance = builder.comment(
-                            "副手额外装备一把匠魂武器的概率，范围 0.0 ~ 1.0，默认 0.25",
-                            "Chance for a mob to receive an extra Tinkers' weapon in its offhand, range 0.0 ~ 1.0, default 0.25",
-                            "主手必定装备一把随机匠魂武器，不受此概率影响；GM 法杖强制赋予时副手必定装备",
-                            "The main hand always gets a random Tinkers' weapon regardless of this chance;",
-                            "the GM item always equips the offhand as well")
-                    .defineInRange("offhandChance", 0.25D, 0.0D, 1.0D);
 
             builder.comment(
                             "装备耐久：生成时耐久比例 = min + 随机数 × (max - min)",
@@ -213,20 +208,28 @@ public class MobEnhancementConfig {
                             "单件装备相对实体等阶的上下浮动范围，范围 0 ~ 100，默认 2（0 表示不浮动）",
                             "Per-item tier variation around the mob tier, range 0 ~ 100, default 2 (0 disables variation)")
                     .defineInRange("variance", 2, 0, 100);
+            tierHealthPerTier = builder.comment(
+                            "每一阶为生物提供的额外最大生命值（点，2 点 = 1 颗心），范围 0 ~ 10000，默认 10",
+                            "Extra max health per mob tier, in health points (2 points = 1 heart), range 0 ~ 10000, default 10",
+                            "按实体等阶直接加算，例如 11 阶生物额外获得 110 点生命值；设为 0 则不增加生命值",
+                            "Applied additively from the mob tier, e.g. a tier 11 mob gains 110 extra health; 0 disables the bonus",
+                            "已在存档中的强化生物会在下次加载时按当前配置补齐",
+                            "Already-saved enhanced mobs are updated on their next load")
+                    .defineInRange("healthPerTier", 10, 0, 10000);
             builder.pop();
 
             builder.comment(
-                            "击杀掉落：强化生物死亡时，六个装备槽中的每件匠魂装备独立判定是否掉落",
+                            "击杀掉落：强化生物死亡时，五个装备槽（四件护甲 + 主手）中的每件匠魂装备独立判定是否掉落",
                             "掉落概率 = clamp(chance + 实体等阶 × chancePerTier, 0, 1)",
                             "本模组赋予的装备已把原版 dropChance 设为 0，不会与原版掉落重复",
-                            "Drops on death: each of the six Tinkers' gear slots rolls independently",
+                            "Drops on death: each of the five Tinkers' gear slots (four armor + main hand) rolls independently",
                             "Drop chance = clamp(chance + mob tier × chancePerTier, 0, 1)",
                             "Gear granted by this mod has vanilla dropChance set to 0, so it never drops twice")
                     .push("drops");
             dropChance = builder.comment(
-                            "每件装备独立的掉落基础概率，范围 0.0 ~ 1.0，默认 0.20（20%）",
-                            "Base drop chance per gear piece, range 0.0 ~ 1.0, default 0.20")
-                    .defineInRange("chance", 0.20D, 0.0D, 1.0D);
+                            "每件装备独立的掉落基础概率，范围 0.0 ~ 1.0，默认 0.05（5%）",
+                            "Base drop chance per gear piece, range 0.0 ~ 1.0, default 0.05")
+                    .defineInRange("chance", 0.05D, 0.0D, 1.0D);
             dropChancePerTier = builder.comment(
                             "实体每 1 阶额外增加的掉落概率，范围 0.0 ~ 1.0，默认 0.0（不增加）",
                             "Extra drop chance per mob tier, range 0.0 ~ 1.0, default 0.0 (no bonus)")
@@ -274,6 +277,8 @@ public class MobEnhancementConfig {
                             "一件装备的渗透槽上限 = slotLevels 的有效等级数量 + 1（怪物掉落预装槽），",
                             "例如默认最多 3 个（9 级 1 个 + 49 级 1 个 + 掉落预装 1 个），slotLevels 为 [1,2,3,4,5] 时最多 6 个。",
                             "获得任意新渗透槽时，装备会刷新一个随机颜色的附魔光效；槽位被消耗后光效仍保留。",
+                            "背包/快捷栏 GUI 中显示原版附魔光效样式，实体与世界渲染为随机颜色流光；",
+                            "怪物掉落预装锁定槽的装备会额外叠加一层光效（GUI 为武器轮廓向外发散的随机颜色光晕、实体叠加原版附魔光效）以示区分。",
                             "Infiltration slots come from two sources:",
                             "1. Enhancement milestones: each configured level in slotLevels grants one free slot when reached.",
                             "   Default [9, 49] grants one at level 9 and one at level 49; [1,2,3,4,5] grants one at each of",
@@ -284,7 +289,9 @@ public class MobEnhancementConfig {
                             "   consumed by a random level-1 modifier; cannot be used at the Anvil), so mob drops have up to one more slot.",
                             "The slot cap per item = number of valid levels in slotLevels + 1 (mob drop prefilled slot);",
                             "e.g. 3 by default (level 9 + level 49 + mob drop) or 6 with slotLevels = [1,2,3,4,5].",
-                            "Gaining a new slot rerolls a random-colored enchantment glint, which persists after slots are consumed.")
+                            "Gaining a new slot rerolls a random-colored enchantment glint, which persists after slots are consumed.",
+                            "In inventory/hotbar GUI it uses the vanilla enchantment glint style, while entity/world rendering uses the colored glint;",
+                            "mob-dropped gear with a prefilled locked slot overlays one extra glint layer (a random-colored outward glow around the item silhouette in GUI, vanilla glint in world) to distinguish it.")
                     .push("infiltration");
             infiltrationSlotLevels = builder.comment(
                             "强化等级里程碑：达到列表中的每个等级时授予 1 个空闲渗透槽，默认 [9, 49]",
@@ -301,8 +308,11 @@ public class MobEnhancementConfig {
                             "怪物生成装备时获得预装锁定渗透槽的概率，范围 0.0 ~ 1.0，默认 0.10（10%）",
                             "Chance for mob-generated gear to receive a prefilled locked infiltration slot, range 0.0 ~ 1.0, default 0.10",
                             "预装槽位会随机赋予 1 条 1 级词条并永久锁定，不能用于工匠砧部件转移；每件装备最多 1 个",
+                            "骷髅类远程怪物（#minecraft:skeletons）主手的匠魂弓必定预装该槽位，且词条固定为 恶袭（evil_raid）",
+                            "恶袭不会进入任何随机词条池，仅通过远程怪物主手弓的固定预装槽位出现",
                             "The prefilled slot grants one random level-1 modifier and is permanently locked (not usable for part infusion);",
-                            "at most one per item")
+                            "at most one per item. Skeleton-type ranged mobs (#minecraft:skeletons) always get this slot on their main-hand",
+                            "Tinkers' bow with the fixed modifier evil_raid; evil_raid never enters any random modifier pool")
                     .defineInRange("dropChance", 0.10D, 0.0D, 1.0D);
             infiltrationMeleePool = builder.comment(
                             "近战武器随机词条池（预装渗透槽抽取），填写词条 ID，例如 \"inkinessgold:mark\" 或 \"tconstruct:sharpness\"",
@@ -370,9 +380,9 @@ public class MobEnhancementConfig {
                             "Minimum tier increase per use, range 1 ~ 1000, default 1")
                     .defineInRange("step", 1, 1, 1000);
             tierSigilRadius = builder.comment(
-                            "作用范围：以玩家所在区块为中心的半径（区块数），范围 0 ~ 8，默认 1（3×3 = 9 个区块）",
-                            "Area radius in chunks around the player's chunk, range 0 ~ 8, default 1 (3×3 = 9 chunks)")
-                    .defineInRange("radiusChunks", 1, 0, 8);
+                            "作用范围：以玩家所在区块为中心的半径（区块数），范围 0 ~ 8，默认 0（仅玩家脚下 1 个区块）",
+                            "Area radius in chunks around the player's chunk, range 0 ~ 8, default 0 (the player's chunk only)")
+                    .defineInRange("radiusChunks", 0, 0, 8);
             builder.pop();
 
             builder.pop();

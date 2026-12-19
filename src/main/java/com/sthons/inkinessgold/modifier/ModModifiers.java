@@ -57,5 +57,6 @@ public class ModModifiers {
     public static final StaticModifier<Modifier> ARMOR_WHITE_GOLD_WARD = MODIFIERS.register("white_gold_ward", WhiteGoldWardModifier::new);
 
     // bow_modifier
+    public static final StaticModifier<Modifier> EVIL_RAID = MODIFIERS.register("evil_raid", EvilRaidModifier::new);
 
 }

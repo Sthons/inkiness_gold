@@ -9,6 +9,7 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
@@ -122,10 +123,26 @@ public class XuanShotModifier extends Modifier implements GeneralInteractionModi
         }
 
         if (levelWorld instanceof ServerLevel serverLevel) {
-            spawnParticles(serverLevel, start, end, hitPositions, level);
+            // 粒子从武器持握手部出发，避免第一人称下遮挡准星视线
+            spawnParticles(serverLevel, getHandOrigin(player), end, hitPositions, level);
             serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
                     SoundEvents.BLAZE_SHOOT, SoundSource.PLAYERS, 0.6F, 1.4F);
         }
+    }
+
+    /** 武器持握手部世界坐标：眼睛前下方偏右，作为粒子流起点 */
+    public static Vec3 getHandOrigin(LivingEntity entity) {
+        Vec3 look = entity.getLookAngle();
+        Vec3 right = look.cross(new Vec3(0.0D, 1.0D, 0.0D));
+        if (right.lengthSqr() < 1.0E-4D) {
+            right = new Vec3(1.0D, 0.0D, 0.0D);
+        } else {
+            right = right.normalize();
+        }
+        return entity.getEyePosition()
+                .add(look.scale(0.55D))
+                .add(right.scale(0.32D))
+                .add(0.0D, -0.22D, 0.0D);
     }
 
     /** 收集射线路径 [start, end] 上的所有可攻击实体，按距离由近到远排序，实现穿透 */
@@ -156,7 +173,8 @@ public class XuanShotModifier extends Modifier implements GeneralInteractionModi
     private static void spawnParticles(ServerLevel levelWorld, Vec3 start, Vec3 end,
                                        List<Vec3> hitPositions, int modifierLevel) {
         int level = Math.max(1, Math.min(modifierLevel, 3));
-        float scale = level == 1 ? 1.0F : (level == 2 ? 1.45F : 1.2F);
+        // 粒子粒径整体缩小（约为原来的 65%）
+        float scale = level == 1 ? 0.65F : (level == 2 ? 0.95F : 0.8F);
         DustParticleOptions particle = new DustParticleOptions(
                 new Vector3f(PARTICLE_RED, PARTICLE_GREEN, PARTICLE_BLUE), scale);
         Vec3 delta = end.subtract(start);
@@ -206,13 +224,15 @@ public class XuanShotModifier extends Modifier implements GeneralInteractionModi
 
         int burstCount = 6 + level * 4;
         for (Vec3 hitPos : hitPositions) {
+            // 粒子速度降低 20%（0.02 -> 0.016）
             levelWorld.sendParticles(particle, hitPos.x, hitPos.y, hitPos.z,
-                    burstCount, 0.12D, 0.12D, 0.12D, 0.02D);
+                    burstCount, 0.12D, 0.12D, 0.12D, 0.016D);
         }
     }
 
     private static void sendParticle(ServerLevel level, DustParticleOptions particle, Vec3 pos) {
-        level.sendParticles(particle, pos.x, pos.y, pos.z, 1, 0.015D, 0.015D, 0.015D, 0.0D);
+        // 抖动偏移同步降低 20%（0.015 -> 0.012）
+        level.sendParticles(particle, pos.x, pos.y, pos.z, 1, 0.012D, 0.012D, 0.012D, 0.0D);
     }
 
     @Nullable

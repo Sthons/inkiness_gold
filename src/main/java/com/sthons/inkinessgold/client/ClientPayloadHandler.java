@@ -12,6 +12,11 @@ public final class ClientPayloadHandler {
     private ClientPayloadHandler() {
     }
 
+    /** 更新手持阶序铭印时显示的区块等阶缓存 */
+    public static void applyTierRegions(EnhancementNetwork.TierRegionsPacket packet) {
+        TierRegionClient.setDimension(packet.dimension(), packet.tiers());
+    }
+
     /** 显示三选一属性按钮 */
     public static void showOffers(EnhancementNetwork.EnhancementOffersPacket packet) {
         Minecraft minecraft = Minecraft.getInstance();
